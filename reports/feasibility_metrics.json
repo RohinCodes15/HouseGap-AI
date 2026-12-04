@@ -1,0 +1,259 @@
+{
+  "table_a": {
+    "rows": 358313,
+    "years": [
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024,
+      2025
+    ],
+    "jurisdictions": 529,
+    "cupertino_rows": 366,
+    "missing_share": {
+      "tid": 0.0953,
+      "APN": 0.003,
+      "STREET_ADDRESS": 0.0157,
+      "APP_SUBMIT_DT": 0.0,
+      "LATITUDE": 0.0
+    },
+    "exact_duplicate_rows": 2655
+  },
+  "table_a2": {
+    "rows": 928175,
+    "years": [
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024,
+      2025
+    ],
+    "jurisdictions": 534,
+    "cupertino_rows": 857,
+    "missing_share": {
+      "tid": 0.0901,
+      "APN": 0.0091,
+      "STREET_ADDRESS": 0.0106,
+      "ENT_APPROVE_DT1": 0.8131,
+      "BP_ISSUE_DT1": 0.3221,
+      "LATITUDE": 0.0
+    },
+    "exact_duplicate_rows": 6046
+  },
+  "a_to_a2_match": {
+    "all_approved": {
+      "n": 202200,
+      "tid": 0.703,
+      "apn": 0.891,
+      "either": 0.906
+    },
+    "dr_lower_income": {
+      "n": 3330,
+      "tid": 0.517,
+      "apn": 0.812,
+      "either": 0.829
+    },
+    "cupertino": {
+      "n": 220,
+      "tid": 0.577,
+      "apn": 0.6,
+      "either": 0.605
+    }
+  },
+  "cohort_build": {
+    "dr_li_entitlement_rows": 5721,
+    "invalid_entitlement_date": 0,
+    "entitled_outside_2018_2023": 1725,
+    "duplicate_entitlement_rows_removed": 695,
+    "invalid_permit_dates_dropped": 104,
+    "censored_excluded_hi": 6,
+    "not_in_entitlement_year_row": 333,
+    "suspect_nonreporting_jurisdictions": 1,
+    "suspect_nonreporting_events": 18
+  },
+  "cohort": {
+    "events_total": 3301,
+    "events_labelled": 2944,
+    "stalled_share_primary": 0.6821,
+    "events_labelled_before_in_year_and_reporter_filters": 3295,
+    "stalled_share_hi": 0.6607,
+    "stalled_share_lo": 0.6308,
+    "permit_resolved_share": {
+      "own_tracking_id_only": 0.165,
+      "apn_tier": 0.454,
+      "hi_union": 0.466,
+      "lo_union_with_address": 0.513
+    },
+    "by_entitlement_year": [
+      {
+        "ent_year": 2018,
+        "n": 422,
+        "stalled": 0.583
+      },
+      {
+        "ent_year": 2019,
+        "n": 486,
+        "stalled": 0.667
+      },
+      {
+        "ent_year": 2020,
+        "n": 496,
+        "stalled": 0.643
+      },
+      {
+        "ent_year": 2021,
+        "n": 472,
+        "stalled": 0.686
+      },
+      {
+        "ent_year": 2022,
+        "n": 486,
+        "stalled": 0.702
+      },
+      {
+        "ent_year": 2023,
+        "n": 582,
+        "stalled": 0.78
+      }
+    ],
+    "by_unit_cat": [
+      {
+        "UNIT_CAT": "2 to 4",
+        "n": 57,
+        "stalled": 0.439,
+        "units": 625
+      },
+      {
+        "UNIT_CAT": "5+",
+        "n": 2499,
+        "stalled": 0.72,
+        "units": 92244
+      },
+      {
+        "UNIT_CAT": "ADU",
+        "n": 120,
+        "stalled": 0.375,
+        "units": 278
+      },
+      {
+        "UNIT_CAT": "MH",
+        "n": 40,
+        "stalled": 0.75,
+        "units": 1936
+      },
+      {
+        "UNIT_CAT": "SFA",
+        "n": 42,
+        "stalled": 0.738,
+        "units": 799
+      },
+      {
+        "UNIT_CAT": "SFD",
+        "n": 186,
+        "stalled": 0.414,
+        "units": 712
+      }
+    ],
+    "median_days_to_permit_resolved": 408.0,
+    "jurisdictions_with_labelled": 287,
+    "jurisdictions_with_3plus": 155,
+    "test_year_projects": 582,
+    "holdout_county_projects": 183,
+    "holdout_county_stalled_share": 0.617,
+    "cupertino": [
+      {
+        "ent": "2018-09-21T00:00:00.000",
+        "UNIT_CAT": "5+",
+        "li_dr_units": 1201,
+        "bp_hi": null,
+        "stalled_hi": 1,
+        "days_to_permit_hi": null
+      },
+      {
+        "ent": "2022-01-13T00:00:00.000",
+        "UNIT_CAT": "5+",
+        "li_dr_units": 1,
+        "bp_hi": null,
+        "stalled_hi": 1,
+        "days_to_permit_hi": null
+      },
+      {
+        "ent": "2023-06-21T00:00:00.000",
+        "UNIT_CAT": "5+",
+        "li_dr_units": 3,
+        "bp_hi": null,
+        "stalled_hi": 1,
+        "days_to_permit_hi": null
+      }
+    ],
+    "jurisdictions_never_reporting_permit_dates": 2,
+    "stalled_share_reporting_jurisdictions_only": 0.6821,
+    "units_weighted_stalled_share": 0.6857,
+    "ndr_only_lower_income_entitlements_excluded": {
+      "rows": 20780,
+      "adu_share": 0.873
+    }
+  },
+  "rhna_jurisdiction_level_alternative": {
+    "cycle5_jurisdictions": 539,
+    "cycle5_met_both_VLI_and_LI_share": 0.091,
+    "cycle5_met_VLI_share": 0.121,
+    "cupertino_cycle5": {
+      "Jurisdiction": "CUPERTINO",
+      "Planning Period": "01/31/2015 - 01/31/2023",
+      "VLI UNITS": 48,
+      "RHNA VLI": 356,
+      "VLI %": 0.13,
+      "LI UNITS": 19,
+      "RHNA LI": 207,
+      "LI %": 0.09,
+      "MOD UNITS": 167,
+      "RHNA MOD": 231,
+      "MOD %": 0.72,
+      "ABOVE MOD UNITS": 321,
+      "RHNA ABOVE MOD": 270,
+      "ABOVE MOD %": 1.19
+    },
+    "cupertino_cycle6": {
+      "Jurisdiction": "CUPERTINO",
+      "Planning Period": "01/31/2023 - 01/31/2031",
+      "6th Cycle Started": true,
+      "VLI UNITS": 41,
+      "RHNA VLI": 1193,
+      "VLI %": 0.03,
+      "LI UNITS": 41,
+      "RHNA LI": 687,
+      "LI %": 0.06,
+      "MOD UNITS": 42,
+      "RHNA MOD": 755,
+      "MOD %": 0.06,
+      "ABOVE MOD UNITS": 135,
+      "RHNA ABOVE MOD": 1953,
+      "ABOVE MOD %": 0.07
+    }
+  },
+  "go_no_go_checks": {
+    "thresholds": {
+      "min_labeled_projects": 1500,
+      "min_minority_class_share": 0.15,
+      "min_jurisdictions_with_3plus": 100,
+      "min_test_year_projects": 300,
+      "min_holdout_county_projects": 30,
+      "min_linkage_precision_audit": 0.9
+    },
+    "pass": {
+      "min_labeled_projects": true,
+      "min_minority_class_share": true,
+      "min_jurisdictions_with_3plus": true,
+      "min_test_year_projects": true,
+      "min_holdout_county_projects": true,
+      "min_linkage_precision_audit": null
+    }
+  }
+}

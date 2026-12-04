@@ -1,0 +1,144 @@
+import { motion } from "motion/react";
+import { useEffect, useRef } from "react";
+import { isRouteErrorResponse, Link, NavLink, Outlet, useLocation, useRouteError } from "react-router";
+import { SnapshotChip } from "../components/SnapshotChip";
+import { StateBlock } from "../components/StateBlock";
+
+const LINKS = [
+  { to: "/", label: "Overview", end: true, icon: "M4 11l8-7 8 7v9h-5v-6H9v6H4z" },
+  { to: "/dashboard", label: "Dashboard", end: false, icon: "M5 20V10m7 10V4m7 16v-7" },
+  { to: "/projects", label: "Projects", end: false, icon: "M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11zm0-8.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z" },
+  { to: "/predict", label: "Predict", end: false, icon: "M4 17l5-6 4 3 7-9" },
+  { to: "/scenarios", label: "Scenarios", end: false, icon: "M4 7h10M18 7h2M4 17h2M10 17h10M14 4v6M8 14v6" },
+  { to: "/methodology", label: "Methodology", end: false, icon: "M6 3h9l4 4v14H6zM14 3v5h5M9 13h6M9 17h6" },
+] as const;
+
+function Icon({ d }: { d: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d={d} />
+    </svg>
+  );
+}
+
+function Mark() {
+  return (
+    <svg viewBox="0 0 32 32" aria-hidden="true">
+      <rect width="32" height="32" rx="6" fill="var(--color-observed)" />
+      <path d="M7 24V13l9-6 9 6v11h-6v-7h-6v7z" fill="var(--color-paper)" />
+    </svg>
+  );
+}
+
+export function Layout() {
+  const { pathname } = useLocation();
+  const main = useRef<HTMLElement>(null);
+  const first = useRef(true);
+
+  // Move focus to the new page on navigation so keyboard and screen-reader users land at the top.
+  useEffect(() => {
+    if (first.current) {
+      first.current = false;
+      return;
+    }
+    main.current?.focus({ preventScroll: true });
+    window.scrollTo({ top: 0 });
+  }, [pathname]);
+
+  const mobile = LINKS.slice(0, 4);
+  const more = LINKS.slice(4);
+
+  return (
+    <>
+      <a className="skip-link" href="#main">
+        Skip to content
+      </a>
+      <header className="topbar">
+        <div className="topbar-inner">
+          <Link to="/" className="brand" aria-label="HousingGap AI, home">
+            <Mark />
+            <span>
+              HousingGap <small>AI</small>
+            </span>
+          </Link>
+          <nav className="nav" aria-label="Primary">
+            {LINKS.map((l) => (
+              <NavLink key={l.to} to={l.to} end={l.end}>
+                {l.label}
+              </NavLink>
+            ))}
+          </nav>
+        </div>
+      </header>
+
+      <main id="main" ref={main} tabIndex={-1} style={{ outline: "none" }}>
+        <motion.div
+          key={pathname}
+          initial={{ opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.22, ease: [0.22, 0.8, 0.28, 1] }}
+        >
+          <Outlet />
+        </motion.div>
+      </main>
+
+      <footer className="footer">
+        <SnapshotChip className="top" />
+        <p>
+          Data: California HCD Annual Progress Reports and RHNA progress files, self-reported by cities and not audited by
+          HCD. A permit that was never reported, or never matched, looks the same as no permit. HousingGap AI is a
+          research prototype, not an official statement about any city or project.
+        </p>
+      </footer>
+
+      <nav className="tabbar" aria-label="Primary mobile">
+        {mobile.map((l) => (
+          <NavLink key={l.to} to={l.to} end={l.end}>
+            <Icon d={l.icon} />
+            {l.label}
+          </NavLink>
+        ))}
+        <details>
+          <summary>
+            <Icon d="M5 12h.01M12 12h.01M19 12h.01" />
+            More
+          </summary>
+          <div className="more-menu">
+            {more.map((l) => (
+              <NavLink key={l.to} to={l.to}>
+                {l.label}
+              </NavLink>
+            ))}
+          </div>
+        </details>
+      </nav>
+    </>
+  );
+}
+
+export function NotFound() {
+  return <RouteError notFound />;
+}
+
+export function RouteError({ notFound: forced = false }: { notFound?: boolean }) {
+  const error = useRouteError();
+  const notFound = forced || (isRouteErrorResponse(error) && error.status === 404);
+  return (
+    <div className="page">
+      <StateBlock
+        variant={notFound ? "empty" : "error"}
+        level={2}
+        title={notFound ? "That page does not exist" : "This page failed to load"}
+        action={
+          <Link className="btn ghost small" to="/">
+            Back to overview
+          </Link>
+        }
+      >
+        {notFound
+          ? "Check the address, or use the navigation above."
+          : "Reload the page. If it keeps failing, the build or data export may be out of date."}
+      </StateBlock>
+    </div>
+  );
+}

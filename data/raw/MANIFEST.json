@@ -1,0 +1,65 @@
+{
+  "retrieved_utc": "2026-12-04T08:01:27.630656+00:00",
+  "files": {
+    "tablea.csv": {
+      "dataset": "housing-element-annual-progress-report-apr-data-by-jurisdiction-and-year",
+      "resource_id": "c78b769d-cc02-4050-91ef-79ded665b5a8",
+      "url": "https://publish.data.ca.gov/dataset/81b0841f-2802-403e-b48e-2ef4b751f77c/resource/c78b769d-cc02-4050-91ef-79ded665b5a8/download/tablea.csv",
+      "license": "Creative Commons CCZero",
+      "dataset_metadata_modified": "2026-12-03T19:10:12.802971",
+      "resource_last_modified": "2026-11-27T16:55:08.048193",
+      "bytes": 91220482,
+      "sha256": "ab8f11ea4cdd49a52340192b0365a4606903ba13e5d555b49a941bf364d42241"
+    },
+    "tablea2.csv": {
+      "dataset": "housing-element-annual-progress-report-apr-data-by-jurisdiction-and-year",
+      "resource_id": "fe505d9b-8c36-42ba-ba30-08bc4f34e022",
+      "url": "https://publish.data.ca.gov/dataset/81b0841f-2802-403e-b48e-2ef4b751f77c/resource/fe505d9b-8c36-42ba-ba30-08bc4f34e022/download/tablea2.csv",
+      "license": "Creative Commons CCZero",
+      "dataset_metadata_modified": "2026-12-03T19:10:12.802971",
+      "resource_last_modified": "2026-11-27T16:54:42.561970",
+      "bytes": 295606979,
+      "sha256": "a9c491fcb13c1b29ab6cceeb3b0b4ab74e978bf1cb0a463f957b2207d54f9038"
+    },
+    "tablea_datadictionary.docx": {
+      "dataset": "housing-element-annual-progress-report-apr-data-by-jurisdiction-and-year",
+      "resource_id": "198bded5-7a17-4e1e-bea5-688dbb439c6d",
+      "url": "https://publish.data.ca.gov/dataset/81b0841f-2802-403e-b48e-2ef4b751f77c/resource/198bded5-7a17-4e1e-bea5-688dbb439c6d/download/annualprogressreport_tablea_datadictionary-1.docx",
+      "license": "Creative Commons CCZero",
+      "dataset_metadata_modified": "2026-12-03T19:10:12.802971",
+      "resource_last_modified": "2026-10-01T18:04:10.203492",
+      "bytes": 30138,
+      "sha256": "d9177407841766fdca5f47c67ad7d9c289b611da9f498f48107398335e80e593"
+    },
+    "tablea2_datadictionary.docx": {
+      "dataset": "housing-element-annual-progress-report-apr-data-by-jurisdiction-and-year",
+      "resource_id": "354a375a-821d-4d4e-97ab-4d79c2925fce",
+      "url": "https://publish.data.ca.gov/dataset/81b0841f-2802-403e-b48e-2ef4b751f77c/resource/354a375a-821d-4d4e-97ab-4d79c2925fce/download/annualprogressreport_tablea2_datadictionary-2.docx",
+      "license": "Creative Commons CCZero",
+      "dataset_metadata_modified": "2026-12-03T19:10:12.802971",
+      "resource_last_modified": "2026-10-01T18:04:31.419369",
+      "bytes": 35940,
+      "sha256": "dfa79f60259f1999ba2bc8bc2c17a0ada25f0e40b03e96bf77bfbc9549efc113"
+    },
+    "rhna_progress_5.csv": {
+      "dataset": "rhna-progress-report",
+      "resource_id": "cff0bc49-dd85-43a1-b1d5-1cfa7cf1ae22",
+      "url": "https://publish.data.ca.gov/dataset/ff082e96-72f7-4443-9747-8b8dadc15671/resource/cff0bc49-dd85-43a1-b1d5-1cfa7cf1ae22/download/rhna_progress_5.csv",
+      "license": "Other (Public Domain)",
+      "dataset_metadata_modified": "2026-11-27T17:04:51.444576",
+      "resource_last_modified": "2026-11-27T16:55:59.743229",
+      "bytes": 44476,
+      "sha256": "07a678cf1b6ff66086e67148151ebc43cc13d5913bd8d1b09a7e27f792cb33f3"
+    },
+    "rhna_progress_6.csv": {
+      "dataset": "rhna-progress-report",
+      "resource_id": "1e80a9cf-724c-432d-8374-e9708a6a92dc",
+      "url": "https://publish.data.ca.gov/dataset/ff082e96-72f7-4443-9747-8b8dadc15671/resource/1e80a9cf-724c-432d-8374-e9708a6a92dc/download/rhna_progress_6.csv",
+      "license": "Other (Public Domain)",
+      "dataset_metadata_modified": "2026-11-27T17:04:51.444576",
+      "resource_last_modified": "2026-11-27T16:56:02.681666",
+      "bytes": 47562,
+      "sha256": "ec3bd5d40e4941c1a9dab5a23baf3c2978f0f9f95909a6016e5617753e164248"
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "dr_li_entitlement_rows": 5721,
+  "invalid_entitlement_date": 0,
+  "entitled_outside_2018_2023": 1725,
+  "duplicate_entitlement_rows_removed": 695,
+  "invalid_permit_dates_dropped": 104,
+  "censored_excluded_hi": 6,
+  "not_in_entitlement_year_row": 333,
+  "suspect_nonreporting_jurisdictions": 1,
+  "suspect_nonreporting_events": 18,
+  "events_total": 3301,
+  "events_primary": 2944
+}
