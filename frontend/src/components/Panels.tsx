@@ -1,5 +1,6 @@
 import { useId, useState, type ReactNode } from "react";
 import { csvDownloadHref } from "../lib/data";
+import { CountUp } from "./CountUp";
 import { Provenance, type ProvenanceKind } from "./Provenance";
 
 interface Attributed {
@@ -16,7 +17,7 @@ export interface StatProps extends Attributed {
 export function Stat({ value, label, note, provenance, source }: StatProps) {
   return (
     <div className="stat">
-      <span className="stat-value">{value}</span>
+      <span className="stat-value"><CountUp text={value} /></span>
       <span className="stat-label">{label}</span>
       {note && <span className="stat-note">{note}</span>}
       <Provenance kind={provenance} source={source} />

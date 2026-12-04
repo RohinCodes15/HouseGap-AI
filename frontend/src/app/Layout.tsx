@@ -64,7 +64,19 @@ export function Layout() {
           <nav className="nav" aria-label="Primary">
             {LINKS.map((l) => (
               <NavLink key={l.to} to={l.to} end={l.end}>
-                {l.label}
+                {({ isActive }) => (
+                  <>
+                    {l.label}
+                    {isActive && (
+                      <motion.span
+                        layoutId="nav-ink"
+                        className="nav-ink"
+                        aria-hidden="true"
+                        transition={{ type: "spring", stiffness: 520, damping: 42 }}
+                      />
+                    )}
+                  </>
+                )}
               </NavLink>
             ))}
           </nav>
