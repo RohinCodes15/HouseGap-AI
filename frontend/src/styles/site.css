@@ -220,3 +220,8 @@ tr.focus th { box-shadow: inset 4px 0 0 var(--warm); }
 .simple-steps { padding-left: 20px; }
 .simple-steps li { margin-bottom: 10px; }
 @media (max-width: 600px) { .terms { grid-template-columns: 1fr; } .terms dd { margin-bottom: 8px; } }
+
+.search-row { display: flex; gap: 6px; margin-top: 4px; }
+.search-row input { margin-top: 0 !important; }
+.search-row button { padding: 0 14px; font: inherit; font-weight: 600; color: #fff; background: var(--accent); border: 0; border-radius: 4px; cursor: pointer; }
+.search-row button:disabled { background: #9aa5b1; cursor: default; }

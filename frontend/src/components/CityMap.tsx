@@ -15,8 +15,9 @@ function square(lon: number, lat: number, m: number): [number, number][] {
 
 export interface MapItem { place: Place; kind: Kind }
 
-export function CityMap({ items, selected, onSelect, onEmpty }: {
+export function CityMap({ items, selected, onSelect, onEmpty, focus }: {
   items: MapItem[];
+  focus?: { lng: number; lat: number; n: number } | null;
   selected: string | null;
   onSelect: (id: string) => void;
   onEmpty: (lngLat: { lng: number; lat: number }) => void;
@@ -109,6 +110,17 @@ export function CityMap({ items, selected, onSelect, onEmpty }: {
     // geojson is derived from items and selected.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [items, selected]);
+
+  const pin = useRef<{ remove: () => void } | null>(null);
+  useEffect(() => {
+    const m = map.current;
+    if (!m || !focus) return;
+    m.easeTo({ center: [focus.lng, focus.lat], zoom: 17, duration: 800 });
+    void import("maplibre-gl").then((ml) => {
+      pin.current?.remove();
+      pin.current = new ml.Marker({ color: "#d98e04" }).setLngLat([focus.lng, focus.lat]).addTo(m);
+    });
+  }, [focus]);
 
   const lastFly = useRef<string | null>(null);
   useEffect(() => {
