@@ -33,3 +33,9 @@ Grouped splits, adjudicated labels, verified Cupertino housing-element facts, an
 
 ## Built with
 Python, scikit-learn, pandas, React, TypeScript, Vite, Vitest. Data: California HCD APR and RHNA progress (data.ca.gov).
+
+
+## Why performance is modest
+Plain accuracy is not our headline. In 2023, 78% of projects had no permit linked, so always predicting "no permit" scores 78%; our model scores 77.1% on that year, level with the baseline. On a county it never saw (Santa Clara, 183 projects) it scores 77.6% against a 61.7% baseline, with a ranking score (AUC) of 0.83 (0.78 to 0.89). The decision threshold was chosen on 2022 only. These accuracy figures were computed on 2026-12-04 with the `ml/train.py` split and are not in `reports/model_evaluation.json`.
+
+Reasons it is not higher: (1) self-reported data, so unreported or unmatched permits look like "no permit" and linkage is unadjudicated; (2) the no-permit share rose every year, 58% in 2018 to 78% in 2023, and the model expected 31% linked where 22% were; (3) the approval record has few fields and cannot see financing, market conditions or developers; (4) small data: 2,944 projects, 582 in the 2023 test, 3 in Cupertino. We tried recency weighting, a year trend, a jurisdiction prior, random forests and gradient boosting on 2021 and 2022 validation; each moved accuracy by about 1 to 2 points, so we kept the simple, explainable logistic regression.

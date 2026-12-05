@@ -2,6 +2,7 @@ import { useState, type ReactNode } from "react";
 import { PageHead, Stat } from "../components/Panels";
 import { Accuracy } from "./Predict";
 import { EvalCharts } from "./methodology/EvalCharts";
+import { Modest } from "./methodology/Modest";
 import { Pipeline } from "./methodology/Pipeline";
 import { SnapshotGate } from "../components/SnapshotGate";
 import { StateBlock } from "../components/StateBlock";
@@ -88,6 +89,7 @@ function ModelTab({ s }: { s: Snapshot }) {
       </p>
       <Accuracy />
       <EvalCharts />
+      <Modest />
       <p className="small muted">Splits are not yet grouped by project or subdivision, so these figures may be somewhat optimistic.</p>
     </div>
   );
