@@ -46,17 +46,17 @@ Rules
 | In-browser scoring | `frontend/src/lib/model.ts` | Done. Matches Python on 25 real rows. |
 | Predict page | `frontend/src/features/Predict.tsx`, `predict/Chat.tsx` | Done: calculator, interval, factor bars, accuracy panel, chat. |
 | Rule-based chat | `frontend/src/lib/chat.ts` | Done. Always on, no model download. |
-| Optional AI wording | `frontend/src/lib/llm.ts` | Written and unit-tested. Real model answers NOT verified: the 1 GB download did not finish on the test network. |
+| Optional AI wording | `frontend/src/lib/llm.ts` | Tested on one GPU (2026-12-04): works, 27 to 56 s per reply with 1.5B; only answers questions no rule covers. 0.5B is faster but unfaithful. See README "Assistant". |
 | RAG experiments | `ml/assistant/` | Retrieval measured (hit@5 7 of 8). Fine-tune and Ragas written, not run. |
 | Deploy | none | Not deployed. Vercel account question is open (see to-do). |
 
 ## UI changes made this phase (Claude Code)
 
 - Predict page rewritten: calculator form, chance range from bootstrap refits, factor bars, accuracy panel, loading and unavailable states.
-- Chat panel on Predict: rule-based answers, suggestion chips, accessible log, an opt-in "Turn on AI wording" button (about 1 GB, runs in the browser via WebGPU, falls back to rules if unsupported or rejected).
+- Chat panel on Predict: rule-based answers, suggestion chips, accessible log, an opt-in "Turn on AI wording" button (about 1 GB, runs in the browser via WebGPU, falls back to rules if unsupported, rejected or slower than 45 s). Rule answers are never reworded.
 - Landing status now reads "Runs in your browser"; the pipeline scenario text points to Predict.
 - `npm run sync-data` now also copies `model.json` and `model_evaluation.json` and builds `public/data/corpus.json` for the assistant.
-- Commit `4f0b04d` (hero entrance, count-up stats, sliding nav indicator, press feedback) came from another session and also contains the Landing wording change above. Still uncommitted and unattributed (35 lines): `frontend/src/styles/app.css` and `components/ModelPanel.tsx` edits. Review `git diff` before committing; design hook findings on `app.css` (side-tab borders) are unreviewed.
+- Commit `4f0b04d` (hero entrance, count-up stats, sliding nav indicator, press feedback) came from another session and also contains the Landing wording change above. Design work from that session (Skyline hero, tokens, app.css, page copy) was committed by that session in 83076d5 (2026-12-04); design hook findings on `app.css` (side-tab borders) are unreviewed.
 
 ## To do
 

@@ -48,7 +48,8 @@ try {
 
 const chunks = [
   ...markdownChunks("App facts", read(resolve(frontend, "corpus/app-facts.md"))),
-  ...markdownChunks("Phase 1 evidence", read(resolve(root, "HANDOFF.md"))),
+  // Cupertino facts in HANDOFF.md are still unverified (AGENTS.md), so those chunks stay out of what the assistant may quote.
+  ...markdownChunks("Phase 1 evidence", read(resolve(root, "HANDOFF.md"))).filter((c) => !/vallco|wolfe|unverified/i.test(c.text)),
   ...evaluation,
 ].map((c, i) => ({ id: `S${i + 1}`, ...c }));
 

@@ -7,7 +7,7 @@ Status (2026-12-04): Phase 1 data work is done (GO in `HANDOFF.md`). A tabular m
 ## What it does
 
 - **Predict:** enter a project (county, unit type, lower-income / moderate / above-moderate homes, owner or rental, density bonus). A logistic regression running in your browser returns the chance a building permit is linked within 730 days, a range from 100 bootstrap refits, and the factors behind it.
-- **Ask the model:** a chat on the Predict page. Rule-based answers always work (project scores, accuracy, factors, limits, Cupertino). An optional small AI model (Qwen 2.5 1.5B, about 1 GB, runs on your own GPU through WebGPU) can reword answers and answer from the project documents. Replies with numbers it was not given are dropped. Nothing leaves your browser.
+- **Ask the model:** a chat on the Predict page. Rule-based answers always work (project scores, accuracy, factors, limits, Cupertino). An optional small AI model (Qwen 2.5 1.5B, about 1 GB, runs on your own GPU through WebGPU) answers questions the rules do not cover, from the project documents only. Rule answers are never reworded. Replies with numbers it was not given are dropped. Typed text stays in your browser.
 - **Dashboard, Explorer, Scenarios, Methodology:** Observed Phase 1 figures and a Hypothetical pipeline simulator. Every screen labels content Observed, Modeled or Hypothetical.
 
 ## Prediction target (fixed before final metrics)
@@ -57,8 +57,8 @@ npm run build      # typecheck, production build, fixture check
 
 ## Assistant (optional AI wording)
 
-- Rules first: project numbers always come from the in-browser model.
-- The AI button downloads the model files once from a public CDN and the browser caches them. It needs WebGPU; otherwise the chat stays rule-based. Real model answers have not been verified end to end (the download did not finish on the test network).
+- Rules first: project numbers always come from the in-browser model, and a rule answer is shown exactly as written. In a test the 1.5B model turned "3 labelled events" into "82 labelled events" (82 is reported homes), so it no longer rewords rule answers; it only answers questions no rule covers.
+- The AI button downloads the model files once from a public CDN and the browser caches them. It needs WebGPU; otherwise the chat stays rule-based. Tested on one machine (AMD RDNA2, WebGPU, shader-f16, 2026-12-04): the 1 GB download took about 30 s and loading from cache about 15 s. Replies took 27 to 56 s with the 1.5B model (one hit the 45 s limit and fell back to the canned answer). The 0.5B model (`MODEL_SIZE` in `llm.ts`) answered in 10 to 20 s but invented reasons (county data, property taxes, zoning), so 1.5B stays the default. Documents that carry unverified Cupertino facts (Vallco, address) are kept out of the corpus by `build-corpus.mjs`.
 - `ml/assistant/` holds the experiments: hybrid retrieval (dense + BM25, rerank) measured at hit@5 7 of 8 questions, a QLoRA fine-tune script and a Ragas script (neither run). See `ml/assistant/README.md`.
 
 ## Agents and skills
@@ -74,8 +74,10 @@ Owner in brackets: C = Claude Code, X = Codex.
 Broken or wrong now
 - [x] [C] Methodology Model tab now shows the real accuracy panel.
 - [x] [C] Legend no longer says no model exists.
-- [x] [C] AI wording can invert a fact: prompt forbids flipping and arithmetic, and `sane()` in `llm.ts` rejects links and a "chance a permit is linked" claim made without model output (heuristic, unit-tested). Not re-run against the real model.
-- [~] [C] AI replies take about 50 s on an AMD RDNA2 GPU. Done: 45 s limit that keeps the rule answer, and a visible "Thinking Ns" timer. Still to do: try the 0.5B model.
+- [x] [C] AI wording can state a wrong fact (seen twice: "68.2% chance a permit is linked", "82 labelled events"). Rule answers are no longer reworded; `sane()` rejects links and the flipped-chance claim. Docs-only answers can still be wrong in ways a number check misses; the guard is a heuristic.
+- [x] [C] "within 730 days" was read as 730 homes by the project parser. Fixed and tested.
+- [x] [C] Assistant corpus no longer includes unverified Cupertino facts from HANDOFF.md (the 0.5B model quoted an address from it).
+- [~] [C] AI replies take 27 to 56 s with 1.5B on this GPU (0.5B: 10 to 20 s but unfaithful). 45 s limit, "Thinking Ns" timer and rule-answer-only guard are done. Open: a faster faithful model, or streaming the reply so it feels faster; test on a second machine.
 - [x] [C] Download progress no longer moves backwards (phases still not shown separately).
 - [x] [C] Range shows "About 50%" when rounding collapses it (no test yet).
 - [x] [C] Chat gaps: greeting, "what if 10 more homes" (re-scores the last project), "how do I use this".

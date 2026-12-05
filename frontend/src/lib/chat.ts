@@ -31,7 +31,11 @@ const TYPE_WORDS: [RegExp, string][] = [
 
 const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9+ ]/g, " ").replace(/\s+/g, " ").trim();
 
-export function parseProject(q: string, model: Model): { project: ProjectInput; assumed: string[] } | null {
+// "within 730 days" is the label window, not a home count.
+const no730 = (s: string) => s.replace(/\b730[- ]?days?\b/gi, " ");
+
+export function parseProject(question: string, model: Model): { project: ProjectInput; assumed: string[] } | null {
+  const q = no730(question);
   const text = norm(q);
   const units = /(\d[\d,]*)\s*(?:-\s*)?(?:affordable|lower|low income|deed|unit|home|apartment|dwelling)/.exec(q.toLowerCase().replace(/,/g, ""))
     ?? /(\d+)/.exec(q.replace(/,/g, ""));
@@ -187,7 +191,7 @@ export const FALLBACK = [
 ];
 
 export function answerQuestion(question: string, ctx: ChatContext): string[] {
-  const q = norm(question);
+  const q = norm(no730(question));
   if (!q) return ["Ask me about a project, the model's accuracy, its inputs, or Cupertino."];
   const wantsScore =
     (/\b(likely|chance|odds|predict|estimate|score|permit|will)\b/.test(q) && /\d/.test(q)) ||

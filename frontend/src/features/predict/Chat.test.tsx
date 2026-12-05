@@ -35,10 +35,16 @@ it("answers with the rules until the user turns the AI on, then uses the AI word
   fireEvent.click(screen.getByRole("button", { name: /Turn on AI wording/ }));
   expect(await screen.findByText(/AI wording is on/)).toBeInTheDocument();
 
-  phrase.mockResolvedValueOnce("Spoken answer.");
+  // A rule answer is shown as is, even with the AI on.
   ask("60 affordable homes in Santa Clara");
+  expect(await screen.findAllByText(RULE)).toHaveLength(2);
+  expect(phrase).not.toHaveBeenCalled();
+
+  // A question no rule covers goes to the AI, with no model facts attached.
+  phrase.mockResolvedValueOnce("Spoken answer.");
+  ask("tell me something interesting");
   expect(await screen.findByText("Spoken answer.")).toBeInTheDocument();
-  expect(phrase.mock.calls[0]![2]).toMatch(/chance/); // the browser model's numbers are what the AI is given
+  expect(phrase.mock.calls[0]![2]).toBeUndefined();
 });
 
 it("keeps the rule answer when the AI's reply is rejected", async () => {
@@ -47,6 +53,6 @@ it("keeps the rule answer when the AI's reply is rejected", async () => {
   await screen.findByText(/AI wording is on/);
 
   phrase.mockResolvedValueOnce(null);
-  ask("40 affordable homes in Santa Clara");
-  expect(await screen.findByText(RULE)).toBeInTheDocument();
+  ask("tell me something interesting");
+  expect(await screen.findByText(/will not guess/)).toBeInTheDocument();
 });

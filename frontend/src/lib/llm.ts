@@ -52,6 +52,8 @@ Never write links or URLs. Never do arithmetic and never flip a number's meaning
 If the answer is not there, say "I can't find that in the project documents." The label means "no permit linked within 730 days in self-reported data"; never call a project confirmed stalled.`;
 
 const REPLY_LIMIT_MS = 45_000;
+// 0.5B answers in about 10 to 20 s but invented reasons in a test; 1.5B is slower (about 50 s on one GPU) and stays the default.
+export const MODEL_SIZE: "0.5B" | "1.5B" = "1.5B";
 export const hasWebGPU = () => typeof navigator !== "undefined" && "gpu" in navigator;
 
 type Gpu = { requestAdapter(): Promise<{ features: Set<string> } | null> };
@@ -65,7 +67,7 @@ export function loadModel(onProgress: (fraction: number, text: string) => void):
   loading ??= (async () => {
     const adapter = await (navigator as unknown as { gpu: Gpu }).gpu.requestAdapter();
     if (!adapter) throw new Error("No WebGPU adapter available.");
-    const id = adapter.features.has("shader-f16") ? "Qwen2.5-1.5B-Instruct-q4f16_1-MLC" : "Qwen2.5-1.5B-Instruct-q4f32_1-MLC";
+    const id = `Qwen2.5-${MODEL_SIZE}-Instruct-${adapter.features.has("shader-f16") ? "q4f16_1" : "q4f32_1"}-MLC`;
     const { CreateMLCEngine } = await import("@mlc-ai/web-llm");
     engine = await CreateMLCEngine(id, { initProgressCallback: (p) => onProgress(p.progress, p.text) });
   })().catch((e) => {

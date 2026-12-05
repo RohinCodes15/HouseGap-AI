@@ -96,7 +96,9 @@ export function Chat({ model, evaluation, snapshot }: ChatContext) {
     let paragraphs = rule;
     let cited: Chunk[] | undefined;
     const sources = retrieve(bare, corpus.current);
-    if (ai === "on" && !greet && (facts || sources.length)) {
+    // A rule answer is already correct and in plain words, so it is never reworded: in a test the 1.5B model turned
+    // "3 labelled events" into "82 labelled events". The AI only answers questions no rule covers.
+    if (ai === "on" && !greet && !facts && sources.length) {
       setBusy(true);
       try {
         const out = await phrase(bare, history, facts, sources);

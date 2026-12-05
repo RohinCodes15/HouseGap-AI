@@ -30,6 +30,7 @@ describe.skipIf(!have)("in-browser model (needs api/exports/model.json from ml/t
     const r = parseProject("40 affordable homes in Santa Clara", model)!;
     expect(r.project).toMatchObject({ li_units: 40, county: "SANTA CLARA", unit_category: "5+" });
     expect(parseProject("how accurate is it", model)).toBeNull();
+    expect(parseProject("what share had no permit within 730 days", model)).toBeNull();
   });
 
   it("answers with model figures, and only exported ones", () => {
