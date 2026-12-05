@@ -58,7 +58,7 @@ describe("scenario simulator, with projects", () => {
     expect(within(list).getAllByRole("listitem")).toHaveLength(1);
     await waitFor(() => expect(router.state.location.search).toContain("p="));
     expect(within(list).getByText(/statewide .* projects had a linked building permit within 730 days/i)).toBeInTheDocument();
-    const modelLine = screen.getByText(/no model estimate is shown for any project/i);
+    const modelLine = screen.getByText(/each project shows the model's estimate/i);
     expect(modelLine.textContent).not.toMatch(/\d%/);
   });
 

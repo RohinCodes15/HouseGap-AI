@@ -1,4 +1,4 @@
-import { grounded, retrieve, type Chunk } from "./llm";
+import { grounded, retrieve, sane, type Chunk } from "./llm";
 
 const chunks: Chunk[] = [
   { id: "S1", title: "Phase 1 > Target", text: "Label stalled = no linked building permit within 730 days. Stalled share, primary 68.2%." },
@@ -14,6 +14,15 @@ describe("retrieve", () => {
   });
   it("returns nothing when no term matches", () => {
     expect(retrieve("weather forecast tomorrow", chunks)).toEqual([]);
+  });
+});
+
+describe("sane", () => {
+  it("rejects links and a flipped no-permit share when there is no model output", () => {
+    expect(sane("See https://zillow.com", true)).toBe(false);
+    expect(sane("There is a 68.2% chance a permit will be linked.", false)).toBe(false);
+    expect(sane("68.2% had no permit linked within 730 days.", false)).toBe(true);
+    expect(sane("The model estimates a 40% chance a permit is linked.", true)).toBe(true);
   });
 });
 

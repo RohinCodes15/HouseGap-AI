@@ -74,23 +74,27 @@ Owner in brackets: C = Claude Code, X = Codex.
 Broken or wrong now
 - [x] [C] Methodology Model tab now shows the real accuracy panel.
 - [x] [C] Legend no longer says no model exists.
-- [~] [C] AI wording can invert a fact. Prompt now forbids flipping and arithmetic; NOT re-verified in the browser, no meaning check in code. Asked "what share had no permit within 730 days", the AI said 68.2% is the chance a permit IS linked (68.2% is the no-permit share). `grounded()` checks numbers only, not meaning. Add a meaning check (or let the AI reword only rule answers) and add a test.
-- [~] [C] AI replies take about 50 s on an AMD RDNA2 GPU. Added a 45 s limit that keeps the rule answer; 0.5B model and elapsed-time display still to do.
+- [x] [C] AI wording can invert a fact: prompt forbids flipping and arithmetic, and `sane()` in `llm.ts` rejects links and a "chance a permit is linked" claim made without model output (heuristic, unit-tested). Not re-run against the real model.
+- [~] [C] AI replies take about 50 s on an AMD RDNA2 GPU. Done: 45 s limit that keeps the rule answer, and a visible "Thinking Ns" timer. Still to do: try the 0.5B model.
 - [x] [C] Download progress no longer moves backwards (phases still not shown separately).
 - [x] [C] Range shows "About 50%" when rounding collapses it (no test yet).
-- [ ] [C] Chat gaps: "hello" and "what if 10 more homes" get the canned fallback; "how do I use this" returns the factor list.
+- [x] [C] Chat gaps: greeting, "what if 10 more homes" (re-scores the last project), "how do I use this".
 - [x] [C] Brier baseline is 0.1865 in the data; README now says 0.186 like the app.
 
 Half built
 - [ ] [X] Projects page and Dashboard "Not available yet" panels (funnel, statewide list, map) wait on `api/exports/projects.json`, which does not exist. Export it (project-level rows with approximate areas only) or remove the panels.
-- [ ] [C] Scenarios page uses statewide rates, not the new model. Let a scenario project take its chance from the model.
-- [ ] [C] What-if re-scoring, source cards, Cupertino tour, voice input (chosen bot features).
+- [x] [C] Scenarios: each project shows the model estimate (Santa Clara County) with a "Use the model estimate" button.
+- [x] [C] What-if re-scoring, source cards (cited passages under AI answers), Cupertino tour (chip in chat), voice input (feature-detected; browser speech service may send audio to its provider), Zillow and Redfin links.
 - [ ] [C] Fine-tune: `ml/assistant/sft.jsonl` has 3 seed rows; Colab QLoRA and Ragas not run.
 
 Not verified
 - [ ] Safari, Firefox, screen reader, mobile layout; full `npm run build` and tests after the latest UI edits by another session (uncommitted changes in 9 frontend files).
 - [ ] [X] Splits grouped by project (HANDOFF Phase 2 condition 1); Cupertino facts; linkage recall gap.
 - [ ] Deploy (static, no key needed): needs the user's go-ahead and the right Vercel account. `HANDOFF.md` is in the public corpus.
+
+## Home links in the chat
+
+Mention an address, Zillow, Redfin or a listing and the chat adds two link chips: Zillow (a `zillow.com/homes/<place>_rb/` search) and Redfin (a web search limited to redfin.com, because Redfin has no stable free-text search URL). Links are built in code, never by the AI model, and open in a new tab. The place name goes to those sites only if the user clicks. The model scores approved affordable-housing projects, not listings; the chat says so. Not affiliated with Zillow or Redfin.
 
 ## Data
 

@@ -3,6 +3,7 @@ import { useSearchParams } from "react-router";
 import { Notice } from "../../components/Panels";
 import { Provenance } from "../../components/Provenance";
 import { categoryLabel, int, lowerIncome } from "../../lib/data";
+import { useModel } from "../../lib/model";
 import {
   effectiveChance,
   MAX_HOMES,
@@ -24,6 +25,7 @@ const ANNOUNCE_DELAY_MS = 700;
 
 export function PipelineScenario({ s }: { s: Snapshot }) {
   const [params, setParams] = useSearchParams();
+  const model = useModel().data;
   const rates = useMemo(() => typeRates(s), [s]);
   const types = rates.map((r) => r.type);
   // Rows live in local state so controls respond instantly (a held arrow key repeats faster than a URL update).
@@ -122,11 +124,11 @@ export function PipelineScenario({ s }: { s: Snapshot }) {
               </div>
             </div>
             <p className="small muted model-line">
-              <Provenance kind="modeled" source="needs the model" /> No model estimate is shown for any project here. Use Predict to score a single project.
+              <Provenance kind="modeled" source="in-browser model" /> Each project shows the model's estimate beside the statewide history; you can copy it into your own chance. Use Predict for a full profile.
             </p>
             <ul className="srows" aria-label="Hypothetical projects">
               {rows.map((r, i) => (
-                <ScenarioRowCard key={`${i}-${r.type}`} index={i} row={r} rates={rates} onChange={(next) => update(i, next)} onRemove={() => remove(i)} />
+                <ScenarioRowCard key={`${i}-${r.type}`} index={i} row={r} rates={rates} model={model} onChange={(next) => update(i, next)} onRemove={() => remove(i)} />
               ))}
             </ul>
           </>

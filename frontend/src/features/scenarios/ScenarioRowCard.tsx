@@ -1,4 +1,6 @@
+import { linkedChance } from "../../components/ModelPanel";
 import { Provenance } from "../../components/Provenance";
+import { scoreProject, type Model } from "../../lib/model";
 import { categoryLabel, int, SMALL_SAMPLE_N } from "../../lib/data";
 import { effectiveChance, MAX_HOMES, MIN_HOMES, type ScenarioRow, type TypeRate } from "../../lib/scenario";
 
@@ -6,11 +8,16 @@ interface RowProps {
   index: number;
   row: ScenarioRow;
   rates: TypeRate[];
+  model?: Model;
   onChange: (next: ScenarioRow) => void;
   onRemove: () => void;
 }
 
-export function ScenarioRowCard({ index, row, rates, onChange, onRemove }: RowProps) {
+export function ScenarioRowCard({ index, row, rates, model, onChange, onRemove }: RowProps) {
+  // Cupertino is in Santa Clara County, so the model's county history for it is used; other inputs stay at zero.
+  const modeled = model
+    ? linkedChance(scoreProject(model, { unit_category: row.type, owner: false, li_units: row.homes, above_mod_units: 0, mod_units: 0, density_bonus: false, li_ndr_units: 0, county: "SANTA CLARA" }))
+    : null;
   const rate = rates.find((r) => r.type === row.type);
   const starting = rate?.startingPercent ?? 0;
   const yours = effectiveChance(row, rates);
@@ -51,6 +58,15 @@ export function ScenarioRowCard({ index, row, rates, onChange, onRemove }: RowPr
             {(rate?.n ?? 0) < SMALL_SAMPLE_N && <span className="badge-small"> Small sample, read with caution.</span>}
           </p>
           <p className="small muted">A floor: unreported permits count as none.</p>
+          {modeled && (
+            <>
+              <Provenance kind="modeled" source="in-browser model, Santa Clara County" />
+              <p className="small">
+                Model estimate for this size and type: <b className="num">{modeled.low === modeled.high ? `about ${modeled.point}` : `${modeled.low} to ${modeled.high}`}%</b> chance of a linked permit.{" "}
+                <button type="button" className="btn ghost small" onClick={() => onChange({ ...row, chance: modeled.point })}>Use the model estimate</button>
+              </p>
+            </>
+          )}
         </div>
 
         <div className="srow-yours">

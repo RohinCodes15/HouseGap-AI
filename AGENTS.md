@@ -78,7 +78,7 @@ Codex (data, pipeline, backend):
 5. Check the linkage recall gap (about 6% of stalled labels) flagged in the audit.
 
 Checklist from the live-app walkthrough (2026-12-04). Full list with owners is in README.md "Unfinished". Tick items there when done.
-- Claude: Methodology and Dashboard still say no model exists; AI can invert a fact (grounded() checks numbers only); AI takes about 50 s per reply; progress bar jumps back; "hello", "what if" and "how do I use this" answers; Brier rounding mismatch; Scenarios not using the model.
+- Claude: done in 2026-12-04 pass: stale no-model text, AI guard (`sane()`), reply limit and timer, what-if, source cards, Cupertino tour, voice, Zillow and Redfin links, Scenarios model estimate, phone-width overflow (`.grid`, `.panel`, `.chat-log`). Still open: 0.5B model trial, SFT data and Colab run, Safari, Firefox and screen-reader checks.
 - Codex: `api/exports/projects.json` is missing, so the Projects map, list and funnel stay "not available".
 
 Both:

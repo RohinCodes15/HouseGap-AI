@@ -37,9 +37,18 @@ export function grounded(answer: string, context: string): boolean {
   return nums.every((n) => context.includes(n) || context.includes(n.replace(/,/g, "")));
 }
 
+/**
+ * Heuristic meaning guard (numbers alone cannot catch a flipped meaning): the language model never writes links, and
+ * without model output it may not claim a "chance a permit is linked" because the only shares in the documents are no-permit shares.
+ */
+export function sane(answer: string, hasFacts: boolean): boolean {
+  if (/https?:|www\./i.test(answer)) return false;
+  return hasFacts || !/chance[^.]*\blinked|linked[^.]*\bchance/i.test(answer);
+}
+
 const SYSTEM = `You are the assistant inside HousingGap AI, a California affordable-housing prototype. Answer in plain, friendly English in 2 to 4 short sentences.
 Use ONLY the sources and the Model output below. Quote numbers exactly and never invent a number or probability. Cite sources like [S3] after facts taken from them.
-Never do arithmetic and never flip a number's meaning: a share described as "no permit" stays "no permit"; do not restate it as the chance a permit is linked.
+Never write links or URLs. Never do arithmetic and never flip a number's meaning: a share described as "no permit" stays "no permit"; do not restate it as the chance a permit is linked.
 If the answer is not there, say "I can't find that in the project documents." The label means "no permit linked within 730 days in self-reported data"; never call a project confirmed stalled.`;
 
 const REPLY_LIMIT_MS = 45_000;
@@ -88,5 +97,5 @@ export async function phrase(question: string, history: Turn[], facts: string | 
   }).finally(() => clearTimeout(timer));
   if (reply.choices[0]?.finish_reason === "abort") return null;
   const answer = reply.choices[0]?.message.content?.trim();
-  return answer && grounded(answer, `${question}\n${context}`) ? answer : null;
+  return answer && sane(answer, Boolean(facts)) && grounded(answer, `${question}\n${context}`) ? answer : null;
 }

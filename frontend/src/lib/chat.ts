@@ -66,7 +66,7 @@ function describeScore(model: Model, project: ProjectInput, assumed: string[]): 
   const top = [...est.contributions].sort((a, b) => Math.abs(b.effect) - Math.abs(a.effect)).slice(0, 3);
   const where = project.county ? `${project.county.toLowerCase().replace(/(^|\s)\w/g, (c) => c.toUpperCase())} County` : "an average county";
   return [
-    `For ${int(project.li_units)} lower-income ${categoryLabel(project.unit_category).toLowerCase()} in ${where}, the model estimates a ${low}% to ${high}% chance that a building permit is linked within 730 days (most likely about ${point}%).`,
+    `For ${int(project.li_units)} lower-income ${categoryLabel(project.unit_category).toLowerCase()} in ${where}, the model estimates ${low === high ? `about a ${point}%` : `a ${low}% to ${high}%`} chance that a building permit is linked within 730 days${low === high ? "" : ` (most likely about ${point}%)`}.`,
     `Biggest factors: ${top.map((t) => `${(FACTOR_LABEL[t.feature] ?? t.feature).toLowerCase()} (${t.effect >= 0 ? "raises" : "lowers"} the chance of no permit)`).join("; ")}.`,
     `Based on ${int(est.comparable_training_n)} comparable statewide projects. Assumptions: ${assumed.length ? assumed.join("; ") : "none beyond what you said"}. Other inputs set to zero, so use the Predict form for a full profile. An estimate, not a permit decision.`,
   ];
@@ -110,6 +110,76 @@ const LIMITS = [
   "A permit is not a completed home.",
   "The model is statewide and associational. It does not show that any action would change the outcome, and it is not a permit decision tool.",
 ];
+
+const titleCase = (s: string) => s.toLowerCase().replace(/(^|\s)\w/g, (c) => c.toUpperCase());
+
+/** "What if 10 more homes": re-run the model on the last project with one change and show old and new ranges. Null if nothing changed. */
+export function whatIf(question: string, prev: ProjectInput, model: Model): { paragraphs: string[]; next: ProjectInput } | null {
+  const q = question.toLowerCase().replace(/,/g, "");
+  if (!/what if|instead|more|fewer|less|make it|change|density bonus|owner/.test(q)) return null;
+  const next = { ...prev };
+  const more = /(\d+)\s*(?:more|extra|additional)/.exec(q);
+  const fewer = /(\d+)\s*(?:fewer|less)/.exec(q);
+  const set = /(?:make it|instead|with|to|have)\s+(\d+)\s*(?:homes|units|apartments|affordable)?/.exec(q);
+  if (more) next.li_units = prev.li_units + Number(more[1]);
+  else if (fewer) next.li_units = Math.max(1, prev.li_units - Number(fewer[1]));
+  else if (set) next.li_units = Number(set[1]);
+  if (/density bonus/.test(q)) next.density_bonus = !/\b(no|without|remove)\b/.test(q);
+  if (/\bowner/.test(q)) next.owner = true;
+  const county = Object.keys(model.county_prior).find((c) => q.includes(c.toLowerCase()));
+  if (county) next.county = county;
+  if (next.li_units < 1 || next.li_units > 5000 || JSON.stringify(next) === JSON.stringify(prev)) return null;
+  const a = linkedChance(scoreProject(model, prev));
+  const b = linkedChance(scoreProject(model, next));
+  const range = (r: typeof a) => (r.low === r.high ? `about ${r.point}%` : `${r.low}% to ${r.high}% (most likely about ${r.point}%)`);
+  const paragraphs = [
+    `Before: ${int(prev.li_units)} lower-income homes, ${range(a)} chance a permit is linked within 730 days. After the change: ${int(next.li_units)} homes${next.density_bonus && !prev.density_bonus ? " with a density bonus" : ""}${next.county !== prev.county ? ` in ${titleCase(next.county)} County` : ""}, ${range(b)}.`,
+    "That is a what-if on past patterns, not a forecast, and other inputs stay at zero. Use the Predict form for a full profile.",
+  ];
+  return { paragraphs, next };
+}
+
+export interface HomeLink { label: string; href: string }
+const ADDRESS = /\b\d{1,6}\s+[A-Za-z0-9.' ]{2,40}?\s(?:st|street|ave|avenue|blvd|boulevard|rd|road|dr|drive|ln|lane|way|ct|court|pl|place|ter|terrace|cir|circle|pkwy)\b\.?(?:,\s*[A-Za-z .]{2,30})?/i;
+const WANTS_LINKS = /zillow|redfin|listing|for sale|for rent|photos|virtual tour|walk ?through|see inside|see the (?:home|house|property)|looking at (?:a|the|this|that) (?:\w+ )?(?:home|house|property|apartment|condo)/i;
+export const findAddress = (q: string) => ADDRESS.exec(q)?.[0]?.trim();
+
+/**
+ * Zillow and Redfin search links, built here (never by the language model) from a place the user gave. Nothing is sent
+ * to either site unless the user clicks. The Redfin link is a web search limited to redfin.com because Redfin has no
+ * stable search URL for a free-text place.
+ */
+export function homeLinks(question: string, project?: ProjectInput): { text: string; links: HomeLink[] } | null {
+  const addr = findAddress(question);
+  if (!addr && !WANTS_LINKS.test(question)) return null;
+  const place = addr ?? (project?.county ? `${titleCase(project.county)} County` : /cupertino/i.test(question) ? "Cupertino" : "");
+  if (!place) return { text: "Tell me an address, city or county and I will make Zillow and Redfin links for it.", links: [] };
+  const where = /,\s*ca\b/i.test(place) ? place : `${place}, CA`;
+  return {
+    text: "These links open Zillow and Redfin in a new tab so you can look at the place yourself. The model scores approved affordable-housing projects from state records, not individual listings. The place is sent to those sites only if you click.",
+    links: [
+      { label: `Zillow: ${place}`, href: `https://www.zillow.com/homes/${encodeURIComponent(where.replace(/[,.]/g, " ").trim().replace(/\s+/g, "-"))}_rb/` },
+      { label: `Redfin: ${place} (web search of redfin.com)`, href: `https://www.google.com/search?q=${encodeURIComponent(`site:redfin.com ${where}`)}` },
+    ],
+  };
+}
+
+/** The 60-second Cupertino tour: one step per click, every number from the exported snapshot and model. */
+export function tourSteps(ctx: ChatContext): string[][] {
+  const s = ctx.snapshot;
+  if (!s) return [["The Cupertino snapshot is not loaded, so I cannot run the tour."]];
+  const rows = s.cohort.cupertino;
+  const big = [...rows].sort((a, b) => b.lower_income_units - a.lower_income_units)[0];
+  const sc = big ? scoreProject(ctx.model, { unit_category: big.unit_category, owner: false, li_units: big.lower_income_units, above_mod_units: 0, mod_units: 0, density_bonus: false, li_ndr_units: 0, county: "SANTA CLARA" }) : null;
+  const r = sc ? linkedChance(sc) : null;
+  return [
+    cupertino(s).slice(0, 1),
+    [`The state record has ${rows.length} labelled lower-income entitlements for Cupertino, 2018 to 2023. ${rows.every((x) => x.no_linked_permit) ? "None has a linked building permit within 730 days." : "Not all lack a linked permit."} Three records are a case study, not a trend.`],
+    big ? [`One entitlement carries the weight: ${int(big.lower_income_units)} lower-income homes approved ${big.entitled.slice(0, 10)}. The other records are tiny by comparison.`] : ["No Cupertino entitlements found."],
+    r ? [`For a project that size in Santa Clara County, the statewide model estimates ${r.low === r.high ? `about ${r.point}%` : `${r.low}% to ${r.high}%`} chance a permit is linked within 730 days. Cupertino has too few records to test the model locally, so treat this as context only.`] : [],
+    [...LIMITS.slice(0, 2), "That is the tour. Ask me anything else, or try the Predict form."],
+  ].filter((x) => x.length);
+}
 
 /** Returned when no rule matched; the UI sends such questions to the language-model route instead. */
 export const FALLBACK = [

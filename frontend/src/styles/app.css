@@ -86,8 +86,8 @@ main { display: block; padding-bottom: calc(var(--tabbar-h) + var(--space-6) + e
 .section { display: grid; gap: var(--space-5); margin-top: var(--space-8); }
 .section:first-child { margin-top: 0; }
 .section-head { display: grid; gap: var(--space-3); }
-.grid { display: grid; gap: var(--space-5); }
-.panel { background: var(--color-surface); border: 1px solid var(--color-rule); border-radius: var(--radius-card); padding: var(--space-5); display: grid; gap: var(--space-4); align-content: start; transition: border-color var(--dur-ui), box-shadow var(--dur-ui), transform var(--dur-ui) var(--ease-out); }
+.grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
+.panel { background: var(--color-surface); border: 1px solid var(--color-rule); border-radius: var(--radius-card); padding: var(--space-5); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); align-content: start; transition: border-color var(--dur-ui), box-shadow var(--dur-ui), transform var(--dur-ui) var(--ease-out); }
 a.panel { color: inherit; text-decoration: none; }
 a.panel:hover { border-color: var(--color-border-strong); box-shadow: var(--shadow-pop); }
 a.panel:active { transform: scale(0.99); }
@@ -471,7 +471,7 @@ tr.is-selected { background: var(--color-observed-wash); }
 html { scrollbar-color: var(--color-border-strong) transparent; }
 
 /* predict */
-.predict-grid { display: grid; gap: var(--space-5); align-items: start; }
+.predict-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); align-items: start; }
 .form-group { margin: 0; padding: var(--space-4) 0 0; border: 0; border-top: 1px solid var(--color-rule); display: grid; gap: var(--space-4); min-width: 0; }
 .form-group legend { padding: 0 var(--space-3) 0 0; font: 600 var(--step--1) / 1 var(--font-body); letter-spacing: 0.04em; color: var(--color-ink-muted); }
 .field-grid { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); align-items: end; }
@@ -490,7 +490,7 @@ html { scrollbar-color: var(--color-border-strong) transparent; }
   .predict-grid { grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: var(--space-6); }
   .predict-grid .result-panel { position: sticky; top: calc(var(--nav-h) + var(--space-4)); }
 }
-.chat-log { display: grid; gap: var(--space-3); max-height: 380px; overflow-y: auto; }
+.chat-log { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-3); max-height: 380px; overflow-y: auto; }
 .bubble { max-width: min(60ch, 100%); padding: var(--space-3) var(--space-4); border-radius: var(--radius-card); line-height: 1.5; }
 .bubble.bot { justify-self: start; background: var(--color-modeled-wash); border: 1px solid var(--color-rule); border-top-left-radius: 2px; }
 .bubble.you { justify-self: end; background: var(--color-ink); color: var(--color-paper); border-top-right-radius: 2px; }
