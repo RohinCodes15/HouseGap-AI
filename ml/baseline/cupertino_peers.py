@@ -109,6 +109,9 @@ def main():
                 "unit_category": row.UNIT_CAT,
                 "tenure": row.TENURE,
                 "lower_income_homes": int(row.li_dr_units),
+                "moderate_homes": int(row.MOD_INCOME_DR),
+                "market_rate_homes": int(row.ABOVE_MOD_INCOME),
+                "other_lower_income_homes": int(row.li_ndr_units),
                 "density_bonus": bool(row.DENSITY_BONUS_TOTAL > 0),
                 "no_permit_730d": bool(row.stalled_hi == 1),
             }

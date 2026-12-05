@@ -1,28 +1,21 @@
 import { createBrowserRouter, type RouteObject } from "react-router";
-import { StateBlock } from "../components/StateBlock";
-import { Layout, NotFound, RouteError } from "./Layout";
-
-const page = (load: () => Promise<{ default: React.ComponentType }>) => ({
-  lazy: async () => ({ Component: (await load()).default }),
-});
+import Action from "../pages/Action";
+import Check from "../pages/Check";
+import Cupertino from "../pages/Cupertino";
+import How from "../pages/How";
+import Problem from "../pages/Problem";
+import { Layout, NotFound } from "./Layout";
 
 export const routes: RouteObject[] = [
   {
     path: "/",
     Component: Layout,
-    ErrorBoundary: RouteError,
-    HydrateFallback: () => (
-      <div className="page">
-        <StateBlock variant="loading" title="Loading HousingGap AI" />
-      </div>
-    ),
     children: [
-      { index: true, ...page(() => import("../features/Landing")) },
-      { path: "dashboard", ...page(() => import("../features/Dashboard")) },
-      { path: "neighbors", ...page(() => import("../features/Neighbors")) },
-      { path: "predict", ...page(() => import("../features/Predict")) },
-      { path: "methodology", ...page(() => import("../features/Methodology")) },
-      { path: "brief", ...page(() => import("../features/Brief")) },
+      { index: true, Component: Problem },
+      { path: "check", Component: Check },
+      { path: "cupertino", Component: Cupertino },
+      { path: "action", Component: Action },
+      { path: "how", Component: How },
       { path: "*", Component: NotFound },
     ],
   },
