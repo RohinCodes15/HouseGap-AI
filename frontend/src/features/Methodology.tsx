@@ -1,5 +1,6 @@
 import { useState, type ReactNode } from "react";
 import { PageHead, Stat } from "../components/Panels";
+import { Accuracy } from "./Predict";
 import { SnapshotGate } from "../components/SnapshotGate";
 import { StateBlock } from "../components/StateBlock";
 import { dateLabel, int, pct } from "../lib/data";
@@ -79,13 +80,12 @@ function ModelTab({ s }: { s: Snapshot }) {
   return (
     <div className="grid">
       <p>
-        The model will be trained on 2018 to 2021 entitlements, tuned on 2022 and tested on 2023 ({int(s.cohort.test_year_projects)} projects), with
+        The model is trained on 2018 to 2021 entitlements, tuned on 2022 and tested on 2023 ({int(s.cohort.test_year_projects)} projects), with
         Santa Clara County held out ({int(s.cohort.holdout_county_projects)} projects) to test transfer to a new region. Cupertino
-        has too few records to test on.
+        has too few records to test on. It is a logistic regression that runs in your browser; try it on the Predict page.
       </p>
-      <StateBlock variant="unavailable" level={2} title="Model card and evaluation" waitingOn="model training">
-        No model exists yet, so there are no accuracy, calibration or baseline figures. They will appear here exactly as delivered.
-      </StateBlock>
+      <Accuracy />
+      <p className="small muted">Splits are not yet grouped by project or subdivision, so these figures may be somewhat optimistic.</p>
     </div>
   );
 }
@@ -122,7 +122,7 @@ export default function Methodology() {
       <PageHead
         eyebrow="Methodology"
         title="What this is built on, and what it cannot say"
-        lede="Sources, the definition of the outcome, and the limits, all in one place."
+        lede="Where the numbers come from, how we define the outcome, and where they stop being reliable."
       />
       <div className="seg" role="group" aria-label="Methodology sections" style={{ flexWrap: "wrap", marginBottom: "var(--space-6)" }}>
         {TABS.map((t) => <button key={t} type="button" aria-pressed={tab === t} onClick={() => setTab(t)}>{t}</button>)}

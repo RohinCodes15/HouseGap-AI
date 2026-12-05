@@ -77,6 +77,10 @@ Codex (data, pipeline, backend):
 4. Publish `api/openapi.yaml` and `reports/api_contract.md` if a backend is still wanted; the app currently needs only static JSON.
 5. Check the linkage recall gap (about 6% of stalled labels) flagged in the audit.
 
+Checklist from the live-app walkthrough (2026-12-04). Full list with owners is in README.md "Unfinished". Tick items there when done.
+- Claude: Methodology and Dashboard still say no model exists; AI can invert a fact (grounded() checks numbers only); AI takes about 50 s per reply; progress bar jumps back; "hello", "what if" and "how do I use this" answers; Brier rounding mismatch; Scenarios not using the model.
+- Codex: `api/exports/projects.json` is missing, so the Projects map, list and funnel stay "not available".
+
 Both:
 - Keep README.md and this file current. Record work in your own handoff file.
 - Use `/skill-picker` before picking skills for a new task.

@@ -91,7 +91,7 @@ function Calculator({ model }: { model: Model }) {
   );
 }
 
-function Accuracy() {
+export function Accuracy() {
   const ev = useEvaluation().data;
   if (!ev) return null;
   const t = ev.test_2023;
@@ -127,7 +127,7 @@ export default function Predict() {
       <PageHead
         eyebrow="Predict"
         title="How likely is one project to reach a building permit?"
-        lede="A model estimate for a single entitled project, with the reasons behind it and an honest range. It runs in your browser."
+        lede="Describe one approved project and get an estimate of its chances, with the reasons behind it and an honest range. It all runs in your browser."
       />
       <div className="grid">
         <Notice neutral>

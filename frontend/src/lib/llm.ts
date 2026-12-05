@@ -39,8 +39,10 @@ export function grounded(answer: string, context: string): boolean {
 
 const SYSTEM = `You are the assistant inside HousingGap AI, a California affordable-housing prototype. Answer in plain, friendly English in 2 to 4 short sentences.
 Use ONLY the sources and the Model output below. Quote numbers exactly and never invent a number or probability. Cite sources like [S3] after facts taken from them.
+Never do arithmetic and never flip a number's meaning: a share described as "no permit" stays "no permit"; do not restate it as the chance a permit is linked.
 If the answer is not there, say "I can't find that in the project documents." The label means "no permit linked within 730 days in self-reported data"; never call a project confirmed stalled.`;
 
+const REPLY_LIMIT_MS = 45_000;
 export const hasWebGPU = () => typeof navigator !== "undefined" && "gpu" in navigator;
 
 type Gpu = { requestAdapter(): Promise<{ features: Set<string> } | null> };
@@ -76,11 +78,15 @@ export async function phrase(question: string, history: Turn[], facts: string | 
     facts ? `Model output (computed in the browser):\n${facts}` : "",
     ...sources.map((s) => `[${s.id}] (${s.title})\n${s.text}`),
   ].filter(Boolean).join("\n\n");
-  const reply = await engine.chat.completions.create({
+  const e = engine;
+  // Slow GPUs can take a minute; past the limit the caller keeps the rule answer.
+  const timer = setTimeout(() => e.interruptGenerate(), REPLY_LIMIT_MS);
+  const reply = await e.chat.completions.create({
     messages: [{ role: "system", content: `${SYSTEM}\n\n${context}` }, ...history.slice(-4), { role: "user", content: question }],
     temperature: 0,
     max_tokens: 300,
-  });
+  }).finally(() => clearTimeout(timer));
+  if (reply.choices[0]?.finish_reason === "abort") return null;
   const answer = reply.choices[0]?.message.content?.trim();
   return answer && grounded(answer, `${question}\n${context}`) ? answer : null;
 }

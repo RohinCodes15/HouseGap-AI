@@ -23,7 +23,7 @@ City-level shortfall is derived later by aggregating project-level probabilities
 | Check | Model | Baseline |
 |---|---|---|
 | 2023 test, ranking (AUC), 582 projects | 0.67 (95% range 0.62 to 0.72) | 0.50 always guessing the average |
-| 2023 test, error (Brier) | 0.169 | 0.187 |
+| 2023 test, error (Brier) | 0.169 | 0.186 |
 | Santa Clara holdout (AUC), 183 projects | 0.83 | 0.72 unit-type only |
 
 The Santa Clara figure mostly reflects telling accessory units from large buildings; among 5+ unit projects it is 0.74. The 2023 cohort has a label-drift and reporting-lag caveat (78% no linked permit versus about 65% earlier). Splits are **not yet grouped by project or subdivision** (HANDOFF Phase 2 condition 1). No Cupertino-specific accuracy is claimed.
@@ -66,6 +66,31 @@ npm run build      # typecheck, production build, fixture check
 Two agents share this repo with strict path ownership; read `AGENTS.md` for the table, the current to-do lists and the UI changes made so far. Handoffs: `HANDOFF.md` (evidence), `HANDOFF_CLAUDE.md`, `HANDOFF_CODEX.md`.
 
 `skill-picker` is included for both Claude Code (`.claude/skills/skill-picker`) and Codex (`.agents/skills/skill-picker`). Type `/skill-picker <what you want to do>`; it recommends 3 to 6 installed skills and waits for your approval. Needs Node 18+; its scripts are read-only and make no network calls.
+
+## Unfinished: checklist (found by walking the running app, 2026-12-04)
+
+Owner in brackets: C = Claude Code, X = Codex.
+
+Broken or wrong now
+- [x] [C] Methodology Model tab now shows the real accuracy panel.
+- [x] [C] Legend no longer says no model exists.
+- [~] [C] AI wording can invert a fact. Prompt now forbids flipping and arithmetic; NOT re-verified in the browser, no meaning check in code. Asked "what share had no permit within 730 days", the AI said 68.2% is the chance a permit IS linked (68.2% is the no-permit share). `grounded()` checks numbers only, not meaning. Add a meaning check (or let the AI reword only rule answers) and add a test.
+- [~] [C] AI replies take about 50 s on an AMD RDNA2 GPU. Added a 45 s limit that keeps the rule answer; 0.5B model and elapsed-time display still to do.
+- [x] [C] Download progress no longer moves backwards (phases still not shown separately).
+- [x] [C] Range shows "About 50%" when rounding collapses it (no test yet).
+- [ ] [C] Chat gaps: "hello" and "what if 10 more homes" get the canned fallback; "how do I use this" returns the factor list.
+- [x] [C] Brier baseline is 0.1865 in the data; README now says 0.186 like the app.
+
+Half built
+- [ ] [X] Projects page and Dashboard "Not available yet" panels (funnel, statewide list, map) wait on `api/exports/projects.json`, which does not exist. Export it (project-level rows with approximate areas only) or remove the panels.
+- [ ] [C] Scenarios page uses statewide rates, not the new model. Let a scenario project take its chance from the model.
+- [ ] [C] What-if re-scoring, source cards, Cupertino tour, voice input (chosen bot features).
+- [ ] [C] Fine-tune: `ml/assistant/sft.jsonl` has 3 seed rows; Colab QLoRA and Ragas not run.
+
+Not verified
+- [ ] Safari, Firefox, screen reader, mobile layout; full `npm run build` and tests after the latest UI edits by another session (uncommitted changes in 9 frontend files).
+- [ ] [X] Splits grouped by project (HANDOFF Phase 2 condition 1); Cupertino facts; linkage recall gap.
+- [ ] Deploy (static, no key needed): needs the user's go-ahead and the right Vercel account. `HANDOFF.md` is in the public corpus.
 
 ## Data
 

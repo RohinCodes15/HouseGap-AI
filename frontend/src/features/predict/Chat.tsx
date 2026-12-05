@@ -27,7 +27,7 @@ export function Chat({ model, evaluation, snapshot }: ChatContext) {
     setAi("loading");
     try {
       corpus.current = await loadCorpus();
-      await loadModel((fraction, note) => setProgress({ fraction, note }));
+      await loadModel((fraction, note) => setProgress((p) => ({ fraction: Math.max(p.fraction, fraction), note })));
       setAi("on");
     } catch {
       setAi("error");

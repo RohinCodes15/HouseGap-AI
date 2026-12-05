@@ -29,7 +29,7 @@ export function RiskInterval({ estimate }: { estimate: ModelEstimate }) {
   return (
     <div className="risk">
       <p key={`${low}-${high}`} className="risk-range num" role="status">
-        {low}% to {high}%
+        {low === high ? `About ${low}%` : `${low}% to ${high}%`}
       </p>
       <p className="small muted">estimated chance a permit is linked within 730 days</p>
       <div className="risk-track" role="img" aria-label={label}>

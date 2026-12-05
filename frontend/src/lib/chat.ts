@@ -129,7 +129,7 @@ export function answerQuestion(question: string, ctx: ChatContext): string[] {
   if (/accura|auc|how good|validat|trust|reliab|test|baseline|calibrat/.test(q)) return accuracy(ctx.evaluation, ctx.model);
   if (/cupertino|rhna|vallco|target|shortfall/.test(q)) return cupertino(ctx.snapshot);
   if (/limit|caveat|weak|wrong|honest|cannot|can t|not|risk/.test(q) && !/\d/.test(q)) return LIMITS;
-  if (/factor|input|feature|look at|use|why|how does|explain|weigh/.test(q)) return topFactors(ctx.model);
+  if (/factor|input|feature|look at|model use|why|how does|explain|weigh/.test(q)) return topFactors(ctx.model);
   if (/data|source|label|stall|730|where/.test(q))
     return [
       "Source: California HCD Annual Progress Reports (self-reported by cities). A project is labelled by whether a building permit could be linked within 730 days of entitlement, using parcel numbers and tracking ids.",
