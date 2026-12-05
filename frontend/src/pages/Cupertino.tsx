@@ -66,7 +66,7 @@ function Neighbours({ p }: { p: Peers }) {
                 <td className="n">{int(r.permitted)}</td>
                 <td className="n">{int(r.target)}</td>
                 <td className="n">{pct(r.share ?? 0, 1)}</td>
-                <td className="n">{pr && pr.approved_lower_income_homes > 0 ? pct(pr.largest_project_share ?? 0) : "–"}</td>
+                <td className="n">{pr && pr.approved_lower_income_homes > 0 ? pct(pr.largest_project_share ?? 0, (pr.largest_project_share ?? 0) > 0.99 ? 1 : 0) : "–"}</td>
               </tr>
             );
           })}
