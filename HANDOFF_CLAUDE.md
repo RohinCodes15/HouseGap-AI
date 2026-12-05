@@ -199,3 +199,23 @@ No frontend change made. Writing a client against an unpublished contract would 
 
 ### Frontend plan once unblocked
 Zod schemas from the contract; query hooks with loading/error/retry/empty/unavailable states per screen; replace snapshot and gates screen by screen; show model version, as_of, snapshot_id and provenance on every payload; respect release-gate restrictions; scenario via backend engine; then Opus review, screenshots, a11y, reduced motion, lint, typecheck, tests, build.
+
+## Task 7: In-app model, assistant, docs and skills (2026-12-04, user-directed)
+
+### Done
+- `ml/train.py` trains the tabular model and exports `api/exports/model.json` + `reports/model_evaluation.json`. Browser scorer in `frontend/src/lib/model.ts` matches Python on 25 real rows.
+- Predict page rewritten (calculator, interval, factors, accuracy) with a chat (`lib/chat.ts` rules, optional in-browser AI in `lib/llm.ts`). Landing and pipeline-scenario wording updated. `sync-data` also builds `public/data/corpus.json`.
+- `ml/assistant/` (retrieval measured, fine-tune and Ragas written but not run).
+- Ownership changed at the user's direction (see AGENTS.md). README.md, AGENTS.md and CLAUDE.md updated. `skill-picker` added under `.claude/skills/` and `.agents/skills/`.
+
+### Verified
+- typecheck, lint, 101 tests and the production build passed before the docs edits. WebGPU exists in the built-in browser and the AI button renders.
+
+### Not verified
+- Any real answer from the in-browser AI model: the ~1 GB download did not finish (about 130 KB/s on the test link).
+- Screen reader, Safari, Firefox. Production build after the final docs edits (docs only, no code).
+- Groups-by-subdivision splits are not implemented (HANDOFF Phase 2 condition 1).
+
+### Open
+- Vercel: the connected account is not the user's; nothing is deployed.
+- To-do lists per agent are in AGENTS.md. Nothing is committed.

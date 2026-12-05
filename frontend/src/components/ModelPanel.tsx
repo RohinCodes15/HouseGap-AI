@@ -28,7 +28,7 @@ export function RiskInterval({ estimate }: { estimate: ModelEstimate }) {
   const label = `Estimated chance a permit is linked within 730 days: ${low}% to ${high}%${few ? "" : `, most likely about ${point}%`}`;
   return (
     <div className="risk">
-      <p className="risk-range num">
+      <p key={`${low}-${high}`} className="risk-range num" role="status">
         {low}% to {high}%
       </p>
       <p className="small muted">estimated chance a permit is linked within 730 days</p>

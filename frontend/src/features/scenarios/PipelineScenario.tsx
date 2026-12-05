@@ -122,7 +122,7 @@ export function PipelineScenario({ s }: { s: Snapshot }) {
               </div>
             </div>
             <p className="small muted model-line">
-              <Provenance kind="modeled" source="needs the model" /> No model estimate is shown for any project: no trained model exists yet.
+              <Provenance kind="modeled" source="needs the model" /> No model estimate is shown for any project here. Use Predict to score a single project.
             </p>
             <ul className="srows" aria-label="Hypothetical projects">
               {rows.map((r, i) => (
