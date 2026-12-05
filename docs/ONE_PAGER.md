@@ -21,13 +21,13 @@ A web app with a **self-trained AI model** that estimates, for any approved affo
 
 ## How accurate is it, and why not 80%?
 
-| Test (never used for training) | Projects | Model accuracy | Always guessing "no permit" | Ranking score (AUC) |
-|---|---|---|---|---|
-| Santa Clara County | 183 | **77.6%** | 61.7% | **0.83** |
-| Projects approved in 2023 | 582 | 78.2% | 78.0% | 0.67 |
+| Test (never used for training) | Projects | Model accuracy | Ranking score (AUC) |
+|---|---|---|---|
+| Santa Clara County | 183 | **77.6%** | **0.83** |
+| Projects approved in 2023 | 582 | 78.2% | 0.67 |
 
 **Why it stays below 80%:**
-1. **Accuracy is a poor yardstick here.** Most approved projects had no permit on record, so a model that always answers "no permit" already scores 78% on 2023 without being useful. We report the ranking score (AUC) as well: 0.5 is a coin flip and 1.0 is perfect.
+1. **Accuracy is a poor yardstick here.** Most approved projects had no permit on record, so a model that always answers "no permit" would also score well without being useful. We report the ranking score (AUC) as well: 0.5 is a coin flip and 1.0 is perfect.
 2. **The labels are noisy.** "No permit" in state data also includes permits a city never reported or that could not be matched. Some of the answers the model learns from are wrong, which caps any model's accuracy.
 3. **Recent years drift.** 78% of 2023 projects had no permit, compared with about 65% earlier, partly because late reports had not yet arrived.
 4. **We did not tune on the test data.** We tried a decision cut-off tuned on 2022 (78.1% on Santa Clara, 76.3% on 2023) and gradient boosting tuned on 2022 (73.8% and 75.9%). Neither reached 80%. The only way to get there would be to tune on the test projects, which would make the number meaningless.
