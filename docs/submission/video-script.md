@@ -10,7 +10,7 @@ Rules from the challenge: explain the model, demonstrate how it works, show our 
 | 1:05 to 1:35 | Methodology: data and label | "Our data is the state's Annual Progress Reports. We follow each approval for 730 days and ask if a permit was linked. We drop projects we have not watched long enough, and we never use permit information as an input, so the model cannot cheat." |
 | 1:35 to 2:10 | Predict: change county and units | "This is our own logistic regression, trained on 2,944 projects. We tuned its regularisation on 2022 and tested on 2023. Enter a project and it gives a chance range, and the bars show why. More market-rate homes push the estimate up, and a larger share of lower-income homes pushes it down." |
 | 2:10 to 2:40 | Predict: How good is it? panel | "On 2023 projects it never saw, the ranking score is 0.67 against 0.50 for guessing, and the error is lower than always guessing the average. Held-out Santa Clara County scores 0.83, mostly from telling small accessory units from big buildings. The score is modest, and we say why: the data is self-reported and 2023 has reporting lag." |
-| 2:40 to 3:05 | Scenarios | "Scenarios lets a planner change a project and watch the estimate move. It is labelled hypothetical, because it shows association, not cause." |
+| 2:40 to 3:05 | Neighbors | "Cupertino next to the other 15 places in Santa Clara County: plain counts of lower-income homes reported against each target. Observed data, no model." |
 | 3:05 to 3:30 | City brief, click Print | "Planners can print a one-page brief or download the numbers." |
 | 3:30 to 3:50 | Methodology limits | "Limits: statewide training, not Bay-Area-only. Only three Cupertino events, so no Cupertino accuracy claim. Next we will compare other models and add local data." |
 | 3:50 to 4:00 | Title card with names and repo link | "Code and run steps are in our GitHub README. Thank you." |
@@ -19,5 +19,4 @@ Rules from the challenge: explain the model, demonstrate how it works, show our 
 - [ ] No school name in slides, voice, browser tabs, bookmarks, desktop, or window titles
 - [ ] Names shown on screen at the start and end
 - [ ] Numbers match the evaluation report and the live app
-- [ ] The AI chat is off (rule answers only), or say it is optional wording
 - [ ] Reduced distractions: close notifications, hide other tabs
