@@ -187,7 +187,7 @@ Submission owner: Claude owns the demo script and submission checklist (rubric d
 ## 12. Risks and open items
 - Originality: existing tools found are descriptive; the closest analogues are the City of Los Angeles Housing Element parcel-level development-probability regression and the UC Davis RHNA audit. Methodology must name both and state the difference (statewide APR-based project conversion within 730 days, aggregated against remaining targets, with explicit provenance). The originality scan opened only one page, so "no California ML shortfall predictor found" is weak evidence and must be worded that way.
 - The training set is 2018-2021 entitlements (1,876 events in the metrics file); any "comparable projects" count must come from the API.
-- The Artificiathon rubric supplied to date is not available to me; `docs/judging-rubric.md` is provisional (see that file).
+- The official rubric (7 criteria, 40 points) is now in `docs/judging-rubric.md`; the earlier 10-criterion mapping was an assumption and is superseded.
 - RHNA progress "units" semantics unconfirmed.
 - Basemap provider and licence unchosen.
 - Model may not beat simple baselines on the temporal test (2023 drift); the UI must report baselines honestly.

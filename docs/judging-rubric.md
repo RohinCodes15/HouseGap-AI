@@ -1,28 +1,46 @@
-# Judging rubric mapping (PROVISIONAL)
+# Judging rubric mapping (OFFICIAL, from the challenge page)
 
-The actual Artificiathon 2026 rubric (10 criteria, 40 points) was not included in the task and a web search on 2026-12-04 found no published copy. The ten criteria and the 4-points-each split below are an ASSUMPTION built from common hackathon rubrics. Do not treat the names or weights as official. When the user supplies the real rubric, replace the "Criterion" column and re-point the rows; the feature and evidence columns are designed to survive that swap.
+Source: the challenge page on Devpost, copied by the team on 2026-12-04. Bay Area high school AI hackathon. We enter the **Advanced division**, team of three: Sarthak Aggarwal, Rohin Pidathala, Roshan Challa.
 
-Evidence rule: nothing in the "Evidence" column may be asserted in a demo or write-up unless the artifact exists. Status values: Planned, Needs Codex, Needs Claude, Done.
+The page URL carries "2025" while this repo says "2026". Confirm the year with the organisers; nothing in the product depends on it.
 
-| # | Assumed criterion (4 pts each) | Features that earn it | Required evidence | Owner | Status |
-|---|---|---|---|---|---|
-| 1 | Problem relevance and civic impact | Landing narrative; dashboard progress vs RHNA for Cupertino; pace-needed arithmetic | Observed figures with sources (RHNA progress file, cycle 5 and 6); statewide 9.1% cycle 5 statistic | Claude (UI), Codex (export) | Planned |
-| 2 | Originality and innovation | Provenance model (observed / modeled / hypothetical); 730-day pipeline-attrition framing; APN-based permit linkage | Originality scan in `HANDOFF.md` (descriptive tools only found; no California ML shortfall predictor found, unverified for private tools); linkage audit | Claude, Codex | Planned |
-| 3 | Technical complexity and engineering quality | Typed frontend with runtime API validation; accessible map; reproducible pipeline | Test suites (unit, axe, Playwright), CI-style run log, reproducible scripts with manifest hashes | Claude (frontend), Codex (pipeline) | Planned |
-| 4 | AI/ML quality and soundness | Project-level 730-day model with temporal and geographic holdout, calibration, baselines | Evaluation report with test-year 2023 and Santa Clara holdout metrics, per-category and Los Angeles-separate results, baseline comparison | Codex | Needs Codex |
-| 5 | Data rigor and honesty | Methodology center: label definition, censoring, linkage audit, limitations | Audit results (strict precision 91.7% on 60 pairs), `feasibility_metrics.json`, limitation list including 2023 drift and Cupertino n=3 | Codex (numbers), Claude (display) | Evidence exists from Phase 1; display Planned |
-| 6 | Explainability and transparency | Predict screen: contribution bars with text equivalent, similar past projects, calibration note, model card | Model card, contribution method documented, similar-project retrieval | Codex (method), Claude (UI) | Needs Codex |
-| 7 | User experience and design | Design system, responsive layouts, motion principles, municipal features (share URL, CSV, print brief) | Screenshots at 360/768/1440, keyboard-only walkthrough recording, Lighthouse report | Claude | Planned |
-| 8 | Functionality and completeness | Six screens working end to end on real exports; scenario simulator | Playwright run covering the six flows; no placeholder numbers in production build (build check) | Claude | Planned |
-| 9 | Accessibility, ethics and responsibility | WCAG 2.2 AA target, non-colour encoding, privacy-coarsened locations, clear "not a permit decision" guardrails, no causal claims | axe results, contrast test output, manual screen-reader notes in audit log, coarsening rule documented | Claude, Codex (coarsening export) | Planned |
-| 10 | Feasibility, scalability and presentation | Static-deployable build, jurisdiction selector reusable beyond Cupertino, 2-minute demo script | Demo script, architecture diagram, statement of what is observed vs modeled vs hypothetical | Claude | Planned |
+Evidence rule: nothing in the "Evidence" column may be asserted in the video or report unless the artifact exists. Status values: Done, Partly, Needs work.
 
-## Coverage notes
-- How AI/ML is used has no dedicated row because the real criteria are unknown; rows 4 and 6 carry it. If the real rubric weights it separately, add a row evidenced by the model card and the evaluation report.
-- `reports/feasibility_metrics.json` has `min_linkage_precision_audit: null`; the audited 91.7% lives only in `HANDOFF.md`. Codex task C6 records it in a machine-readable report the UI can read; until then cite `HANDOFF.md`.
-- Criteria 4 and 6 depend on a trained model that does not exist yet. If it is not delivered, those rows are scored honestly on method and evaluation design, not on invented output, and the UI shows the "model not yet trained" state.
-- Criterion 1 evidence includes the Cupertino figures; the RHNA "units reported" definition must be confirmed first.
-- Criterion 5 is where the project is strongest today (two independent audits). Keep the audit trail visible.
+## What the challenge asks us to build
+An AI model that helps solve a problem communities in the Bay Area face, integrated into an interface its target audience can use.
 
-## Demo script skeleton (2 minutes, to be written after implementation)
-Problem (landing beat 1-2) 20 s; dashboard and explorer on Cupertino 35 s; predict with explanation 30 s; scenario with hypothetical banner 20 s; methodology and limitations 15 s.
+## What we must submit
+1. **Expository video.** Explains the model and demonstrates how it works. Must include our names. Must NOT include school names.
+2. **One-page report** (abstract style): problem, dataset, model(s), results.
+3. **GitHub repo** with ALL the code. Judges must be able to run it. See "Run it yourself" in `README.md`.
+
+Hard rule: no school name anywhere in submitted material (video, report, repo text, screenshots, commit messages, image metadata). Penalty is deductions or disqualification. Check before submitting (see checklist below).
+
+## Criteria (40 points)
+
+| # | Criterion | Pts | What judges ask | Our evidence | Where | Status |
+|---|---|---|---|---|---|---|
+| 1 | Impact | 10 | Does it solve a specific problem affecting people in the Bay Area? | Approved affordable homes that never reach a building permit; Bay Area county comparison; Cupertino and Santa Clara County case study; printable city brief for planners | Landing, Bay Area panel, `/brief`, `docs/submission/report.md` | Partly: the Bay Area view uses the state-trained model's county rates, not Bay-Area-only training |
+| 2 | Originality | 5 | Is it relatively novel and unique? | Project-level 730-day "approved but no linked permit" estimate; three-way Observed / Modeled / Hypothetical labelling on every figure; permit linkage across tracking ID and parcel number | Methodology, Landing, `HANDOFF.md` originality scan (descriptive tools only found; private tools unverified) | Done, claim stays modest |
+| 3 | Dataset and preprocessing | 5 | Is the dataset appropriate? | California HCD Annual Progress Reports (Table A2) and RHNA progress files, pinned by sha256; cohort 2018 to 2023; incomplete windows excluded, never labelled negative; leakage rules in `AGENTS.md`; linkage audit | `data/raw/MANIFEST.json`, `reports/cohort_build.json`, Methodology | Done |
+| 4 | Model | 5 | Do we train and optimise our own model, not just load a pretrained one? | Our own logistic regression trained in `ml/train.py`: regularisation chosen on 2022, county prior with smoothing, 100-refit bootstrap for ranges; exported to JSON and scored in the browser with Python-vs-browser parity tests. The optional chat uses a pretrained language model for wording only, and says so. | `ml/train.py`, `api/exports/model.json` | Done. Gap: no second model family compared (see report "Future work") |
+| 5 | Metrics | 5 | Accurate metrics? Decent performance? If poor, why? How to improve? | Test on 2023 (AUC 0.67, Brier 0.169 vs 0.186 baseline); Santa Clara holdout (AUC 0.83, 0.74 among 5+ unit projects); calibration; reporting-lag sensitivity; honest explanation for modest AUC | `reports/model_evaluation.json`, Predict "How good is it?", Methodology, report | Done |
+| 6 | Integration | 5 | Is the model in an interface people can use? | Working web app: Predict form with live estimate, contribution bars and range; Scenarios; chat; Dashboard; map; city brief; guided tour. Runs in the browser with no server or key. | `frontend/` | Done |
+| 7 | Video and report | 5 | Professional? Accurate? | Script and one-page report drafted from the evidence files | `docs/submission/video-script.md`, `docs/submission/report.md` | Needs work: record the video, final read-through |
+
+## Submission checklist
+- [ ] Video recorded, names shown, no school name spoken or shown
+- [ ] One-page report final, names included, no school name
+- [ ] GitHub repo public or shared with judges, README run steps tested on a clean machine
+- [ ] Search the repo and the video for the school name (README, docs, app footer, commit author text, screenshots)
+- [ ] Division confirmed as Advanced
+- [ ] Every number in the video matches `reports/model_evaluation.json` and the data snapshot
+
+## Where we could lose points, and the fix
+- **Impact (10):** judges want a Bay Area problem. The app trains on all of California. Lead with the nine Bay Area counties and Cupertino in the video, and say plainly that the model is statewide.
+- **Model (5):** "just loading a pretrained model" is discouraged. Say clearly that the permit model is ours, trained from scratch on public data, and that the language model in the chat is optional wording only.
+- **Metrics (5):** AUC 0.67 is modest. The report explains why (self-reported data, label noise, reporting lag in 2023) and lists improvements. Do not oversell it.
+- **Video and report (5):** professional means short, clear, no filler. Follow the script timings.
+
+## Demo script
+See `docs/submission/video-script.md` (target 3 to 4 minutes: problem, data, model, metrics, live demo, limits).

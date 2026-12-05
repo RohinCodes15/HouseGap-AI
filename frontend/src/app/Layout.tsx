@@ -106,6 +106,7 @@ export function Layout() {
           HCD. A permit that was never reported, or never matched, looks the same as no permit. HousingGap AI is a
           research prototype, not an official statement about any city or project.
         </p>
+        <p className="small">Built by Sarthak Aggarwal, Rohin Pidathala and Roshan Challa for the Artificiathon.</p>
       </footer>
 
       <nav className="tabbar" aria-label="Primary mobile">

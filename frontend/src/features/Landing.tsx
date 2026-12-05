@@ -7,6 +7,7 @@ import { CountUp } from "../components/CountUp";
 import { Skyline } from "../components/Skyline";
 import { Provenance } from "../components/Provenance";
 import { SnapshotGate } from "../components/SnapshotGate";
+import { BayAreaPanel } from "../components/BayAreaPanel";
 import { TrustStrip } from "../components/TrustStrip";
 import { dateLabel, int, lowerIncome, pct } from "../lib/data";
 import type { Snapshot } from "../lib/schema";
@@ -189,6 +190,7 @@ export default function Landing() {
     <div className="page">
       <Hero />
       <TrustStrip />
+      <div className="bay-wrap"><BayAreaPanel /></div>
       <SnapshotGate>{(s) => <Beats s={s} />}</SnapshotGate>
         <section className="beat" aria-label="What this app does">
           <span className="beat-no">05</span>

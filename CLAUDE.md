@@ -1,6 +1,6 @@
 # HousingGap AI
 
-Read AGENTS.md first (rules, target definition, leakage rules) and HANDOFF.md (current evidence and decision).
+Read AGENTS.md first (rules, target definition, leakage rules) and HANDOFF.md (current evidence and decision). The official judging rubric is `docs/judging-rubric.md` (Bay Area high school hackathon, Advanced division, 40 points). Never write a school name anywhere.
 
 Run scripts from the repo root with `.venv/bin/python scripts/<name>.py`; they import `scripts/common.py`.
 Tests: `.venv/bin/python -m pytest -q tests`.

@@ -13,7 +13,7 @@ Delivered: `docs/frontend-plan.md`, `docs/judging-rubric.md`, `HANDOFF_CLAUDE.md
 5. Stack: Vite, React 19, TypeScript strict, React Router, TanStack Query, Zod, MapLibre GL JS, d3-scale and hand-built SVG charts, Motion. Static-deployable.
 6. Visual system: Newsreader, IBM Plex Sans, IBM Plex Mono; paper/ink palette with three provenance accents; contrast ratios computed and listed in the plan; dark theme included.
 7. Scenario simulator is explicitly hypothetical and associational; no causal language.
-8. Rubric mapping is provisional because the real Artificiathon rubric was not provided (see blockers).
+8. Rubric mapping is now OFFICIAL (updated 2026-12-04 from the challenge page): 7 criteria, 40 points, Advanced division. See `docs/judging-rubric.md`. Report and video script are in `docs/submission/`.
 9. Review-driven changes: static-first model delivery; Codex starts C1-C6 now and Claude starts tier 1 on FIXTURE data; scope cut line in plan section 11; lead idea is the probability-weighted pipeline vs remaining target; "possible APR reporting gap" view; open-window 2024-2025 entitlements scored separately; training-set n comes from the API; count-up animation removed; contrast and WCAG references corrected; Claude owns demo script and submission checklist (target 21:00 PST); deployment needs user approval.
 
 ## Exact deliverables for the implementation task (next, after Codex exports exist)
@@ -23,7 +23,7 @@ Delivered: `docs/frontend-plan.md`, `docs/judging-rubric.md`, `HANDOFF_CLAUDE.md
 - Screenshots (360/768/1440), Lighthouse report, keyboard walkthrough notes recorded in this file.
 
 ## Unresolved blockers and open questions
-1. Real Artificiathon rubric (10 criteria, 40 points): not supplied; needed to finalise `docs/judging-rubric.md`. User action required.
+1. Rubric: RESOLVED 2026-12-04. Remaining user actions: confirm the challenge year (URL says 2025), record the video, final read for school names.
 2. RHNA progress "units" definition unconfirmed (Codex task C2); landing and dashboard figures cannot ship until it is.
 3. Basemap provider and its terms of use unchosen.
 4. No trained model exists; criteria depending on model output cannot be demonstrated until Codex delivers the Phase 2 model and evaluation.
@@ -58,7 +58,7 @@ Status: foundation built in `frontend/`. Nothing committed, pushed or deployed. 
 - Opus visual review: 12 findings. Fixed: chart text scaling (chart now keeps real text size and scrolls sideways on narrow screens, with a hint and the Table view), tab-bar safe-area inset plus `viewport-fit=cover`, hero dot encoding with a large "68 of 100", repeated caveat, internal jargon, amber misuse, badge radius, mobile table, 44 px tap targets under 768 px, stat letter-spacing, orphaned beat numbers on mobile, warning icon replaced by a neutral clock, Cupertino stat in the hero. Not done: merge the four unavailable panels into one compact list, one card-title style across cards, footer/page inset difference, CSV button icon, one-line badges with a separate source line. The post-fix landing and desktop dashboard were not re-reviewed by Opus; only the mobile chart was re-inspected by me.
 
 ### Blockers and open items after Task 2
-1. Real Artificiathon rubric still not supplied; `docs/judging-rubric.md` stays provisional.
+1. Rubric supplied and applied (see decision 8).
 2. RHNA "units" definition (C2) still unconfirmed; the caveat stays on every RHNA figure.
 3. Needs from Codex before the next frontend task: C1 project and jurisdiction exports (explorer, funnel, peers, reporting-gap list), C3 model and evaluation (Predict, Scenarios, Methodology model tab), C6 audit JSON.
 4. Basemap provider and licence still unchosen (map not built).

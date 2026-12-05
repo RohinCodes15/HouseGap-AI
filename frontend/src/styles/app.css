@@ -603,3 +603,15 @@ html { scrollbar-color: var(--color-border-strong) transparent; }
   .brief-block { break-inside: avoid; }
 }
 .dots-count { display: grid; gap: var(--space-2); justify-items: start; }
+
+/* Bay Area county comparison */
+.bay-wrap { margin-bottom: var(--space-7); }
+.bay { display: grid; gap: var(--space-4); }
+.bay-table { width: 100%; border-collapse: collapse; }
+.bay-table th, .bay-table td { padding: var(--space-2) var(--space-3); border-bottom: 1px solid var(--color-rule); text-align: left; font-weight: 400; }
+.bay-table thead th { font: 600 0.7rem var(--font-body); letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-ink-muted); }
+.bay-table td.num { text-align: right; width: 4.5rem; }
+.bay-bar-cell { position: relative; width: 55%; min-width: 120px; }
+.bay-bar { display: block; height: 10px; border-radius: 999px; background: var(--color-modeled); opacity: 0.85; transform-origin: left; }
+.bay-state { position: absolute; top: 4px; bottom: 4px; width: 2px; background: var(--color-ink); }
+.bay-table .is-home th, .bay-table .is-home td { background: var(--color-modeled-wash); font-weight: 600; }

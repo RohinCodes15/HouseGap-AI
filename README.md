@@ -1,6 +1,8 @@
 # HousingGap AI
 
-Artificiathon 2026 entry. Goal: flag where Cupertino's affordable (lower-income) housing pipeline is likely to fall short of its RHNA targets, with explainable predictions, a map and a scenario simulator.
+Entry to the Artificiathon, a Bay Area high school AI hackathon (**Advanced division**). Team: Sarthak Aggarwal, Rohin Pidathala, Roshan Challa. Problem: Bay Area cities approve affordable homes, but many never get a building permit. We estimate, for one approved project, the chance a permit is linked within 730 days, with explainable predictions, a Bay Area county view, a map, a scenario simulator and a printable city brief.
+
+Challenge rules we follow: the model must be ours (trained here, not just loaded), it must sit in an interface people can use, and **no school name may appear anywhere in the submission**. The 40-point rubric and submission checklist are in `docs/judging-rubric.md`. The one-page report is `docs/submission/report.md` and the video script is `docs/submission/video-script.md`.
 
 Status (2026-12-04): Phase 1 data work is done (GO in `HANDOFF.md`). A tabular model, a frontend and an in-app assistant run locally. **Nothing is deployed.** Agents and owners: `AGENTS.md`.
 
@@ -27,6 +29,18 @@ City-level shortfall is derived later by aggregating project-level probabilities
 | Santa Clara holdout (AUC), 183 projects | 0.83 | 0.72 unit-type only |
 
 The Santa Clara figure mostly reflects telling accessory units from large buildings; among 5+ unit projects it is 0.74. The 2023 cohort has a label-drift and reporting-lag caveat (78% no linked permit versus about 65% earlier). Splits are **not yet grouped by project or subdivision** (HANDOFF Phase 2 condition 1). No Cupertino-specific accuracy is claimed.
+
+## Run it yourself (for judges)
+
+Fastest path, no Python needed (the trained model and data snapshot are already in the repo):
+
+```
+cd frontend
+npm install
+npm run dev        # open http://localhost:5173
+```
+
+Then open the guided tour at `http://localhost:5173/?tour=1`. The app needs Node 20.19 or newer, runs fully in your browser and needs no account, server or API key. To rebuild the model and data from scratch, use the steps below.
 
 ## Reproduce
 

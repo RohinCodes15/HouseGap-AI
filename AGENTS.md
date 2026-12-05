@@ -2,7 +2,12 @@
 
 Phase 1 (data and feasibility) is complete: GO recorded in HANDOFF.md. Phase 2 is under way: a tabular model, a frontend and an in-app assistant exist and run, nothing is deployed. Design is in docs/frontend-plan.md. Read this file, then `HANDOFF.md` (evidence), then your own handoff file.
 
+Challenge (official rubric: `docs/judging-rubric.md`): Bay Area high school AI hackathon, Advanced division, team Sarthak Aggarwal, Rohin Pidathala, Roshan Challa. Scored out of 40: Impact 10, Originality 5, Dataset and preprocessing 5, Model 5, Metrics 5, Integration 5, Video and report 5. Submission is a video, a one-page report and a runnable GitHub repo.
+
 Rules
+- **Never write a school name anywhere** (code, docs, app, commits, screenshots, video). Disqualification risk.
+- The permit model must stay our own trained model. A pretrained model may only word answers (the optional chat) and must be described that way.
+- Lead with the Bay Area (nine counties, Cupertino) and call the training data statewide. Never imply a Bay-Area-only model.
 - Never fabricate data, metrics, predictions or citations. Every number in docs comes from a script in `scripts/` or `ml/`, or a source URL that was actually opened.
 - No commits, pushes or deployments unless the user asks.
 - The target definition and GO/NO-GO thresholds live in `scripts/common.py`. Do not change them after seeing results without recording the change and reason in HANDOFF.md.

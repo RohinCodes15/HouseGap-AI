@@ -1,7 +1,7 @@
 # HousingGap AI app facts
 
 ## What the app is
-HousingGap AI is a hackathon prototype (Artificiathon 2026). It estimates, for an entitled affordable housing project in California, the chance that a building permit gets linked within 730 days. It also shows a Cupertino case study.
+HousingGap AI is an entry to the Artificiathon, a Bay Area high school AI hackathon (Advanced division, team Sarthak Aggarwal, Rohin Pidathala and Roshan Challa). It estimates, for an entitled affordable housing project in California, the chance that a building permit gets linked within 730 days. It also shows a Cupertino case study.
 
 ## The Predict page
 The Predict page has a form (county, unit type, lower-income, moderate and above-moderate home counts, owner or rental, density bonus) and runs a logistic regression in the visitor's browser. It shows a chance range from 100 bootstrap refits and the factors behind it. Results are labelled Modeled.
