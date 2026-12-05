@@ -46,7 +46,7 @@ export default function Dashboard() {
       <PageHead
         eyebrow="Dashboard"
         title="Cupertino, in the context of California"
-        lede="Observed progress against the housing target, and what the public record shows about approvals becoming permits."
+        lede="See how Cupertino is doing against its housing goal, and what the public record says about approved projects turning into permits."
       />
       <ProvenanceKey />
       <SnapshotGate>{(s) => <Body s={s} />}</SnapshotGate>

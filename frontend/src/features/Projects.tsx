@@ -167,7 +167,7 @@ export default function Projects() {
       <PageHead
         eyebrow="Project explorer"
         title="Entitled projects, in a list and on a map"
-        lede="Filter by place, year, project type and permit status, then open a record to see exactly which public fields it rests on."
+        lede="Filter by place, year, project type and permit status, then open a record to see exactly which public fields it comes from."
       />
       <SnapshotGate>{(s) => <Explorer s={s} />}</SnapshotGate>
     </div>

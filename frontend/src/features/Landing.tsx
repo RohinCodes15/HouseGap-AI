@@ -4,6 +4,7 @@ import { Link } from "react-router";
 import { BandBars } from "../components/BandBars";
 import { Notice, Stat, UnitsCaveat } from "../components/Panels";
 import { CountUp } from "../components/CountUp";
+import { Skyline } from "../components/Skyline";
 import { Provenance } from "../components/Provenance";
 import { SnapshotGate } from "../components/SnapshotGate";
 import { dateLabel, int, lowerIncome, pct } from "../lib/data";
@@ -78,9 +79,7 @@ function Hero() {
           </span>
         </h1>
         <p className="lede">
-          Cities approve homes for lower-income households long before anyone pulls a building permit. HousingGap AI follows
-          what happens next, using public records, and keeps what is observed, what is modeled and what is hypothetical
-          visibly apart.
+          Cities approve homes for lower-income households long before anyone pulls a building permit. We follow what happens next in the public record, and always show what was observed, what is modeled and what is only hypothetical.
         </p>
         <SnapshotGate>
           {(s) => {
@@ -105,6 +104,7 @@ function Hero() {
             How it works
           </Link>
         </div>
+        <Skyline />
       </div>
       <SnapshotGate>{(s) => <DotGrid snapshot={s} />}</SnapshotGate>
     </section>
