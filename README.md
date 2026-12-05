@@ -1,5 +1,7 @@
 # HousingGap AI
 
+**Start here:** [one-pager](docs/ONE_PAGER.md) · [full documentation](docs/DOCUMENTATION.md) · run the app: `cd frontend && npm install && npm run dev`
+
 Artificiathon 2026 entry. Goal: flag where Cupertino's affordable (lower-income) housing pipeline is likely to fall short of its RHNA targets, with explainable predictions, a map and a scenario simulator.
 
 Status (2026-12-04): Phase 1 data work is done (GO in `HANDOFF.md`). A tabular model, a frontend and an in-app assistant run locally. **Nothing is deployed.** Agents and owners: `AGENTS.md`.
