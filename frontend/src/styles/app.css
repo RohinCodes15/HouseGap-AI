@@ -592,3 +592,13 @@ html[data-stage="dark"] button.prov:hover { filter: brightness(1.15); }
 .mail-preview pre { white-space: pre-wrap; word-break: break-word; font: inherit; line-height: 1.55; margin: 0; max-width: 68ch; }
 @media (max-width: 860px) { .map-grid, .mail-grid { grid-template-columns: minmax(0, 1fr); } .map { height: 56vh; } }
 .map-warn { margin: 0; padding: var(--space-2) var(--space-3); border-left: 3px solid var(--color-hypothetical, #a4402a); background: var(--color-wash); }
+
+/* guided tour: progress, try-it line, keyboard hint, first-visit prompt */
+.tour-bar { height: 3px; border-radius: 2px; background: color-mix(in srgb, var(--color-paper) 25%, transparent); overflow: hidden; }
+.tour-bar span { display: block; height: 100%; background: var(--color-paper); transition: width 300ms var(--ease-out); }
+.tour-try { margin: 0; font-size: 0.9rem; padding: var(--space-2) var(--space-3); border-left: 3px solid var(--color-sun); background: color-mix(in srgb, var(--color-paper) 10%, transparent); }
+.tour-keys { margin: 0; font-size: 0.78rem; opacity: 0.7; }
+.tour-prompt { bottom: calc(var(--space-4) + 64px); }
+.tour-link { margin-left: var(--space-4); font-size: 0.9rem; color: var(--color-ink-muted); text-decoration: underline; text-underline-offset: 3px; }
+.tour-link:hover { color: var(--color-ink); }
+@media (max-width: 767px) { .tour-link { margin-left: auto; } }

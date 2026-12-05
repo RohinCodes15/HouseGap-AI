@@ -15,13 +15,22 @@ describe("Tour", () => {
 
   it("links the first step forward only", () => {
     at("/?tour=1");
-    expect(screen.getByText(/step 1 of 5/i)).toBeTruthy();
-    expect(screen.getByRole("link", { name: "Next" }).getAttribute("href")).toBe("/dashboard?tour=2");
+    expect(screen.getByText(/step 1 of 8/i)).toBeTruthy();
+    expect(screen.getByRole("link", { name: "Next" }).getAttribute("href")).toBe("/map?tour=2");
     expect(screen.queryByRole("link", { name: "Back" })).toBeNull();
   });
 
   it("ends on the city brief", () => {
-    at("/methodology?tour=5");
+    at("/email?tour=8");
     expect(screen.getByRole("link", { name: /city brief/i }).getAttribute("href")).toBe("/brief");
+  });
+
+  it("walks every page in order, ending on the city brief", () => {
+    const pages = ["/", "/map", "/predict", "/predict", "/dashboard", "/neighbors", "/methodology", "/email"];
+    pages.slice(0, -1).forEach((_, i) => {
+      const { unmount } = at(`${pages[i]}?tour=${i + 1}`);
+      expect(screen.getByRole("link", { name: "Next" }).getAttribute("href")).toBe(`${pages[i + 1]}?tour=${i + 2}`);
+      unmount();
+    });
   });
 });
