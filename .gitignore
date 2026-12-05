@@ -4,3 +4,9 @@ data/raw/*.csv
 data/raw/*.docx
 data/processed/
 .DS_Store
+.pytest_cache/
+graphify-out/
+.env
+.env.*
+*.joblib
+*.pkl

@@ -100,7 +100,7 @@ console.log(`sync-snapshot: wrote ${out}`);
 // Optional Codex C1 export. Copied untouched when present; the app validates it (including the
 // coarsened-location rule) before showing anything. Absent export removes any stale copy, so the app sees a real 404.
 for (const [src, name] of [
-  ["api/exports/projects.json", "projects.json"],
+  ["ml/baseline/cupertino_peers.json", "peers.json"],
   ["api/exports/model.json", "model.json"],
   ["reports/model_evaluation.json", "model_evaluation.json"],
 ]) {

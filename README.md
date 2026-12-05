@@ -9,8 +9,8 @@ Status (2026-12-04): Phase 1 data work is done (GO in `HANDOFF.md`). A tabular m
 ## What it does
 
 - **Predict:** enter a project (county, unit type, lower-income / moderate / above-moderate homes, owner or rental, density bonus). A logistic regression running in your browser returns the chance a building permit is linked within 730 days, a range from 100 bootstrap refits, and the factors behind it.
-- **Ask the model:** a chat on the Predict page. Rule-based answers always work (project scores, accuracy, factors, limits, Cupertino). An optional small AI model (Qwen 2.5 1.5B, about 1 GB, runs on your own GPU through WebGPU) answers questions the rules do not cover, from the project documents only. Rule answers are never reworded. Replies with numbers it was not given are dropped. Typed text stays in your browser.
-- **Dashboard, Explorer, Scenarios, Methodology:** Observed Phase 1 figures and a Hypothetical pipeline simulator. Every screen labels content Observed, Modeled or Hypothetical.
+- **Neighbors:** Cupertino against the other 15 places in Santa Clara County: lower-income homes reported vs target (cycles 5 and 6) and how concentrated each place's approvals are. Plain counts, no model (`ml/baseline/cupertino_peers.py`).
+- **Dashboard, Methodology, Brief:** Observed Phase 1 figures. Every screen labels content Observed or Modeled.
 
 ## Prediction target (fixed before final metrics)
 
@@ -53,6 +53,7 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 .venv/bin/python scripts/validate.py       # reports/feasibility_metrics.json, linkage audit sample
 .venv/bin/python -m pytest -q tests
 .venv/bin/python ml/train.py               # needs scikit-learn; writes api/exports/model.json + reports/model_evaluation.json
+.venv/bin/python ml/baseline/cupertino_peers.py  # no model; writes ml/baseline/cupertino_peers.json (Neighbors page)
 ```
 
 Rerunning the data scripts rewrites `data/raw/MANIFEST.json` and `reports/cohort_build.json`; have Codex review those diffs before committing.
@@ -69,11 +70,9 @@ npm run build      # typecheck, production build, fixture check
 
 `npm run sync-data` copies the Phase 1 snapshot, `model.json`, `model_evaluation.json` and a chunked document set (`corpus.json`) into `frontend/public/data/`. The site is static: no server and no API key. Local servers can be started from `.claude/launch.json`.
 
-## Assistant (optional AI wording)
+## Removed on 2026-12-04 (focus pass)
 
-- Rules first: project numbers always come from the in-browser model, and a rule answer is shown exactly as written. In a test the 1.5B model turned "3 labelled events" into "82 labelled events" (82 is reported homes), so it no longer rewords rule answers; it only answers questions no rule covers.
-- The AI button downloads the model files once from a public CDN and the browser caches them. It needs WebGPU; otherwise the chat stays rule-based. Tested on one machine (AMD RDNA2, WebGPU, shader-f16, 2026-12-04): the 1 GB download took about 30 s and loading from cache about 15 s. Replies took 27 to 56 s with the 1.5B model (one hit the 45 s limit and fell back to the canned answer). The 0.5B model (`MODEL_SIZE` in `llm.ts`) answered in 10 to 20 s but invented reasons (county data, property taxes, zoning), so 1.5B stays the default. Documents that carry unverified Cupertino facts (Vallco, address) are kept out of the corpus by `build-corpus.mjs`.
-- `ml/assistant/` holds the experiments: hybrid retrieval (dense + BM25, rerank) measured at hit@5 7 of 8 questions, a QLoRA fine-tune script and a Ragas script (neither run). See `ml/assistant/README.md`.
+The chat assistant (rule answers, the in-browser Qwen model, voice input, Zillow and Redfin links), `ml/assistant/`, the Scenarios simulator and the Projects explorer and map (which waited on a `projects.json` export that never existed) were removed to focus the app on the stall model and the Cupertino-vs-neighbours comparison. They remain in git history before this branch.
 
 ## Agents and skills
 
@@ -107,10 +106,6 @@ Not verified
 - [ ] Safari, Firefox, screen reader, mobile layout; full `npm run build` and tests after the latest UI edits by another session (uncommitted changes in 9 frontend files).
 - [ ] [X] Splits grouped by project (HANDOFF Phase 2 condition 1); Cupertino facts; linkage recall gap.
 - [ ] Deploy (static, no key needed): needs the user's go-ahead and the right Vercel account. `HANDOFF.md` is in the public corpus.
-
-## Home links in the chat
-
-Mention an address, Zillow, Redfin or a listing and the chat adds two link chips: Zillow (a `zillow.com/homes/<place>_rb/` search) and Redfin (a web search limited to redfin.com, because Redfin has no stable free-text search URL). Links are built in code, never by the AI model, and open in a new tab. The place name goes to those sites only if the user clicks. The model scores approved affordable-housing projects, not listings; the chat says so. Not affiliated with Zillow or Redfin.
 
 ## Data
 

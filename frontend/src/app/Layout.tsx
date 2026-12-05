@@ -8,9 +8,8 @@ import { Tour } from "../components/Tour";
 const LINKS = [
   { to: "/", label: "Overview", end: true, icon: "M4 11l8-7 8 7v9h-5v-6H9v6H4z" },
   { to: "/dashboard", label: "Dashboard", end: false, icon: "M5 20V10m7 10V4m7 16v-7" },
-  { to: "/projects", label: "Projects", end: false, icon: "M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11zm0-8.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z" },
+  { to: "/neighbors", label: "Neighbors", end: false, icon: "M4 20V9l4-3 4 3v11M12 20v-7l4-3 4 3v7M4 20h16" },
   { to: "/predict", label: "Predict", end: false, icon: "M4 17l5-6 4 3 7-9" },
-  { to: "/scenarios", label: "Scenarios", end: false, icon: "M4 7h10M18 7h2M4 17h2M10 17h10M14 4v6M8 14v6" },
   { to: "/methodology", label: "Methodology", end: false, icon: "M6 3h9l4 4v14H6zM14 3v5h5M9 13h6M9 17h6" },
 ] as const;
 

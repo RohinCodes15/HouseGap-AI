@@ -1,0 +1,29 @@
+{
+  "status": "blocked",
+  "decision": "NO-GO",
+  "target": "permit linked within 730 days in self-reported APR",
+  "holdout_rows_accessed": false,
+  "blockers": [
+    "Approved adjudicated cohort and reviewed project groups unavailable",
+    "Approved final membership manifest unavailable",
+    "Selected base model and frozen inference configuration unavailable"
+  ],
+  "panels": {
+    "temporal_2023_outside_santa_clara": {
+      "sample_size": null,
+      "class_distribution": null,
+      "metrics": null,
+      "confusion_matrix": null,
+      "uncertainty_intervals": null,
+      "baselines": null
+    },
+    "santa_clara_geographic": {
+      "sample_size": null,
+      "class_distribution": null,
+      "metrics": null,
+      "confusion_matrix": null,
+      "uncertainty_intervals": null,
+      "baselines": null
+    }
+  }
+}
