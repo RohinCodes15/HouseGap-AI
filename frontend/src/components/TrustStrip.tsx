@@ -10,7 +10,7 @@ export function TrustStrip() {
   const r = snap?.cohort.permit_resolved_share;
   return (
     <section className="trust" aria-labelledby="trust-h">
-      <h2 id="trust-h" className="trust-title">Why you can trust these numbers</h2>
+      <h2 id="trust-h" className="trust-title">What stands behind these numbers</h2>
       <ul className="trust-list">
         {snap && r && (
           <li>

@@ -9,6 +9,8 @@ export interface BarItem {
   n: number;
   /** Sentence shown in the readout when the bar is selected. */
   readout: string;
+  /** The one bar the chart is about. It gets the accent, the rest stay neutral. */
+  lead?: boolean;
 }
 
 interface BarsProps {
@@ -17,10 +19,13 @@ interface BarsProps {
   prompt: string;
 }
 
+/** The readout follows the pointer or keyboard focus (a preview) and falls back to the selected bar when neither is on one. */
 function useSelection(items: BarItem[]) {
   const [selected, setSelected] = useState<string | null>(null);
-  const item = items.find((i) => i.id === selected) ?? null;
-  return { selected, item, toggle: (id: string) => setSelected((p) => (p === id ? null : id)) };
+  const [hover, setHover] = useState<string | null>(null);
+  const item = items.find((i) => i.id === (hover ?? selected)) ?? null;
+  const preview = (id: string) => ({ onPointerEnter: () => setHover(id), onPointerLeave: () => setHover(null), onFocus: () => setHover(id), onBlur: () => setHover(null) });
+  return { selected, item, preview, toggle: (id: string) => setSelected((p) => (p === id ? null : id)) };
 }
 
 function Readout({ id, text }: { id: string; text: string }) {
@@ -33,7 +38,7 @@ function Readout({ id, text }: { id: string; text: string }) {
 
 /** Ranked bars. Each row is a real button: keyboard operable, announces its pressed state, selection shown in the readout. */
 export function HorizontalBars({ items, caption, prompt }: BarsProps) {
-  const { selected, item, toggle } = useSelection(items);
+  const { selected, item, toggle, preview } = useSelection(items);
   const readoutId = useId();
   return (
     <div className="bars">
@@ -42,9 +47,10 @@ export function HorizontalBars({ items, caption, prompt }: BarsProps) {
           <button
             key={it.id}
             type="button"
-            className="hbar"
+            className={it.lead ? "hbar lead" : "hbar"}
             aria-pressed={selected === it.id}
             onClick={() => toggle(it.id)}
+            {...preview(it.id)}
             style={{ ["--i" as string]: i }}
           >
             <span className="hbar-label">
@@ -65,7 +71,7 @@ export function HorizontalBars({ items, caption, prompt }: BarsProps) {
 
 /** Time-ordered columns (for example by year). Same interaction model as HorizontalBars. */
 export function ColumnBars({ items, caption, prompt }: BarsProps) {
-  const { selected, item, toggle } = useSelection(items);
+  const { selected, item, toggle, preview } = useSelection(items);
   const readoutId = useId();
   return (
     <div className="bars">
@@ -77,6 +83,7 @@ export function ColumnBars({ items, caption, prompt }: BarsProps) {
             className="col"
             aria-pressed={selected === it.id}
             onClick={() => toggle(it.id)}
+            {...preview(it.id)}
             style={{ ["--i" as string]: i }}
           >
             <span className="col-value num">{it.valueLabel}</span>

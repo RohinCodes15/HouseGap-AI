@@ -2,10 +2,11 @@ import { motion } from "motion/react";
 import { Fragment } from "react";
 import { Link } from "react-router";
 import { BandBars } from "../components/BandBars";
+import { Evidence, FinalCta, HowItWorks, Showcase } from "./landing/Sections";
+import { Magnet } from "./landing/Magnet";
+import { Preview } from "./landing/Preview";
+import { Topo } from "./landing/Topo";
 import { Notice, Stat, UnitsCaveat } from "../components/Panels";
-import { CountUp } from "../components/CountUp";
-import { Skyline } from "../components/Skyline";
-import { Provenance } from "../components/Provenance";
 import { SnapshotGate } from "../components/SnapshotGate";
 import { TrustStrip } from "../components/TrustStrip";
 import { dateLabel, int, lowerIncome, pct } from "../lib/data";
@@ -22,38 +23,11 @@ function Arrow() {
   );
 }
 
-/** 100 dots: one per percent. Rounded from the observed share, and the caption says so. */
-function DotGrid({ snapshot }: { snapshot: Snapshot }) {
-  const noLink = Math.round(snapshot.cohort.stalled_share_primary * 100);
-  return (
-    <div className="dots-wrap">
-      <div className="dots-count">
-        <span className="stat-value"><CountUp text={`${noLink} of 100`} /></span>
-        <span className="muted">entitled projects have no linked building permit within 730 days</span>
-      </div>
-      <div className="dots animate" role="img" aria-label={`${noLink} of every 100 entitled projects had no linked building permit within 730 days.`}>
-        {Array.from({ length: 100 }, (_, i) => (
-          <span key={i} className={`dot ${i < noLink ? "nolink" : "linked"}`} style={{ ["--i" as string]: i }} />
-        ))}
-      </div>
-      <div className="legend" aria-hidden="true">
-        <span><i className="n" /> No linked permit in 730 days</span>
-        <span><i className="l" /> Permit linked</span>
-      </div>
-      <p className="small muted">
-        Each dot is about 1% of {int(snapshot.cohort.events_labelled)} entitled projects with deed-restricted lower-income
-        units, approved 2018 to 2023, statewide. Rounded from {pct(snapshot.cohort.stalled_share_primary)}.
-      </p>
-      <Provenance kind="observed" source={`${SRC_APR}, snapshot ${dateLabel(snapshot.source.retrieved_utc)}`} />
-    </div>
-  );
-}
-
 function Hero() {
   return (
     <section className="hero" aria-labelledby="hero-h">
       <div className="hero-copy">
-        <h1 id="hero-h" aria-label="Approved is not built.">
+        <h1 id="hero-h" aria-label="Approved is not built">
           {["Approved", "is", "not"].map((w, i) => (
             <Fragment key={w}>
             <span className="mask" aria-hidden="true">
@@ -75,7 +49,7 @@ function Hero() {
               animate={{ y: 0 }}
               transition={{ duration: 0.8, delay: 0.32, ease: [0.16, 1, 0.3, 1] }}
             >
-              built.
+              built
             </motion.em>
           </span>
         </h1>
@@ -83,16 +57,17 @@ function Hero() {
           Cities approve homes for lower-income households long before anyone pulls a building permit. We follow what happens next in the public record, and always show what was observed, what is modeled and what is only hypothetical.
         </p>
         <div className="hero-actions">
-          <Link className="btn" to="/dashboard">
-            Explore the dashboard <Arrow />
-          </Link>
+          <Magnet>
+            <Link className="btn" to="/dashboard">
+              Explore the dashboard <Arrow />
+            </Link>
+          </Magnet>
           <Link className="btn ghost" to="/?tour=1">
             Take the 2-minute tour
           </Link>
         </div>
-        <Skyline />
       </div>
-      <SnapshotGate>{(s) => <DotGrid snapshot={s} />}</SnapshotGate>
+      <SnapshotGate>{(s) => <Preview snapshot={s} />}</SnapshotGate>
     </section>
   );
 }
@@ -116,7 +91,7 @@ function Beats({ s }: { s: Snapshot }) {
 
   return (
     <>
-      <Beat n="01" title="The target is large, and the reported progress is small.">
+      <Beat n="01" title="The target is large, and the reported progress is small">
         <p>
           Cupertino&rsquo;s 6th-cycle housing plan ({c6.planning_period}) assigns {int(li6.target)} homes for very-low and
           low-income households.
@@ -129,7 +104,7 @@ function Beats({ s }: { s: Snapshot }) {
         <UnitsCaveat />
       </Beat>
 
-      <Beat n="02" title="The last cycle ended the same way.">
+      <Beat n="02" title="The last cycle ended the same way">
         <p>Across the 8-year 5th cycle ({c5.planning_period}), Cupertino reported the following against its lower-income assignment.</p>
         <BandBars cycle={c5} bands={["very_low", "low"]} />
         <Stat
@@ -141,7 +116,7 @@ function Beats({ s }: { s: Snapshot }) {
         <UnitsCaveat short />
       </Beat>
 
-      <Beat n="03" title="Approval is not a building permit.">
+      <Beat n="03" title="Approval is not a building permit">
         <p>
           Statewide, {pct(s.cohort.stalled_share_primary)} of entitled projects with deed-restricted lower-income units have no
           linked building permit within 730 days in the reporting data. That is a statement about the record, not proof the
@@ -154,7 +129,7 @@ function Beats({ s }: { s: Snapshot }) {
         <Notice neutral>The gap between those two figures is the matching uncertainty. It is why the label says &ldquo;no linked permit&rdquo; and not &ldquo;stalled&rdquo;.</Notice>
       </Beat>
 
-      <Beat n="04" title="In Cupertino, one project carries the weight.">
+      <Beat n="04" title="In Cupertino, one project carries the weight">
         {largest && (
           <p>
             The largest of Cupertino&rsquo;s {s.cohort.cupertino.length} recorded entitlements in this period is{" "}
@@ -178,32 +153,19 @@ function Beats({ s }: { s: Snapshot }) {
   );
 }
 
-const CARDS = [
-  { to: "/dashboard", kind: "observed", title: "Dashboard", text: "RHNA progress and the statewide permit picture, all from public records.", status: "Live" },
-  { to: "/predict", kind: "modeled", title: "Predict", text: "A model estimate for a single project, with the reasons and the uncertainty.", status: "Runs in your browser" },
-  { to: "/neighbors", kind: "observed", title: "Neighbors", text: "Cupertino against the rest of Santa Clara County, and what sets it apart.", status: "Live" },
-] as const;
-
 export default function Landing() {
   return (
-    <div className="page">
-      <Hero />
-      <TrustStrip />
-      <SnapshotGate>{(s) => <Beats s={s} />}</SnapshotGate>
-        <section className="beat" aria-label="What this app does">
-          <span className="beat-no">05</span>
-          <h2>Three kinds of number, never mixed.</h2>
-          <div className="grid three">
-            {CARDS.map((c) => (
-              <Link key={c.to} to={c.to} className="panel">
-                <Provenance kind={c.kind} source={c.title} />
-                <h3>{c.title}</h3>
-                <p className="muted">{c.text}</p>
-                <span className="tag-wait">{c.status}</span>
-              </Link>
-            ))}
-          </div>
-        </section>
+    <div className="landing">
+      <Topo />
+      <div className="page">
+        <Hero />
+        <TrustStrip />
+        <SnapshotGate>{(s) => <Beats s={s} />}</SnapshotGate>
+        <HowItWorks />
+        <SnapshotGate>{(s) => <Evidence snapshot={s} />}</SnapshotGate>
+        <Showcase />
+        <FinalCta />
+      </div>
     </div>
   );
 }

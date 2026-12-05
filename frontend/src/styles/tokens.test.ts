@@ -40,3 +40,22 @@ describe("design token contrast (WCAG 2.2)", () => {
     expect(ratio(token("paper"), token("ink"))).toBeGreaterThanOrEqual(4.5);
   });
 });
+
+describe("obsidian stage tokens (landing, WCAG 2.2)", () => {
+  const dark = css.slice(css.indexOf('html[data-stage="dark"]'));
+  const d = (name: string): string => {
+    const m = dark.match(new RegExp(`--color-${name}:\\s*(#[0-9a-fA-F]{6})`));
+    if (!m?.[1]) throw new Error(`dark token --color-${name} missing`);
+    return m[1];
+  };
+  const names = ["ink", "ink-muted", "observed", "modeled", "hypothetical", "alert", "link"];
+  it.each(["paper", "surface"].flatMap((g) => names.map((t) => [t, g] as const)))("dark text %s on %s is at least 4.5:1", (t, g) => {
+    expect(ratio(d(t), d(g))).toBeGreaterThanOrEqual(4.5);
+  });
+  it.each(["observed", "modeled", "hypothetical"])("dark %s on its wash is at least 4.5:1", (k) => {
+    expect(ratio(d(k), d(`${k}-wash`))).toBeGreaterThanOrEqual(4.5);
+  });
+  it("dark border-strong on surface is at least 3:1", () => {
+    expect(ratio(d("border-strong"), d("surface"))).toBeGreaterThanOrEqual(3);
+  });
+});

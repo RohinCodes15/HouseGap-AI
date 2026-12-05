@@ -42,7 +42,9 @@ const withCi = stat.extend({ auc_95ci_bootstrap: z.tuple([z.number(), z.number()
 export const evaluationSchema = z.object({
   split: z.string(),
   test_2023: z.object({ model: withCi, global_rate: stat, unit_category_rate: stat }),
-  santa_clara_holdout: z.object({ model: withCi, global_rate: stat, unit_category_rate: stat }),
+  santa_clara_holdout: z.object({ model: withCi, global_rate: stat, unit_category_rate: stat, by_unit_category: z.record(z.string(), stat).optional() }),
+  test_2023_reporting_lag_sensitivity: z.object({ jurisdictions_reporting_through_2025: stat }).optional(),
+  calibration_test_2023: z.array(z.object({ mean_predicted: z.number(), observed: z.number(), n: z.number() })).optional(),
   test_2023_by_slice: z.object({ "5+_units": stat, los_angeles: stat.nullable(), excluding_los_angeles: stat }),
 });
 export type Evaluation = z.infer<typeof evaluationSchema>;
@@ -123,4 +125,11 @@ export function scoreProject(m: Model, p: ProjectInput): ModelEstimate {
       effect: ((x[i]! - m.standardize.mean[i]!) / m.standardize.scale[i]!) * m.coef[i]!,
     })),
   };
+}
+
+/** Whole-test-year calibration: mean predicted chance a permit is linked versus the share that actually had one. */
+export function calibrationSummary(bins: { mean_predicted: number; n: number }[], observedStalledShare: number) {
+  const total = bins.reduce((n, b) => n + b.n, 0);
+  const predictedStalled = bins.reduce((n, b) => n + b.mean_predicted * b.n, 0) / total;
+  return { predictedLinked: 1 - predictedStalled, observedLinked: 1 - observedStalledShare };
 }

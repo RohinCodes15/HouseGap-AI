@@ -1,23 +1,24 @@
 /* Design tokens. Contrast ratios are asserted by src/styles/tokens.test.ts. Light theme only (dark is a documented cut). */
 :root {
-  --color-paper: #f8f1e5;
-  --color-surface: #fffdf8;
+  --color-paper: #f7f4ee;
+  --color-surface: #fdfbf7;
   --color-ink: #14202b;
   --color-ink-muted: #4a5662;
   --color-observed: #066d68;
-  --color-modeled: #4b3fb0;
+  --color-modeled: #3b5a82;
   --color-hypothetical: #8a4b00;
   --color-alert: #a4302a;
   --color-link: #0b4f9e;
   --color-border-strong: #6b747d;
-  --color-rule: rgb(70 45 20 / 13%);
-  --color-wash: rgb(70 45 20 / 7%);
-  --color-wash-strong: rgb(70 45 20 / 13%);
+  --color-rule: rgb(31 27 22 / 12%);
+  --color-wash: rgb(31 27 22 / 6%);
+  --color-wash-strong: rgb(31 27 22 / 12%);
   --color-hypothetical-hatch: #f3d9ae;
   --color-sun: #e8b26a;
+  --color-bar: #7f8a93;
   --color-clay: #d9c3a3;
   --color-observed-wash: #e3efec;
-  --color-modeled-wash: #e9e6f7;
+  --color-modeled-wash: #e7edf4;
   --color-hypothetical-wash: #f6e9d6;
 
   --font-display: "Newsreader Variable", "Iowan Old Style", Georgia, serif;
@@ -50,9 +51,36 @@
   --nav-h: 64px;
   --tabbar-h: 60px;
 
-  --shadow-pop: 0 14px 34px -14px rgb(90 55 20 / 30%), 0 2px 6px -2px rgb(90 55 20 / 12%);
+  --shadow-pop: 0 12px 32px -12px rgb(20 20 20 / 22%), 0 2px 4px -2px rgb(20 20 20 / 10%);
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(0.6, 0, 0.3, 1);
   --dur-ui: 180ms;
   --dur-reveal: 560ms;
+}
+
+/* Obsidian stage: the landing page only (Layout sets data-stage on <html>). Same variable names, so every component adapts.
+   Contrast of these values is asserted in tokens.test.ts. Fonts stay Newsreader and IBM Plex: Geist and Inter are not installed. */
+html[data-stage="dark"] {
+  --color-paper: #0b0e0d;
+  --color-surface: #121715;
+  --color-ink: #f2efe8;
+  --color-ink-muted: #a9aea8;
+  --color-observed: #5fd6a4;
+  --color-modeled: #93bdea;
+  --color-hypothetical: #e6b066;
+  --color-alert: #f08a80;
+  --color-link: #93bdea;
+  --color-border-strong: #7d857f;
+  --color-rule: rgb(242 239 232 / 10%);
+  --color-wash: rgb(242 239 232 / 6%);
+  --color-wash-strong: rgb(242 239 232 / 12%);
+  --color-hypothetical-hatch: #3a2e1a;
+  --color-sun: #e6b066;
+  --color-bar: #5b635e;
+  --color-clay: #2a312d;
+  --color-observed-wash: #10261f;
+  --color-modeled-wash: #131f2c;
+  --color-hypothetical-wash: #2a2114;
+  --shadow-pop: 0 18px 48px -18px rgb(0 0 0 / 70%), 0 2px 6px -2px rgb(0 0 0 / 50%);
+  color-scheme: dark;
 }

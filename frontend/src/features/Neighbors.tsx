@@ -14,6 +14,7 @@ function CycleBars({ cycle, focus, title }: { cycle: Peers["rhna"]["cycle6"]; fo
     value: Math.min(1, r.share ?? 0),
     valueLabel: pct(r.share ?? 0, 0),
     n: r.target,
+    lead: r.jurisdiction === focus,
     readout: `${placeName(r.jurisdiction)}: ${int(r.permitted)} of ${int(r.target)} lower-income homes reported (${pct(r.share ?? 0)}). Bars stop at 100%.`,
   }));
   return (
@@ -57,6 +58,7 @@ function Concentration({ p }: { p: Peers }) {
       value: r.largest_project_share ?? 0,
       valueLabel: pct(r.largest_project_share ?? 0, 0),
       n: r.approved_projects,
+      lead: r.jurisdiction === p.focus,
       readout: `${placeName(r.jurisdiction)}: ${int(r.approved_projects)} approved projects with ${int(r.approved_lower_income_homes)} lower-income homes. The largest has ${int(r.largest_project_homes)}.`,
     }));
   return (

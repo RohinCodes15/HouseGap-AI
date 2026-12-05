@@ -1,6 +1,8 @@
 import { useState, type ReactNode } from "react";
 import { PageHead, Stat } from "../components/Panels";
 import { Accuracy } from "./Predict";
+import { EvalCharts } from "./methodology/EvalCharts";
+import { Pipeline } from "./methodology/Pipeline";
 import { SnapshotGate } from "../components/SnapshotGate";
 import { StateBlock } from "../components/StateBlock";
 import { dateLabel, int, pct } from "../lib/data";
@@ -85,6 +87,7 @@ function ModelTab({ s }: { s: Snapshot }) {
         has too few records to test on. It is a logistic regression that runs in your browser; try it on the Predict page.
       </p>
       <Accuracy />
+      <EvalCharts />
       <p className="small muted">Splits are not yet grouped by project or subdivision, so these figures may be somewhat optimistic.</p>
     </div>
   );
@@ -124,6 +127,7 @@ export default function Methodology() {
         title="What this is built on, and what it cannot say"
         lede="Where the numbers come from, how we define the outcome, and where they stop being reliable."
       />
+      <SnapshotGate>{(s) => <Pipeline events={s.cohort.events_total} labelled={s.cohort.events_labelled} cupertino={s.cohort.cupertino.length} />}</SnapshotGate>
       <div className="seg" role="group" aria-label="Methodology sections" style={{ flexWrap: "wrap", marginBottom: "var(--space-6)" }}>
         {TABS.map((t) => <button key={t} type="button" aria-pressed={tab === t} onClick={() => setTab(t)}>{t}</button>)}
       </div>

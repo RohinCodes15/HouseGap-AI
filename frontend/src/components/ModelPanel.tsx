@@ -1,7 +1,5 @@
 import type { ModelEstimate } from "../lib/projects";
 import { int } from "../lib/data";
-import { Provenance } from "./Provenance";
-import { StateBlock } from "./StateBlock";
 
 /** Provisional: below this many comparable training projects the point estimate is hidden and only the range is drawn. */
 export const FEW_COMPARABLES_N = 30;
@@ -74,23 +72,5 @@ export function ContributionBars({ contributions }: { contributions: ModelEstima
         ))}
       </ul>
     </div>
-  );
-}
-
-/** Today every record's estimate is absent, so this renders the unavailable state and no numbers. */
-export function ModelEstimatePanel({ estimate }: { estimate: ModelEstimate | null | undefined }) {
-  if (!estimate) {
-    return (
-      <StateBlock variant="unavailable" title="No model estimate for this project" waitingOn="the trained model">
-        No validated model exists yet, so nothing is estimated and no placeholder range is shown.
-      </StateBlock>
-    );
-  }
-  return (
-    <section className="model-panel" aria-label="Model estimate">
-      <Provenance kind="modeled" source={`model ${estimate.model_version}`} />
-      <RiskInterval estimate={estimate} />
-      <ContributionBars contributions={estimate.contributions} />
-    </section>
   );
 }

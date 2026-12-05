@@ -18,6 +18,7 @@ export function Delivery({ s }: { s: Snapshot }) {
     value: c.stalled,
     valueLabel: pct(c.stalled, 0),
     n: c.n,
+    lead: c.UNIT_CAT === top?.UNIT_CAT,
     readout: `${categoryLabel(c.UNIT_CAT)}: ${pct(c.stalled)} of ${int(c.n)} projects have no linked permit within 730 days. Together they hold ${int(c.units)} deed-restricted lower-income homes.${c.n < SMALL_SAMPLE_N ? ` Small sample (fewer than ${SMALL_SAMPLE_N} projects): read with caution.` : ""}`,
   }));
 

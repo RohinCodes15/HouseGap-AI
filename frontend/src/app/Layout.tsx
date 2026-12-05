@@ -37,6 +37,11 @@ export function Layout() {
   const main = useRef<HTMLElement>(null);
   const first = useRef(true);
 
+  // The landing page is the dark "obsidian" stage; every other page keeps the light theme.
+  useEffect(() => {
+    document.documentElement.dataset.stage = pathname === "/" ? "dark" : "light";
+  }, [pathname]);
+
   // Move focus to the new page on navigation so keyboard and screen-reader users land at the top.
   useEffect(() => {
     if (first.current) {
@@ -68,7 +73,10 @@ export function Layout() {
               <NavLink key={l.to} to={l.to} end={l.end}>
                 {({ isActive }) => (
                   <>
-                    {l.label}
+                    <span className="roll">
+                      <span>{l.label}</span>
+                      <span aria-hidden="true">{l.label}</span>
+                    </span>
                     {isActive && (
                       <motion.span
                         layoutId="nav-ink"

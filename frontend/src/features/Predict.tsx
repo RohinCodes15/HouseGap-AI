@@ -1,11 +1,12 @@
 import { useMemo, useState } from "react";
-import { ContributionBars, RiskInterval } from "../components/ModelPanel";
+import { ContributionBars, linkedChance, RiskInterval } from "../components/ModelPanel";
 import { Notice, PageHead } from "../components/Panels";
 import { TrustStrip } from "../components/TrustStrip";
 import { Provenance } from "../components/Provenance";
 import { StateBlock } from "../components/StateBlock";
 import { CATEGORY_LABEL, int, pct } from "../lib/data";
-import { scoreProject, useEvaluation, useModel, type Model, type ProjectInput } from "../lib/model";
+import { Scenario } from "./predict/Scenario";
+import { scoreProject, useEvaluation, useModel, type Evaluation, type Model, type ProjectInput } from "../lib/model";
 
 const titleCase = (s: string) => s.toLowerCase().replace(/(^|\s)\w/g, (c) => c.toUpperCase());
 const h2 = { fontSize: "var(--step-1)", fontFamily: "var(--font-body)" } as const;
@@ -23,7 +24,9 @@ function Calculator({ model }: { model: Model }) {
   const est = useMemo(() => scoreProject(model, p), [model, p]);
   const set = <K extends keyof ProjectInput>(k: K, v: ProjectInput[K]) => setP((s) => ({ ...s, [k]: v }));
 
+  const chance = linkedChance(est);
   return (
+    <>
     <div className="predict-grid">
       <form className="panel" aria-labelledby="inputs-h" onSubmit={(e) => e.preventDefault()}>
         <div className="panel-title">
@@ -88,6 +91,42 @@ function Calculator({ model }: { model: Model }) {
         <ContributionBars contributions={est.contributions} />
       </section>
     </div>
+    <Scenario homes={p.li_units} baselinePct={chance.point} lowPct={chance.low} highPct={chance.high} />
+    </>
+  );
+}
+
+/** Calibration on the 2023 test year, shown as "chance a permit is linked" to match the rest of the app. */
+function Calibration({ bins, observedLinked, lag }: { bins: NonNullable<Evaluation["calibration_test_2023"]>; observedLinked: number; lag?: { n: number; stalled_share: number } }) {
+  // The file sorts groups by chance of no permit, ascending. The app speaks in chance linked, so list lowest chance linked first.
+  const rows = [...bins].reverse();
+  const total = bins.reduce((n, b) => n + b.n, 0);
+  const predictedLinked = 1 - bins.reduce((n, b) => n + b.mean_predicted * b.n, 0) / total;
+  const optimistic = bins.every((b) => 1 - b.mean_predicted > 1 - b.observed);
+  return (
+    <div className="grid">
+      <h3 style={{ fontFamily: "var(--font-body)" }}>Calibration on 2023 projects</h3>
+      <p className="small muted">
+        Projects sorted by the model's estimate and split into five equal groups. Across all of them the model expected a{" "}
+        <b className="num">{pct(predictedLinked, 0)}</b> chance of a linked permit; <b className="num">{pct(observedLinked, 0)}</b> actually had one.
+        {optimistic ? " It was too optimistic in every group, so read the ranges as optimistic, not as forecasts." : ""}
+        {lag && (
+          <> Late reporting is a possible cause, but keeping only the {int(lag.n)} projects in jurisdictions that report through 2025 leaves the no-permit share at {pct(lag.stalled_share, 0)}, so it is not shown to explain the gap.</>
+        )}
+      </p>
+      <div className="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">Group</th><th scope="col" className="num">Predicted chance linked</th><th scope="col" className="num">Actually linked</th><th scope="col" className="num">Projects</th></tr>
+          </thead>
+          <tbody>
+            {rows.map((b, i) => (
+              <tr key={b.mean_predicted}><th scope="row">{i === 0 ? "Lowest estimates" : i === rows.length - 1 ? "Highest estimates" : `Group ${i + 1}`}</th><td className="num">{pct(1 - b.mean_predicted, 0)}</td><td className="num">{pct(1 - b.observed, 0)}</td><td className="num">{int(b.n)}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
   );
 }
 
@@ -96,6 +135,8 @@ export function Accuracy() {
   if (!ev) return null;
   const t = ev.test_2023;
   const sc = ev.santa_clara_holdout;
+  const fiveUnits = sc.by_unit_category?.["5+"];
+  const adu = sc.by_unit_category?.ADU;
   return (
     <section className="panel" aria-labelledby="acc-h">
       <div className="panel-title">
@@ -112,8 +153,15 @@ export function Accuracy() {
           Santa Clara County, held out of fitting ({int(sc.model.n)}): AUC <b className="num">{sc.model.auc?.toFixed(2)}</b>, versus{" "}
           {sc.unit_category_rate.auc?.toFixed(2)} for a unit-type-only baseline. {pct(sc.model.stalled_share, 0)} of those projects had no linked permit.
         </li>
-        <li>2023 carries a caveat: more 2023 projects have no linked permit than earlier years, partly reporting lag.</li>
+        <li>
+          This is a county-level check. Cupertino has 3 labelled projects, so no accuracy is claimed for Cupertino alone.
+          {fiveUnits && adu && (
+            <> Inside Santa Clara, projects of 5 or more homes ranked moderately (AUC {fiveUnits.auc?.toFixed(2)}, {int(fiveUnits.n)} projects); accessory units did not (AUC {adu.auc?.toFixed(2)}, {int(adu.n)} projects).</>
+          )}
+        </li>
+        <li>2023 carries a caveat: more 2023 projects have no linked permit than earlier years. Late reporting may be part of the reason, but the cause is not established.</li>
       </ul>
+      {ev.calibration_test_2023 && <Calibration bins={ev.calibration_test_2023} observedLinked={1 - t.model.stalled_share} lag={ev.test_2023_reporting_lag_sensitivity?.jurisdictions_reporting_through_2025} />}
     </section>
   );
 }
