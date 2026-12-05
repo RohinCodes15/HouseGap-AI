@@ -219,3 +219,10 @@ Zod schemas from the contract; query hooks with loading/error/retry/empty/unavai
 ### Open
 - Vercel: the connected account is not the user's; nothing is deployed.
 - To-do lists per agent are in AGENTS.md. Nothing is committed.
+
+## 2026-12-04 focus pass (branch feat/cupertino-neighbors-baseline)
+- Removed: chat (rules, WebGPU LLM, voice, Zillow/Redfin), `ml/assistant/`, corpus build, Scenarios, Projects explorer/map/detail, dashboard "Not available yet" panel, `@mlc-ai/web-llm` and `maplibre-gl` dependencies. Statewide year chart kept (it carries the 2023 drift caveat for the model).
+- Added: `ml/baseline/cupertino_peers.py` (new Claude-owned path; reads Codex's cohort and RHNA files read-only) writing `ml/baseline/cupertino_peers.json`; synced to `frontend/public/data/peers.json`; `/neighbors` page and tests.
+- Not touched: `ml/train.py`, `api/exports/model.json`, `reports/model_evaluation.json`, Predict calculator (the stall model is being retrained separately).
+- Findings (observed, not modeled): Cupertino ranks 13 of 16 in Santa Clara County on cycle 6 lower-income homes reported (4.4% vs neighbour median 8.0%) and 15 of 16 on cycle 5 (11.9% vs 36.4%). 1,201 of its 1,205 approved lower-income homes 2018-2023 (99.7%) are one project; next highest share among neighbours is Campbell at 65%. Statewide, 5+ unit buildings with 20-499 lower-income homes have similar no-linked-permit rates (65-68%); only 2 projects have 500+, so "big projects stall more" is not supported. Owner-tenure 5+ projects: 87% vs renter 71% (135 vs 2,364 projects).
+- Checks: tsc, eslint, vitest (47 tests), `npm run build` all pass. Old CSS for removed screens is left in `app.css` (unused, harmless).

@@ -1,0 +1,482 @@
+{
+  "schema_version": 1,
+  "label_note": "No permit linked within 730 days in self-reported APR data. Includes permits never reported or matched; not confirmed stalling.",
+  "focus": "CUPERTINO",
+  "peers": [
+    "CAMPBELL",
+    "CUPERTINO",
+    "GILROY",
+    "LOS ALTOS",
+    "LOS ALTOS HILLS",
+    "LOS GATOS",
+    "MILPITAS",
+    "MONTE SERENO",
+    "MORGAN HILL",
+    "MOUNTAIN VIEW",
+    "PALO ALTO",
+    "SAN JOSE",
+    "SANTA CLARA",
+    "SANTA CLARA COUNTY",
+    "SARATOGA",
+    "SUNNYVALE"
+  ],
+  "rhna": {
+    "cycle5": {
+      "planning_period": "01/31/2015 - 01/31/2023",
+      "measure": "very-low plus low income homes permitted (reported by the city) / assigned RHNA",
+      "rows": [
+        {
+          "jurisdiction": "SANTA CLARA COUNTY",
+          "permitted": 99,
+          "target": 35,
+          "share": 2.829
+        },
+        {
+          "jurisdiction": "GILROY",
+          "permitted": 946,
+          "target": 396,
+          "share": 2.389
+        },
+        {
+          "jurisdiction": "MONTE SERENO",
+          "permitted": 79,
+          "target": 36,
+          "share": 2.194
+        },
+        {
+          "jurisdiction": "MORGAN HILL",
+          "permitted": 756,
+          "target": 427,
+          "share": 1.77
+        },
+        {
+          "jurisdiction": "LOS ALTOS HILLS",
+          "permitted": 95,
+          "target": 74,
+          "share": 1.284
+        },
+        {
+          "jurisdiction": "SANTA CLARA",
+          "permitted": 976,
+          "target": 1745,
+          "share": 0.559
+        },
+        {
+          "jurisdiction": "MOUNTAIN VIEW",
+          "permitted": 515,
+          "target": 1306,
+          "share": 0.394
+        },
+        {
+          "jurisdiction": "SARATOGA",
+          "permitted": 88,
+          "target": 242,
+          "share": 0.364
+        },
+        {
+          "jurisdiction": "LOS ALTOS",
+          "permitted": 84,
+          "target": 268,
+          "share": 0.313
+        },
+        {
+          "jurisdiction": "MILPITAS",
+          "permitted": 362,
+          "target": 1574,
+          "share": 0.23
+        },
+        {
+          "jurisdiction": "SAN JOSE",
+          "permitted": 2902,
+          "target": 14661,
+          "share": 0.198
+        },
+        {
+          "jurisdiction": "LOS GATOS",
+          "permitted": 52,
+          "target": 313,
+          "share": 0.166
+        },
+        {
+          "jurisdiction": "SUNNYVALE",
+          "permitted": 375,
+          "target": 2546,
+          "share": 0.147
+        },
+        {
+          "jurisdiction": "PALO ALTO",
+          "permitted": 161,
+          "target": 1123,
+          "share": 0.143
+        },
+        {
+          "jurisdiction": "CUPERTINO",
+          "permitted": 67,
+          "target": 563,
+          "share": 0.119
+        },
+        {
+          "jurisdiction": "CAMPBELL",
+          "permitted": 17,
+          "target": 391,
+          "share": 0.043
+        }
+      ],
+      "focus_rank": 15,
+      "of": 16,
+      "peer_median_share": 0.364
+    },
+    "cycle6": {
+      "planning_period": "01/31/2023 - 01/31/2031",
+      "measure": "very-low plus low income homes permitted (reported by the city) / assigned RHNA",
+      "rows": [
+        {
+          "jurisdiction": "MONTE SERENO",
+          "permitted": 27,
+          "target": 83,
+          "share": 0.325
+        },
+        {
+          "jurisdiction": "LOS ALTOS",
+          "permitted": 241,
+          "target": 789,
+          "share": 0.305
+        },
+        {
+          "jurisdiction": "SARATOGA",
+          "permitted": 174,
+          "target": 715,
+          "share": 0.243
+        },
+        {
+          "jurisdiction": "LOS ALTOS HILLS",
+          "permitted": 38,
+          "target": 197,
+          "share": 0.193
+        },
+        {
+          "jurisdiction": "SAN JOSE",
+          "permitted": 3916,
+          "target": 23775,
+          "share": 0.165
+        },
+        {
+          "jurisdiction": "MORGAN HILL",
+          "permitted": 65,
+          "target": 413,
+          "share": 0.157
+        },
+        {
+          "jurisdiction": "LOS GATOS",
+          "permitted": 79,
+          "target": 847,
+          "share": 0.093
+        },
+        {
+          "jurisdiction": "MOUNTAIN VIEW",
+          "permitted": 351,
+          "target": 4370,
+          "share": 0.08
+        },
+        {
+          "jurisdiction": "SANTA CLARA",
+          "permitted": 344,
+          "target": 4525,
+          "share": 0.076
+        },
+        {
+          "jurisdiction": "CAMPBELL",
+          "permitted": 85,
+          "target": 1186,
+          "share": 0.072
+        },
+        {
+          "jurisdiction": "GILROY",
+          "permitted": 65,
+          "target": 1054,
+          "share": 0.062
+        },
+        {
+          "jurisdiction": "SUNNYVALE",
+          "permitted": 285,
+          "target": 4677,
+          "share": 0.061
+        },
+        {
+          "jurisdiction": "CUPERTINO",
+          "permitted": 82,
+          "target": 1880,
+          "share": 0.044
+        },
+        {
+          "jurisdiction": "PALO ALTO",
+          "permitted": 88,
+          "target": 2452,
+          "share": 0.036
+        },
+        {
+          "jurisdiction": "MILPITAS",
+          "permitted": 84,
+          "target": 2655,
+          "share": 0.032
+        },
+        {
+          "jurisdiction": "SANTA CLARA COUNTY",
+          "permitted": 0,
+          "target": 1305,
+          "share": 0.0
+        }
+      ],
+      "focus_rank": 13,
+      "of": 16,
+      "peer_median_share": 0.08
+    }
+  },
+  "projects_2018_2023": [
+    {
+      "jurisdiction": "SAN JOSE",
+      "approved_projects": 63,
+      "approved_lower_income_homes": 6301,
+      "largest_project_homes": 361,
+      "largest_project_share": 0.057,
+      "median_project_homes": 79.0,
+      "density_bonus_share": 0.254,
+      "rental_share": 0.968,
+      "labelled_projects": 63,
+      "no_permit_730d_share": 0.825,
+      "median_days_to_permit": 688.0
+    },
+    {
+      "jurisdiction": "SANTA CLARA",
+      "approved_projects": 16,
+      "approved_lower_income_homes": 1307,
+      "largest_project_homes": 195,
+      "largest_project_share": 0.149,
+      "median_project_homes": 64.0,
+      "density_bonus_share": 0.0,
+      "rental_share": 1.0,
+      "labelled_projects": 16,
+      "no_permit_730d_share": 0.562,
+      "median_days_to_permit": 146.0
+    },
+    {
+      "jurisdiction": "CUPERTINO",
+      "approved_projects": 3,
+      "approved_lower_income_homes": 1205,
+      "largest_project_homes": 1201,
+      "largest_project_share": 0.997,
+      "median_project_homes": 3.0,
+      "density_bonus_share": 0.333,
+      "rental_share": 0.667,
+      "labelled_projects": 3,
+      "no_permit_730d_share": 1.0,
+      "median_days_to_permit": null
+    },
+    {
+      "jurisdiction": "MOUNTAIN VIEW",
+      "approved_projects": 24,
+      "approved_lower_income_homes": 998,
+      "largest_project_homes": 119,
+      "largest_project_share": 0.119,
+      "median_project_homes": 31.0,
+      "density_bonus_share": 0.458,
+      "rental_share": 0.75,
+      "labelled_projects": 23,
+      "no_permit_730d_share": 0.783,
+      "median_days_to_permit": 430.0
+    },
+    {
+      "jurisdiction": "MORGAN HILL",
+      "approved_projects": 7,
+      "approved_lower_income_homes": 646,
+      "largest_project_homes": 246,
+      "largest_project_share": 0.381,
+      "median_project_homes": 72.0,
+      "density_bonus_share": 0.429,
+      "rental_share": 1.0,
+      "labelled_projects": 6,
+      "no_permit_730d_share": 0.5,
+      "median_days_to_permit": 798.0
+    },
+    {
+      "jurisdiction": "SUNNYVALE",
+      "approved_projects": 9,
+      "approved_lower_income_homes": 531,
+      "largest_project_homes": 174,
+      "largest_project_share": 0.328,
+      "median_project_homes": 44.0,
+      "density_bonus_share": 0.556,
+      "rental_share": 1.0,
+      "labelled_projects": 9,
+      "no_permit_730d_share": 1.0,
+      "median_days_to_permit": 774.0
+    },
+    {
+      "jurisdiction": "GILROY",
+      "approved_projects": 3,
+      "approved_lower_income_homes": 386,
+      "largest_project_homes": 158,
+      "largest_project_share": 0.409,
+      "median_project_homes": 129.0,
+      "density_bonus_share": 0.333,
+      "rental_share": 1.0,
+      "labelled_projects": 3,
+      "no_permit_730d_share": 0.333,
+      "median_days_to_permit": 345.0
+    },
+    {
+      "jurisdiction": "MILPITAS",
+      "approved_projects": 6,
+      "approved_lower_income_homes": 248,
+      "largest_project_homes": 101,
+      "largest_project_share": 0.407,
+      "median_project_homes": 41.0,
+      "density_bonus_share": 0.167,
+      "rental_share": 0.667,
+      "labelled_projects": 6,
+      "no_permit_730d_share": 0.5,
+      "median_days_to_permit": 510.0
+    },
+    {
+      "jurisdiction": "PALO ALTO",
+      "approved_projects": 5,
+      "approved_lower_income_homes": 229,
+      "largest_project_homes": 129,
+      "largest_project_share": 0.563,
+      "median_project_homes": 39.0,
+      "density_bonus_share": 0.0,
+      "rental_share": 0.8,
+      "labelled_projects": 4,
+      "no_permit_730d_share": 0.5,
+      "median_days_to_permit": 529.0
+    },
+    {
+      "jurisdiction": "LOS ALTOS",
+      "approved_projects": 8,
+      "approved_lower_income_homes": 149,
+      "largest_project_homes": 88,
+      "largest_project_share": 0.591,
+      "median_project_homes": 5.5,
+      "density_bonus_share": 0.375,
+      "rental_share": 0.25,
+      "labelled_projects": 6,
+      "no_permit_730d_share": 0.833,
+      "median_days_to_permit": 392.0
+    },
+    {
+      "jurisdiction": "SARATOGA",
+      "approved_projects": 44,
+      "approved_lower_income_homes": 44,
+      "largest_project_homes": 1,
+      "largest_project_share": 0.023,
+      "median_project_homes": 1.0,
+      "density_bonus_share": 0.0,
+      "rental_share": 0.0,
+      "labelled_projects": 39,
+      "no_permit_730d_share": 0.128,
+      "median_days_to_permit": 28.0
+    },
+    {
+      "jurisdiction": "CAMPBELL",
+      "approved_projects": 3,
+      "approved_lower_income_homes": 31,
+      "largest_project_homes": 20,
+      "largest_project_share": 0.645,
+      "median_project_homes": 9.0,
+      "density_bonus_share": 0.333,
+      "rental_share": 0.333,
+      "labelled_projects": 3,
+      "no_permit_730d_share": 0.667,
+      "median_days_to_permit": 163.0
+    },
+    {
+      "jurisdiction": "LOS GATOS",
+      "approved_projects": 4,
+      "approved_lower_income_homes": 5,
+      "largest_project_homes": 2,
+      "largest_project_share": 0.4,
+      "median_project_homes": 1.0,
+      "density_bonus_share": 0.0,
+      "rental_share": 1.0,
+      "labelled_projects": 2,
+      "no_permit_730d_share": 0.5,
+      "median_days_to_permit": 509.0
+    }
+  ],
+  "focus_projects": [
+    {
+      "entitled": "2018-09-21",
+      "address": "10123 N. WOLFE RD.",
+      "unit_category": "5+",
+      "tenure": "Owner",
+      "lower_income_homes": 1201,
+      "density_bonus": false,
+      "no_permit_730d": true
+    },
+    {
+      "entitled": "2022-01-13",
+      "address": "10625 S Foothill Blvd",
+      "unit_category": "5+",
+      "tenure": "Renter",
+      "lower_income_homes": 1,
+      "density_bonus": false,
+      "no_permit_730d": true
+    },
+    {
+      "entitled": "2023-06-21",
+      "address": "1655 S De Anza Blvd",
+      "unit_category": "5+",
+      "tenure": "Renter",
+      "lower_income_homes": 3,
+      "density_bonus": true,
+      "no_permit_730d": true
+    }
+  ],
+  "statewide": {
+    "scope": "statewide, primary cohort, 5+ unit buildings",
+    "by_size": [
+      {
+        "lower_income_homes": "1-19",
+        "projects": 1445,
+        "no_permit_730d_share": 0.764
+      },
+      {
+        "lower_income_homes": "20-49",
+        "projects": 417,
+        "no_permit_730d_share": 0.65
+      },
+      {
+        "lower_income_homes": "50-99",
+        "projects": 408,
+        "no_permit_730d_share": 0.667
+      },
+      {
+        "lower_income_homes": "100-199",
+        "projects": 183,
+        "no_permit_730d_share": 0.678
+      },
+      {
+        "lower_income_homes": "200-499",
+        "projects": 44,
+        "no_permit_730d_share": 0.659
+      },
+      {
+        "lower_income_homes": "500+",
+        "projects": 2,
+        "no_permit_730d_share": 1.0
+      }
+    ],
+    "by_tenure": [
+      {
+        "tenure": "Owner",
+        "projects": 135,
+        "no_permit_730d_share": 0.874
+      },
+      {
+        "tenure": "Renter",
+        "projects": 2364,
+        "no_permit_730d_share": 0.712
+      }
+    ]
+  }
+}
