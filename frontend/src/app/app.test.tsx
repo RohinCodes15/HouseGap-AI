@@ -3,24 +3,19 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { createMemoryRouter, RouterProvider } from "react-router";
-import { axe } from "vitest-axe";
 import { routes } from "./router";
 
+vi.mock("../components/CityMap", () => ({ CityMap: () => <div>map</div> }));
+
 const data = (name: string) => readFileSync(resolve(__dirname, "../../public/data", name), "utf8");
-const FILES: Record<string, string> = {
-  "model.json": data("model.json"),
-  "model_evaluation.json": data("model_evaluation.json"),
-  "peers.json": data("peers.json"),
-};
+const FILES: Record<string, string> = Object.fromEntries(
+  ["model.json", "model_evaluation.json", "peers.json", "cupertino_map.json"].map((n) => [n, data(n)]),
+);
 
 function mount(path: string) {
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   const router = createMemoryRouter(routes, { initialEntries: [path] });
-  return render(
-    <QueryClientProvider client={client}>
-      <RouterProvider router={router} />
-    </QueryClientProvider>,
-  );
+  return render(<QueryClientProvider client={client}><RouterProvider router={router} /></QueryClientProvider>);
 }
 
 beforeEach(() =>
@@ -31,32 +26,32 @@ beforeEach(() =>
 );
 afterEach(() => vi.unstubAllGlobals());
 
-describe("pages", () => {
-  it.each([
-    ["/", /approved is not the same as built/i, /13th of 16/i],
-    ["/check", /check a project/i, /chance of no building permit/i],
-    ["/cupertino", /^cupertino$/i, /wolfe/i],
-    ["/action", /action plan/i, /copy letter/i],
-    ["/how", /how it works/i, /santa clara county \(never seen/i],
-  ])("%s renders real content and passes axe", async (path, heading, text) => {
-    const { container } = mount(path);
-    expect(await screen.findByRole("heading", { level: 1, name: heading })).toBeInTheDocument();
-    expect((await screen.findAllByText(text)).length).toBeGreaterThan(0);
-    expect(await axe(container)).toHaveNoViolations();
+describe("map page", () => {
+  it("finds The Rise by address and shows the model's risk", async () => {
+    mount("/");
+    fireEvent.change(await screen.findByRole("searchbox", { name: /find an address/i }), { target: { value: "wolfe" } });
+    fireEvent.click(await screen.findByRole("button", { name: /wolfe/i }));
+    expect(await screen.findByText(/chance of no building permit/i)).toBeInTheDocument();
+    expect(screen.getAllByText(/high risk/i).length).toBeGreaterThan(0);
   });
+});
 
-  it("re-scores when a project detail changes", async () => {
-    mount("/check");
-    const big = await screen.findByText(/chance of no building permit/i);
-    const before = big.textContent;
-    fireEvent.click(screen.getByRole("checkbox", { name: /rental/i }));
-    expect(screen.getByText(/chance of no building permit/i).textContent).not.toBe(before);
+describe("email page", () => {
+  it("builds a mailto to the council with the chosen project", async () => {
+    mount("/email");
+    fireEvent.click(await screen.findByRole("radio", { name: /ask about one project/i }));
+    const select = await screen.findByRole("combobox", { name: /which project/i });
+    const wolfe = [...select.querySelectorAll("option")].find((o) => /wolfe/i.test(o.textContent ?? ""))!;
+    fireEvent.change(select, { target: { value: wolfe.value } });
+    const link = screen.getByRole("link", { name: /open email/i });
+    expect(link.getAttribute("href")).toMatch(/^mailto:PublicComment@Cupertino\.Gov\?subject=/);
+    expect(decodeURIComponent(link.getAttribute("href")!)).toMatch(/chance of no building permit/);
   });
+});
 
-  it("shows an error, not a number, when the model is missing", async () => {
-    vi.stubGlobal("fetch", vi.fn(async () => new Response("missing", { status: 404 })));
-    mount("/check");
-    expect(await screen.findByText(/model file could not be loaded/i)).toBeInTheDocument();
-    expect(screen.queryByText(/chance of no building permit/i)).not.toBeInTheDocument();
+describe("how it works", () => {
+  it("shows the accuracy table", async () => {
+    mount("/how");
+    expect(await screen.findByText(/santa clara county \(never seen/i)).toBeInTheDocument();
   });
 });

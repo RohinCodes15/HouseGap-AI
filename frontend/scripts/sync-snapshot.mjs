@@ -101,6 +101,7 @@ console.log(`sync-snapshot: wrote ${out}`);
 // coarsened-location rule) before showing anything. Absent export removes any stale copy, so the app sees a real 404.
 for (const [src, name] of [
   ["ml/baseline/cupertino_peers.json", "peers.json"],
+  ["ml/baseline/cupertino_map.json", "cupertino_map.json"],
   ["api/exports/model.json", "model.json"],
   ["reports/model_evaluation.json", "model_evaluation.json"],
 ]) {
@@ -114,3 +115,11 @@ for (const [src, name] of [
     console.log(`sync-snapshot: no ${src}; the app will show that feature as unavailable`);
   }
 }
+
+// maplibre-gl 6 runs its worker as a module that imports a shared chunk next to it; serve both as static files.
+const mlDir = resolve(root, "frontend/public/maplibre");
+mkdirSync(mlDir, { recursive: true });
+for (const f of ["maplibre-gl-worker.mjs", "maplibre-gl-shared.mjs"]) {
+  copyFileSync(resolve(root, "frontend/node_modules/maplibre-gl/dist", f), resolve(mlDir, f));
+}
+console.log("sync-snapshot: copied maplibre worker");
