@@ -3,13 +3,13 @@ import { useEffect, useRef } from "react";
 import { isRouteErrorResponse, Link, NavLink, Outlet, useLocation, useRouteError } from "react-router";
 import { SnapshotChip } from "../components/SnapshotChip";
 import { StateBlock } from "../components/StateBlock";
+import { Tour } from "../components/Tour";
 
 const LINKS = [
   { to: "/", label: "Overview", end: true, icon: "M4 11l8-7 8 7v9h-5v-6H9v6H4z" },
   { to: "/dashboard", label: "Dashboard", end: false, icon: "M5 20V10m7 10V4m7 16v-7" },
-  { to: "/projects", label: "Projects", end: false, icon: "M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11zm0-8.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z" },
+  { to: "/neighbors", label: "Neighbors", end: false, icon: "M4 20V9l4-3 4 3v11M12 20v-7l4-3 4 3v7M4 20h16" },
   { to: "/predict", label: "Predict", end: false, icon: "M4 17l5-6 4 3 7-9" },
-  { to: "/scenarios", label: "Scenarios", end: false, icon: "M4 7h10M18 7h2M4 17h2M10 17h10M14 4v6M8 14v6" },
   { to: "/methodology", label: "Methodology", end: false, icon: "M6 3h9l4 4v14H6zM14 3v5h5M9 13h6M9 17h6" },
 ] as const;
 
@@ -24,8 +24,10 @@ function Icon({ d }: { d: string }) {
 function Mark() {
   return (
     <svg viewBox="0 0 32 32" aria-hidden="true">
-      <rect width="32" height="32" rx="6" fill="var(--color-observed)" />
-      <path d="M7 24V13l9-6 9 6v11h-6v-7h-6v7z" fill="var(--color-paper)" />
+      <rect width="32" height="32" rx="9" fill="var(--color-observed)" />
+      {/* Approved (solid) beside not yet built (dashed): the gap the app measures. */}
+      <path d="M7 24.5V14l9-7.5v18z" fill="var(--color-paper)" />
+      <path d="M16 6.5 25 14v10.5H16" fill="none" stroke="var(--color-paper)" strokeWidth="1.8" strokeLinejoin="round" strokeDasharray="2.4 2.4" />
     </svg>
   );
 }
@@ -57,14 +59,26 @@ export function Layout() {
         <div className="topbar-inner">
           <Link to="/" className="brand" aria-label="HousingGap AI, home">
             <Mark />
-            <span>
-              HousingGap <small>AI</small>
+            <span className="wordmark">
+              Housing<em>Gap</em> <small>AI</small>
             </span>
           </Link>
           <nav className="nav" aria-label="Primary">
             {LINKS.map((l) => (
               <NavLink key={l.to} to={l.to} end={l.end}>
-                {l.label}
+                {({ isActive }) => (
+                  <>
+                    {l.label}
+                    {isActive && (
+                      <motion.span
+                        layoutId="nav-ink"
+                        className="nav-ink"
+                        aria-hidden="true"
+                        transition={{ type: "spring", stiffness: 520, damping: 42 }}
+                      />
+                    )}
+                  </>
+                )}
               </NavLink>
             ))}
           </nav>
@@ -81,6 +95,8 @@ export function Layout() {
           <Outlet />
         </motion.div>
       </main>
+
+      <Tour />
 
       <footer className="footer">
         <SnapshotChip className="top" />

@@ -62,10 +62,8 @@ describe("routes", () => {
   it.each([
     ["/", /approved is not/i],
     ["/dashboard", /cupertino, in the context/i],
-    ["/projects", /entitled projects, in a list/i],
-    ["/projects/abc", /project not found/i],
+    ["/neighbors", /behind its neighbours/i],
     ["/predict", /how likely is one project/i],
-    ["/scenarios", /what if more projects got a permit/i],
     ["/methodology", /what this is built on/i],
   ])("%s renders its heading and passes axe", async (path, heading) => {
     const { container } = mount(path);

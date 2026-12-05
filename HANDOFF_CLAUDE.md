@@ -301,3 +301,29 @@ Still blocking an approved release (unchanged): adjudicated permit linkage, revi
 Remaining blocker for Codex itself: its session reported `Operation not permitted` writing to `~/HousingGap`. That is Codex's sandbox, not the file permissions. The user must open Codex with `~/HousingGap` as its writable workspace, or run the three commands above themselves.
 
 Training gate: PROVISIONAL GO (train and validation only, user-authorized). Approved gate: BLOCKED.
+## Task 7: In-app model, assistant, docs and skills (2026-12-04, user-directed)
+
+### Done
+- `ml/train.py` trains the tabular model and exports `api/exports/model.json` + `reports/model_evaluation.json`. Browser scorer in `frontend/src/lib/model.ts` matches Python on 25 real rows.
+- Predict page rewritten (calculator, interval, factors, accuracy) with a chat (`lib/chat.ts` rules, optional in-browser AI in `lib/llm.ts`). Landing and pipeline-scenario wording updated. `sync-data` also builds `public/data/corpus.json`.
+- `ml/assistant/` (retrieval measured, fine-tune and Ragas written but not run).
+- Ownership changed at the user's direction (see AGENTS.md). README.md, AGENTS.md and CLAUDE.md updated. `skill-picker` added under `.claude/skills/` and `.agents/skills/`.
+
+### Verified
+- typecheck, lint, 101 tests and the production build passed before the docs edits. WebGPU exists in the built-in browser and the AI button renders.
+
+### Not verified
+- Any real answer from the in-browser AI model: the ~1 GB download did not finish (about 130 KB/s on the test link).
+- Screen reader, Safari, Firefox. Production build after the final docs edits (docs only, no code).
+- Groups-by-subdivision splits are not implemented (HANDOFF Phase 2 condition 1).
+
+### Open
+- Vercel: the connected account is not the user's; nothing is deployed.
+- To-do lists per agent are in AGENTS.md. Nothing is committed.
+
+## 2026-12-04 focus pass (branch feat/cupertino-neighbors-baseline)
+- Removed: chat (rules, WebGPU LLM, voice, Zillow/Redfin), `ml/assistant/`, corpus build, Scenarios, Projects explorer/map/detail, dashboard "Not available yet" panel, `@mlc-ai/web-llm` and `maplibre-gl` dependencies. Statewide year chart kept (it carries the 2023 drift caveat for the model).
+- Added: `ml/baseline/cupertino_peers.py` (new Claude-owned path; reads Codex's cohort and RHNA files read-only) writing `ml/baseline/cupertino_peers.json`; synced to `frontend/public/data/peers.json`; `/neighbors` page and tests.
+- Not touched: `ml/train.py`, `api/exports/model.json`, `reports/model_evaluation.json`, Predict calculator (the stall model is being retrained separately).
+- Findings (observed, not modeled): Cupertino ranks 13 of 16 in Santa Clara County on cycle 6 lower-income homes reported (4.4% vs neighbour median 8.0%) and 15 of 16 on cycle 5 (11.9% vs 36.4%). 1,201 of its 1,205 approved lower-income homes 2018-2023 (99.7%) are one project; next highest share among neighbours is Campbell at 65%. Statewide, 5+ unit buildings with 20-499 lower-income homes have similar no-linked-permit rates (65-68%); only 2 projects have 500+, so "big projects stall more" is not supported. Owner-tenure 5+ projects: 87% vs renter 71% (135 vs 2,364 projects).
+- Checks: tsc, eslint, vitest (47 tests), `npm run build` all pass. Old CSS for removed screens is left in `app.css` (unused, harmless).

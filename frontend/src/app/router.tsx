@@ -19,11 +19,10 @@ export const routes: RouteObject[] = [
     children: [
       { index: true, ...page(() => import("../features/Landing")) },
       { path: "dashboard", ...page(() => import("../features/Dashboard")) },
-      { path: "projects", ...page(() => import("../features/Projects")) },
-      { path: "projects/:id", ...page(() => import("../features/ProjectDetail")) },
+      { path: "neighbors", ...page(() => import("../features/Neighbors")) },
       { path: "predict", ...page(() => import("../features/Predict")) },
-      { path: "scenarios", ...page(() => import("../features/Scenarios")) },
       { path: "methodology", ...page(() => import("../features/Methodology")) },
+      { path: "brief", ...page(() => import("../features/Brief")) },
       { path: "*", Component: NotFound },
     ],
   },

@@ -8,14 +8,12 @@ import { Cupertino } from "./dashboard/Cupertino";
 import { Delivery } from "./dashboard/Delivery";
 import { Progress } from "./dashboard/Progress";
 import { Statewide } from "./dashboard/Statewide";
-import { Upcoming } from "./dashboard/Upcoming";
 
 const SECTIONS = [
   ["progress", "Progress"],
   ["delivery", "Delivery"],
   ["statewide", "Statewide"],
   ["cupertino", "Cupertino"],
-  ["next", "Not yet available"],
 ] as const;
 
 function Body({ s }: { s: Snapshot }) {
@@ -35,7 +33,6 @@ function Body({ s }: { s: Snapshot }) {
       <Delivery s={s} />
       <Statewide s={s} />
       <Cupertino s={s} />
-      <Upcoming />
     </>
   );
 }
@@ -46,7 +43,7 @@ export default function Dashboard() {
       <PageHead
         eyebrow="Dashboard"
         title="Cupertino, in the context of California"
-        lede="Observed progress against the housing target, and what the public record shows about approvals becoming permits."
+        lede="See how Cupertino is doing against its housing goal, and what the public record says about approved projects turning into permits."
       />
       <ProvenanceKey />
       <SnapshotGate>{(s) => <Body s={s} />}</SnapshotGate>

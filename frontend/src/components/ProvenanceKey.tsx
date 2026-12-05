@@ -2,7 +2,7 @@ import { ProvenanceIcon, type ProvenanceKind } from "./Provenance";
 
 const KEY: { kind: ProvenanceKind; title: string; text: string }[] = [
   { kind: "observed", title: "Observed", text: "Taken from a named public record, unchanged or simply added up." },
-  { kind: "modeled", title: "Modeled", text: "An estimate from a statistical model, always with a range. None exists yet." },
+  { kind: "modeled", title: "Modeled", text: "An estimate from a statistical model, always with a range. Shown on the Predict page." },
   { kind: "hypothetical", title: "Hypothetical", text: "A what-if you set up. Not a forecast, never mixed with observed data." },
 ];
 

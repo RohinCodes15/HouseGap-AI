@@ -1,5 +1,7 @@
 import { useId, useState, type ReactNode } from "react";
 import { csvDownloadHref } from "../lib/data";
+import { CountUp } from "./CountUp";
+import { Skyline } from "./Skyline";
 import { Provenance, type ProvenanceKind } from "./Provenance";
 
 interface Attributed {
@@ -16,7 +18,7 @@ export interface StatProps extends Attributed {
 export function Stat({ value, label, note, provenance, source }: StatProps) {
   return (
     <div className="stat">
-      <span className="stat-value">{value}</span>
+      <span className="stat-value"><CountUp text={value} /></span>
       <span className="stat-label">{label}</span>
       {note && <span className="stat-note">{note}</span>}
       <Provenance kind={provenance} source={source} />
@@ -67,9 +69,12 @@ export function ChartFrame({ title, summary, chart, table, csv, footnote, proven
 export function PageHead({ eyebrow, title, lede }: { eyebrow: string; title: ReactNode; lede?: ReactNode }) {
   return (
     <header className="page-head">
-      <span className="eyebrow">{eyebrow}</span>
-      <h1 style={{ fontSize: "var(--step-5)" }}>{title}</h1>
-      {lede && <p className="lede">{lede}</p>}
+      <div className="page-head-copy">
+        <span className="eyebrow">{eyebrow}</span>
+        <h1 style={{ fontSize: "var(--step-5)" }}>{title}</h1>
+        {lede && <p className="lede">{lede}</p>}
+      </div>
+      <Skyline compact />
     </header>
   );
 }

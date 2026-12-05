@@ -1,9 +1,13 @@
+import { motion } from "motion/react";
+import { Fragment } from "react";
 import { Link } from "react-router";
 import { BandBars } from "../components/BandBars";
 import { Notice, Stat, UnitsCaveat } from "../components/Panels";
+import { CountUp } from "../components/CountUp";
+import { Skyline } from "../components/Skyline";
 import { Provenance } from "../components/Provenance";
-import { Reveal } from "../components/Reveal";
 import { SnapshotGate } from "../components/SnapshotGate";
+import { TrustStrip } from "../components/TrustStrip";
 import { dateLabel, int, lowerIncome, pct } from "../lib/data";
 import type { Snapshot } from "../lib/schema";
 
@@ -24,7 +28,7 @@ function DotGrid({ snapshot }: { snapshot: Snapshot }) {
   return (
     <div className="dots-wrap">
       <div className="dots-count">
-        <span className="stat-value">{noLink} of 100</span>
+        <span className="stat-value"><CountUp text={`${noLink} of 100`} /></span>
         <span className="muted">entitled projects have no linked building permit within 730 days</span>
       </div>
       <div className="dots animate" role="img" aria-label={`${noLink} of every 100 entitled projects had no linked building permit within 730 days.`}>
@@ -49,38 +53,44 @@ function Hero() {
   return (
     <section className="hero" aria-labelledby="hero-h">
       <div className="hero-copy">
-        <span className="eyebrow">Housing intelligence for California cities</span>
-        <h1 id="hero-h">
-          Approved is not <em>built.</em>
+        <h1 id="hero-h" aria-label="Approved is not built.">
+          {["Approved", "is", "not"].map((w, i) => (
+            <Fragment key={w}>
+            <span className="mask" aria-hidden="true">
+              <motion.span
+                className="mask-word"
+                initial={{ y: "105%" }}
+                animate={{ y: 0 }}
+                transition={{ duration: 0.7, delay: 0.05 + i * 0.07, ease: [0.16, 1, 0.3, 1] }}
+              >
+                {w}
+              </motion.span>
+            </span>{" "}
+            </Fragment>
+          ))}
+          <span className="mask" aria-hidden="true">
+            <motion.em
+              className="mask-word"
+              initial={{ y: "105%" }}
+              animate={{ y: 0 }}
+              transition={{ duration: 0.8, delay: 0.32, ease: [0.16, 1, 0.3, 1] }}
+            >
+              built.
+            </motion.em>
+          </span>
         </h1>
         <p className="lede">
-          Cities approve homes for lower-income households long before anyone pulls a building permit. HousingGap AI follows
-          what happens next, using public records, and keeps what is observed, what is modeled and what is hypothetical
-          visibly apart.
+          Cities approve homes for lower-income households long before anyone pulls a building permit. We follow what happens next in the public record, and always show what was observed, what is modeled and what is only hypothetical.
         </p>
-        <SnapshotGate>
-          {(s) => {
-            const t = lowerIncome(s.rhna.cupertino_cycle6);
-            return (
-              <div className="stat-row" style={{ gridTemplateColumns: "1fr" }}>
-                <Stat
-                  value={`${int(t.reported)} of ${int(t.target)}`}
-                  label="Cupertino lower-income homes reported, 6th cycle"
-                  provenance="observed"
-                  source={SRC_RHNA}
-                />
-              </div>
-            );
-          }}
-        </SnapshotGate>
         <div className="hero-actions">
           <Link className="btn" to="/dashboard">
             Explore the dashboard <Arrow />
           </Link>
-          <Link className="btn ghost" to="/methodology">
-            How it works
+          <Link className="btn ghost" to="/?tour=1">
+            Take the 2-minute tour
           </Link>
         </div>
+        <Skyline />
       </div>
       <SnapshotGate>{(s) => <DotGrid snapshot={s} />}</SnapshotGate>
     </section>
@@ -89,13 +99,11 @@ function Hero() {
 
 function Beat({ n, title, children }: { n: string; title: string; children: React.ReactNode }) {
   return (
-    <Reveal>
       <section className="beat" aria-label={title}>
         <span className="beat-no">{n}</span>
         <h2>{title}</h2>
         {children}
       </section>
-    </Reveal>
   );
 }
 
@@ -162,6 +170,9 @@ function Beats({ s }: { s: Snapshot }) {
         <Link className="btn ghost" style={{ justifySelf: "start" }} to="/dashboard#cupertino">
           See the three records <Arrow />
         </Link>
+        <Link className="btn ghost" style={{ justifySelf: "start" }} to="/brief">
+          Open the one-page city brief <Arrow />
+        </Link>
       </Beat>
     </>
   );
@@ -169,16 +180,16 @@ function Beats({ s }: { s: Snapshot }) {
 
 const CARDS = [
   { to: "/dashboard", kind: "observed", title: "Dashboard", text: "RHNA progress and the statewide permit picture, all from public records.", status: "Live" },
-  { to: "/predict", kind: "modeled", title: "Predict", text: "A model estimate for a single project, with the reasons and the uncertainty.", status: "Model not trained yet" },
-  { to: "/scenarios", kind: "hypothetical", title: "Scenarios", text: "Change a project or a pipeline and see an estimate move. Always labelled hypothetical.", status: "Needs the model" },
+  { to: "/predict", kind: "modeled", title: "Predict", text: "A model estimate for a single project, with the reasons and the uncertainty.", status: "Runs in your browser" },
+  { to: "/neighbors", kind: "observed", title: "Neighbors", text: "Cupertino against the rest of Santa Clara County, and what sets it apart.", status: "Live" },
 ] as const;
 
 export default function Landing() {
   return (
     <div className="page">
       <Hero />
+      <TrustStrip />
       <SnapshotGate>{(s) => <Beats s={s} />}</SnapshotGate>
-      <Reveal>
         <section className="beat" aria-label="What this app does">
           <span className="beat-no">05</span>
           <h2>Three kinds of number, never mixed.</h2>
@@ -193,7 +204,6 @@ export default function Landing() {
             ))}
           </div>
         </section>
-      </Reveal>
     </div>
   );
 }

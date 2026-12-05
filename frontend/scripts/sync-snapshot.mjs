@@ -99,12 +99,18 @@ console.log(`sync-snapshot: wrote ${out}`);
 
 // Optional Codex C1 export. Copied untouched when present; the app validates it (including the
 // coarsened-location rule) before showing anything. Absent export removes any stale copy, so the app sees a real 404.
-const projectsSrc = resolve(root, "api/exports/projects.json");
-const projectsOut = resolve(root, "frontend/public/data/projects.json");
-if (existsSync(projectsSrc)) {
-  copyFileSync(projectsSrc, projectsOut);
-  console.log("sync-snapshot: copied api/exports/projects.json");
-} else {
-  rmSync(projectsOut, { force: true });
-  console.log("sync-snapshot: no project export yet (api/exports/projects.json); explorer will show it as unavailable");
+for (const [src, name] of [
+  ["ml/baseline/cupertino_peers.json", "peers.json"],
+  ["api/exports/model.json", "model.json"],
+  ["reports/model_evaluation.json", "model_evaluation.json"],
+]) {
+  const from = resolve(root, src);
+  const to = resolve(root, "frontend/public/data", name);
+  if (existsSync(from)) {
+    copyFileSync(from, to);
+    console.log(`sync-snapshot: copied ${src}`);
+  } else {
+    rmSync(to, { force: true });
+    console.log(`sync-snapshot: no ${src}; the app will show that feature as unavailable`);
+  }
 }
