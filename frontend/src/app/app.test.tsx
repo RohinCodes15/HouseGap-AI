@@ -29,7 +29,7 @@ afterEach(() => vi.unstubAllGlobals());
 describe("map page", () => {
   it("finds The Rise by address and shows the model's risk", async () => {
     mount("/");
-    fireEvent.change(await screen.findByRole("searchbox", { name: /find an address/i }), { target: { value: "wolfe" } });
+    fireEvent.change(await screen.findByRole("searchbox", { name: /find any cupertino address/i }), { target: { value: "wolfe" } });
     fireEvent.click(await screen.findByRole("button", { name: /wolfe/i }));
     expect((await screen.findAllByText(/chance of no building permit/i)).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/high risk/i).length).toBeGreaterThan(0);

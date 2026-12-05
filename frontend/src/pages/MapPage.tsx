@@ -91,6 +91,10 @@ export default function MapPage() {
   const [selected, setSelected] = useState<string | null>(null);
   const [empty, setEmpty] = useState(false);
   const [query, setQuery] = useState("");
+  const [focus, setFocus] = useState<{ lng: number; lat: number; n: number } | null>(null);
+  const [spot, setSpot] = useState<string | null>(null);
+  const [looking, setLooking] = useState(false);
+  const [lookupMsg, setLookupMsg] = useState("");
 
   const scored = useMemo(
     () => (places.data?.records ?? []).map((place) => ({ place, ...classify(place, model.data) })),
@@ -114,11 +118,45 @@ export default function MapPage() {
       waiting: same.filter((s) => s.place.status === "approved").length,
     };
   }, [scored, current]);
-  const matches = query.trim().length >= 2
-    ? scored.filter((s) => s.place.label.toLowerCase().includes(query.trim().toLowerCase())).slice(0, 6)
-    : [];
+  const norm = (v: string) => v.toLowerCase().replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
+  const q = norm(query);
+  const matches = q.length >= 2 ? scored.filter((s) => norm(s.place.label).includes(q)).slice(0, 6) : [];
 
-  const pick = (p: Place) => { setSelected(p.id); setEmpty(false); setQuery(""); };
+  const pick = (p: Place) => { setSelected(p.id); setEmpty(false); setSpot(null); setQuery(""); setLookupMsg(""); };
+
+  /** Look up any Cupertino address in OpenStreetMap, then open the nearest housing record (within 60 m) or a what-if at that spot. */
+  async function lookup() {
+    if (q.length < 3) return;
+    const num = q.match(/^\d+/)?.[0];
+    const exact = num ? scored.find((s) => norm(s.place.label).startsWith(num + " ") && norm(s.place.label).includes(q.split(" ").filter((w) => w.length > 2 && !/^\d/.test(w))[0] ?? "")) : undefined;
+    if (exact) { pick(exact.place); setFocus((f) => ({ lat: exact.place.lat, lng: exact.place.lon, n: (f?.n ?? 0) + 1 })); return; }
+    setLooking(true);
+    setLookupMsg("");
+    try {
+      const url = `https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&countrycodes=us&viewbox=-122.10,37.345,-121.99,37.29&bounded=1&q=${encodeURIComponent(query + ", Cupertino, CA")}`;
+      const res = await fetch(url, { headers: { Accept: "application/json" } });
+      const hits = (await res.json()) as { lat: string; lon: string; display_name: string }[];
+      const hit = hits[0];
+      if (!hit) { setLookupMsg("Could not find that address in Cupertino. Check the spelling, or add the street type (Ave, Rd, Blvd)."); return; }
+      const lat = Number(hit.lat), lng = Number(hit.lon);
+      setFocus((f) => ({ lat, lng, n: (f?.n ?? 0) + 1 }));
+      const dist = (p: Place) => Math.hypot((p.lat - lat) * 111_320, (p.lon - lng) * 111_320 * Math.cos((lat * Math.PI) / 180));
+      const street = norm(query).split(" ").filter((w) => !/^\d/.test(w) && w.length > 2)[0] ?? "";
+      // Small records are rounded to about 100 m for privacy, so match them by street name within 120 m.
+      const near = scored
+        .map((s) => ({ s, d: dist(s.place) }))
+        .filter((x) => x.d < (x.s.place.homes >= 100 ? 250 : 60) || (x.s.place.homes < 5 && x.d < 120 && street !== "" && norm(x.s.place.label).includes(street)))
+        .sort((a, b) => a.d - b.d)[0];
+      const name = hit.display_name.split(",").slice(0, 2).join(",").trim();
+      if (near) { setSelected(near.s.place.id); setEmpty(false); setSpot(null); }
+      else { setSelected(null); setEmpty(true); setSpot(name); }
+      setQuery("");
+    } catch {
+      setLookupMsg("Address lookup needs an internet connection.");
+    } finally {
+      setLooking(false);
+    }
+  }
 
   return (
     <>
@@ -136,15 +174,19 @@ export default function MapPage() {
           {places.isError ? (
             <div className="map map-failed">The map data could not be loaded.</div>
           ) : (
-            <CityMap items={items} selected={selected} onSelect={(id) => { setSelected(id); setEmpty(false); }} onEmpty={() => { setSelected(null); setEmpty(true); }} />
+            <CityMap items={items} selected={selected} focus={focus} onSelect={(id) => { setSelected(id); setEmpty(false); setSpot(null); }} onEmpty={() => { setSelected(null); setEmpty(true); setSpot(null); }} />
           )}
           <p className="source">Drag to move. Right-drag (or Ctrl-drag) to tilt and turn. Scroll to zoom. Small projects are shown at street level only, for privacy.</p>
         </div>
         <aside className="panel">
-          <label className="search">
-            Find an address
-            <input type="search" placeholder="e.g. Wolfe Rd or Stevens Creek" value={query} onChange={(e) => setQuery(e.target.value)} />
-          </label>
+          <form className="search" role="search" onSubmit={(e) => { e.preventDefault(); void lookup(); }}>
+            <label htmlFor="addr">Find any Cupertino address</label>
+            <div className="search-row">
+              <input id="addr" type="search" placeholder="e.g. 10123 N Wolfe Rd" value={query} onChange={(e) => setQuery(e.target.value)} />
+              <button type="submit" disabled={looking || q.length < 3}>{looking ? "…" : "Go"}</button>
+            </div>
+          </form>
+          {lookupMsg && <p className="muted small">{lookupMsg}</p>}
           {matches.length > 0 && (
             <ul className="matches">
               {matches.map((m) => (
@@ -157,12 +199,15 @@ export default function MapPage() {
               ))}
             </ul>
           )}
-          {query.trim().length >= 2 && matches.length === 0 && <p className="muted small">No record with that address.</p>}
+          {q.length >= 3 && <p className="muted small">Press Go to find any address in Cupertino.</p>}
 
           {current ? (
             <Detail item={current} est={current.est} stats={stats} />
           ) : empty && model.data ? (
-            <Imagine model={model.data} />
+            <>
+              {spot && <p className="small"><b>{spot}</b>: no housing project on record here (2018 to 2025).</p>}
+              <Imagine model={model.data} />
+            </>
           ) : (
             <p className="hint">Click any coloured block to see its details. Click an empty spot to test a new project there.</p>
           )}
