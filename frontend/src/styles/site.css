@@ -197,3 +197,18 @@ tr.focus th { box-shadow: inset 4px 0 0 var(--warm); }
   .map { height: 460px; }
   .panel { max-height: none; }
 }
+
+/* model trace */
+.trace { border: 1px solid var(--line); border-left: 6px solid var(--warm); border-radius: 6px; background: #fffdf8; padding: 14px 18px; margin: 0 0 18px; }
+.trace-head h2 { font-size: 1.1rem; margin: 0 0 2px; }
+.trace-steps { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 4px; font-size: 0.94rem; }
+.trace-steps li { display: flex; gap: 10px; align-items: baseline; opacity: 0.18; transition: opacity 0.3s ease; }
+.trace-steps li.on { opacity: 1; }
+.t-n { flex: none; width: 22px; height: 22px; line-height: 22px; text-align: center; border-radius: 50%; background: var(--accent); color: #fff; font-size: 0.78rem; font-weight: 600; }
+.t-up { color: var(--high); }
+.t-down { color: var(--low); }
+.t-move { color: var(--muted); font-variant-numeric: tabular-nums; margin-left: 4px; }
+.trace-steps li.final { margin-top: 4px; padding-top: 6px; border-top: 1px solid var(--line); }
+.sub-h { font-size: 0.92rem; margin: 14px 0 6px; color: var(--accent-dark); }
+.stat-bar { display: flex; height: 10px; border-radius: 3px; overflow: hidden; background: var(--soft); margin: 4px 0 6px; }
+@media (prefers-reduced-motion: reduce) { .trace-steps li { transition: none; } }
