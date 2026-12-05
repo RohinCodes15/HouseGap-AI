@@ -199,3 +199,105 @@ No frontend change made. Writing a client against an unpublished contract would 
 
 ### Frontend plan once unblocked
 Zod schemas from the contract; query hooks with loading/error/retry/empty/unavailable states per screen; replace snapshot and gates screen by screen; show model version, as_of, snapshot_id and provenance on every payload; respect release-gate restrictions; scenario via backend engine; then Opus review, screenshots, a11y, reduced motion, lint, typecheck, tests, build.
+
+## Task 7: Recovery of Codex deliverables (2026-12-04)
+
+Supersedes the "does not exist" evidence in Task 6 for `api/`, `ml/`, `reports/api_contract.md`. No frontend code changed, no feature added, nothing committed, pushed or deployed, no model trained.
+
+### What was found and done
+- Repo path the repo root is writable; one worktree (`main`); no branches or stashes beyond `main`; only commits `d6e9cf5`, `c1f9df7`.
+- Codex had staged its work in `/private/tmp/housinggap-*` (read-only repo at the time). No deliverables were in `~/Downloads` or `~/Documents/Codex`.
+- Recovered 12 test files, 7 `ml/` modules, 1 script (`scripts/preprocess_cohort.py`), 4 `api/` files and 19 reports into the repo, new paths only; nothing overwritten. Exact lists and per-component status are in `HANDOFF_CODEX.md` under "Recovery audit".
+- Tests: `.venv/bin/python -m pytest -q tests` gives 72 passed. Frontend: typecheck clean, 91 tests pass (unchanged).
+
+### Facts the frontend must respect
+- Codex's own verdict is NO-GO for training and final evaluation: all 2,931 real candidate labels are `pending_linkage_remediation`, no model, calibration or evaluation exists. Predict, One-project scenario and the Methodology evaluation tab must stay gated.
+- `api/openapi.yaml` (16 operations, envelope `{data, meta, error}`, errors 400 `invalid_input`, 422 `out_of_range`, 404 `not_found`, 503 `model_unavailable` / `snapshot_unavailable` / `service_unavailable`) now exists. It was not linted (PyYAML missing). The frontend has not been adapted to it; the provisional `lib/projects.ts` schema still follows `docs/frontend-plan.md`, so field names will differ.
+- Observed-only backend `api/server.py` serves the Cupertino evidence snapshot (`reports/cupertino_verified_facts.json`); the project funnel returns 503, so no real project records or coordinates exist for the explorer or map.
+- Cupertino evidence (`reports/cupertino_evidence.md`): 82 units permitted toward the 1,880 lower-income RHNA through reporting year 2025, 1,798 remaining. The 82 are reported in the non-deed-restricted category, per that report. The dashboard "provisional" label stays until C2 is confirmed.
+
+### Frontend blockers (unchanged or new)
+1. No `api/exports/*.json` (C1), no model outputs (C3/C3b), no `reports/linkage_audit.json` (C6): same screens remain gated.
+2. RHNA "units" definition (C2) unconfirmed.
+3. Artificiathon rubric not supplied; basemap provider unchosen; deployment not authorised.
+4. Root `.gitignore` still lacks `.playwright-mcp/` (Codex-owned); `graphify-out/` (untracked, created by `/graphify`) is also not ignored.
+5. Next frontend step when unblocked: Zod schemas from `api/openapi.yaml`, then replace the snapshot and gates screen by screen.
+
+READY FOR CODEX: YES (unchanged). Codex's top blocker is canonical permit linkage (see `HANDOFF_CODEX.md`).
+
+## Task 8: What must happen before Codex can train the four baselines (2026-12-04)
+
+Training gate: **STILL BLOCKED.** Nothing is READY FOR CLAUDE. No approved adjudicated cohort, locked split manifest or development-only export exists (verified below). No model trained, no holdout row opened, nothing committed, pushed or deployed. Only this file was edited by this task.
+
+### Verified state (read-only, 2026-12-04)
+- Git root: the repo root, branch `main`, commits `d6e9cf5`, `c1f9df7` only.
+- Recovered Codex files (task 7) are on disk but **untracked**: `git ls-files api ml` returns 0 files. Nothing recovered is committed.
+- `reports/training_readiness.md` in the repo is byte-identical to Codex's staged original (`/private/tmp/housinggap-readiness/training_readiness.md`); its verdict is NO-GO.
+- Approval evidence search: no `release_receipt*`, no real `split_membership*.csv` (only `reports/synthetic_split_example/split_membership.csv`, `release_decision: SYNTHETIC_TEST`), no dev-only export, no `data/processed/training/`, no adjudication file. `data/processed/` holds only `cohort_all.parquet`, `cohort_labelled.parquet` (stale v1), `cohort_primary.parquet` (Phase 1 v2, provisional labels).
+- Environment: `scikit-learn` and `lightgbm` are not importable in `.venv`, and `requirements.txt` lists only pandas, pyarrow, pytest.
+
+### Phase 1 GO versus the training NO-GO: two different decisions
+- **Phase 1 GO** (`HANDOFF.md`) answered "is there enough data to try": five pre-registered size and balance thresholds passed (2,944 labelled, 31.8% minority class, 155 jurisdictions with 3+ events, 582 test-year events, 183 Santa Clara events) and strict linkage precision was 55/60 = 91.7%. That precision rests on 60 sampled selected links, only 43 within 730 days, with a 95% Wilson interval of 81.9 to 96.4%.
+- **Training NO-GO** (`/private/tmp/data_quality_gate.md`, C01-C04) answers "are the labels trustworthy enough to fit and score". It found defects in the labels themselves: 106 raw permit rows credited to more than one event and 95 same-date tie decisions; 4 to 11 label flips depending on the credit rule; 3 APR-confirmed missed links (Berkeley 631, Placentia 1564, Pinole 2048); 1,816 of 2,008 negatives with no corroborated follow-up; 22 in-year keys with conflicting lower-income totals; 64 jurisdiction/APN keys (129 events) crossing the nominal split years; and an unexplained rise in the negative rate from 65.79% (2018-2022) to 78.01% (2023). Feasibility GO is not withdrawn; it was never a statement about label validity.
+
+### Workspace permission versus data problem (keep them separate)
+- **Permission:** every staged Codex report says the repo was "outside the writable workspace", so its work landed in `/private/tmp`. I verified that Claude Code can write to the repo; I have no evidence that Codex's sandbox can. This explains why files were staged, not why the gate is NO-GO. Codex must confirm its own write access first, or the next run stages to `/tmp` again.
+- **Data:** the NO-GO would stand even with perfect write access. All 2,931 real candidate labels are `pending_linkage_remediation`; the only usable labels are provisional linkage v2.
+
+### What Codex must recover (still only in `/private/tmp`, volatile)
+Eleven governing documents are not in the repo and a reboot can clear them: `/private/tmp/data_quality_gate.md` (holds the reopen criteria), `audit_cohort.md`, `audit_linkage.md`, `audit_negative_labels.md`, `audit_temporal.md`, `model_selection.md`, `model_release_gate.md`, `prediction_api.md`, `recovery_backend.md`, `recovery_ml.md`, `recovery_repository.md` (all under `/private/tmp/`). Also: `/private/tmp/housinggap-preprocessing-run/{entitlement_candidates.parquet,row_dispositions.parquet,summary.json}` and the audit scratch scripts `/private/tmp/housinggap-{cohort-recount,linkage-check,negative-replay,temporal-replay}.py`.
+
+### What remains to implement or verify
+1. **Permit matching (linkage v3).** One raw permit row credited to at most one canonical entitlement, preferring the exact entitlement date; reconcile entitlement revisions and parcel changes first; keep candidate lineage; leave label-changing ambiguity out of the binary cohort. Regression fixtures: events 631, 1564, 2048, days 0/730/731, same-date ties, prior APNs, cross-tier uniqueness. Publish an event-level before/after flip ledger.
+2. **Label adjudication.** Repeat strict precision on the corrected release with saved reviewer decisions, raw permit IDs and denominator; adjudicate the 138 ambiguous dated candidates and 8 unresolved timing cases. Not solvable by code alone: the 1,816 unresolved-coverage negatives cannot be resolved from the APR. The gate accepts this only as a documented limitation of a retrospective APR-link benchmark.
+3. **Project-group split isolation.** Reviewed project/subdivision groups (APN-based grouping under-merges subdivisions such as Palmdale and Imperial), immutable membership, zero group overlap, zero Santa Clara rows in development, purge counts published. `ml/dataset_splits.py` is implemented and only synthetic-verified.
+4. **Development-only export.** No code builds it: `development_sha256` appears only in `ml/model_baseline.py:22`, its test and its report. The export must carry the columns in `ml/model_baseline.py:12` (`ENT_APPROVE_DT1`, `event_id`, `project_group_id`, `county`, `partition`, `label_status`), but the split manifest has no date or label (`ml/dataset_splits.py:71-74`). The runners never check `cohort_sha256` or `membership_sha256`, so the link from export to split manifest is unenforced and must be added or verified by hand. Random Forest and LightGBM reuse the baseline loader (`ml/model_random_forest.py:8`, `ml/model_lightgbm.py:10`); the majority baseline runs inside `model_baseline.py`.
+5. **Approval.** Two receipt checks exist. `ml/dataset_splits.py:105` accepts `decision` GO or `SYNTHETIC_TEST` with `cohort_sha256`. The runners (`ml/model_baseline.py:19-22`) require exactly `decision: GO` with `development_sha256`. Nothing defines who may sign either, and Codex cannot honestly approve its own release. **Open user decision.**
+6. **Environment.** Add scikit-learn and LightGBM (pinned) to `requirements.txt` and `.venv`; Random Forest also imports `joblib` directly (`ml/model_random_forest.py:52`), so pin it rather than rely on it arriving transitively.
+7. **Feature whitelist.** The gate requires an approved whitelist with entitlement-time provenance before fitting (`/private/tmp/data_quality_gate.md`, required evidence 3). The runners use only calendar features from `ENT_APPROVE_DT1` (`ml/entitlement_features.py:7-12`); any other attribute needs verified as-of provenance first.
+8. **Remaining gate items.** Resolve the 22 conflicting in-year event keys, rerun the unchanged Phase 1 size and balance thresholds on the corrected release, and repeat the stratified negative audit (`/private/tmp/data_quality_gate.md`, required evidence 1-2).
+
+### Smallest next task for Codex (does not unlock training by itself)
+(a) Confirm write access to `~/HousingGap`. (b) Copy the eleven `/tmp` documents above into `reports/`. (c) Implement linkage v3 with the single-credit rule, regression fixtures (events 631, 1564, 2048; days 0/730/731; same-date ties; prior APNs; cross-tier uniqueness), and publish the flip ledger. Items 2 to 8 remain after (c).
+
+### Claude-authored drafts in a Codex-owned path (not adopted)
+Written under an earlier prompt that this task supersedes; untracked; left in place for Codex or the user to keep or delete.
+- `scripts/negative_label_screen.py`: port of the C03 protocol. Run on the real data it reproduced the audit exactly (3 APR-confirmed missed, 138 ambiguous dated, 8 unresolved timing, 43 supported negatives, 1,816 unresolved coverage; events 631, 1564, 2048). No unit test.
+- `scripts/build_training_dataset.py`: provisional dataset assembly on linkage v2 labels. **Never run, no tests, not verified.** Running it would also transform holdout rows and write a holdout-labels file; do not run it before the gate reopens.
+- Stray scratch file `/tmp/_cand.pkl` (preprocess candidates, from exploration).
+
+### Review
+An advisor review shaped the plan. A separate read-only Opus subagent then reviewed this section against `ml/` and `/private/tmp/data_quality_gate.md`; its verdict was that finishing the original list would NOT unlock training. Its findings are folded into items 4 to 8 above and I checked the receipt-field claim myself (`ml/model_baseline.py:19-22`). Two points from that review stand as stated: the training gate needs two separate receipts or fields (`cohort_sha256` for splits, `development_sha256` for runners), and no code yet builds the development export.
+
+READY FOR CODEX: YES for the smallest next task above. READY FOR CLAUDE: none. Training gate: BLOCKED.
+
+## Task 9: Provisional training release (2026-12-04, user-authorized)
+
+The user asked for Codex to be able to train the four baselines now. Claude Code produced a provisional development release. This is not an approved release: the labels are still unadjudicated Phase 1 linkage v2 labels, and the data-quality gate (C01 to C04 in `/private/tmp/data_quality_gate.md`) is unchanged and still NO-GO. The receipt says `decision: GO` only because the runners in `ml/model_baseline.py` require that value. It also carries `provisional: true`, `approved: false`, `authorized_by: user` and a limitations string.
+
+What was done:
+- Installed `scikit-learn` 1.9.1, `lightgbm` 4.7.0 and `joblib` 1.6.0 into `.venv` and added `scikit-learn>=1.9`, `lightgbm>=4.7`, `joblib>=1.6` to `requirements.txt` (Codex-owned file, edited under the user's override).
+- Added a `--provisional-authorized` flag to `scripts/build_training_dataset.py` (untracked, written by Claude Code, no unit test). Without the flag it writes a NO-GO receipt. The script no longer writes any holdout features or labels.
+- Ran it: `.venv/bin/python scripts/build_training_dataset.py data/processed/training_v0_provisional --provisional-authorized`. The directory is git-ignored under `data/processed/`.
+- Verified that `load_development` and `development_panels` accept the output (the runners' own validators; no model was fitted). Partitions: train 1,692 rows (590 linked, 1,102 no link, 1,633 groups); validation 414 rows (125 linked, 289 no link, 404 groups). Holdout partitions exist only in `split_membership.csv` (temporal test 546 events, geographic test 183 events) with no labels.
+- 72 pytest tests still pass.
+
+Files in `data/processed/training_v0_provisional/`: `dev_runner_input.parquet` (runner input), `release_receipt.json`, `dev_dataset.parquet` (with features, for inspection), `feature_state.json`, `split_membership.csv`, `training_dataset_audit.json` (also copied to `reports/training_dataset_audit.json`).
+
+Exact commands for Codex, run from the repo root, each with a new output directory:
+- `D=data/processed/training_v0_provisional`
+- `.venv/bin/python -m ml.model_baseline $D/dev_runner_input.parquet $D/release_receipt.json <new_dir>`
+- `.venv/bin/python -m ml.model_random_forest $D/dev_runner_input.parquet $D/release_receipt.json <new_dir>`
+- `.venv/bin/python -m ml.model_lightgbm $D/dev_runner_input.parquet $D/release_receipt.json <new_dir>`
+
+Rules that still apply to every result from this release:
+- Label every output "provisional, labels unadjudicated". Do not report it as validated accuracy.
+- Train and validation only. Do not open the 2023 temporal or Santa Clara holdouts, and do not tune on them.
+- Features are the entitlement-date calendar features only. Expect weak signal; publish the result as is, including if the models do not beat the majority baseline.
+- The model endpoints and `reports/final_evaluation.json` stay NO-GO. Nothing here makes C3 or C3b READY FOR CLAUDE.
+
+Still blocking an approved release (unchanged): adjudicated permit linkage, reviewed project groups, and a release-bound event ledger. Group construction in the build script is unreviewed (APN, tracking id and address tokens only).
+
+Remaining blocker for Codex itself: its session reported `Operation not permitted` writing to `~/HousingGap`. That is Codex's sandbox, not the file permissions. The user must open Codex with `~/HousingGap` as its writable workspace, or run the three commands above themselves.
+
+Training gate: PROVISIONAL GO (train and validation only, user-authorized). Approved gate: BLOCKED.

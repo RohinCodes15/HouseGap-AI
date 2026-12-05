@@ -1,0 +1,160 @@
+{
+  "assembly": {
+    "eligible": 2902,
+    "group_sizes": {
+      "25%": 1.0,
+      "50%": 1.0,
+      "75%": 1.0,
+      "count": 2997.0,
+      "max": 63.0,
+      "mean": 1.1,
+      "min": 1.0,
+      "std": 1.21
+    },
+    "largest_groups": {
+      "grp_00358": 6,
+      "grp_00495": 18,
+      "grp_00634": 5,
+      "grp_00991": 5,
+      "grp_01827": 63
+    },
+    "matched_candidates": 2930,
+    "primary_without_candidate": 42,
+    "status_counts": {
+      "linked": 1118,
+      "no_link": 2174,
+      "right_censored": 6,
+      "unresolved": 3
+    }
+  },
+  "code_sha256": {
+    "ml/dataset_splits.py": "f49b0b4df061b3e8234af20e99497044a0f4781b3928eff4de2e0669d98d70fc",
+    "ml/entitlement_features.py": "828af0fac589d8428c996d95eecc883b4300714be54d572fd8459e9bf4e2049f",
+    "scripts/build_cohort.py": "ace92d9f6d0d46a62bfa037de102a1e0f3e017126e7c5e3d88f05283e1ffbfa5",
+    "scripts/build_training_dataset.py": "c4dd58344adb3461b6ad7172ff39d1eecaac9111c8afbf781ec27688dd3fab86",
+    "scripts/negative_label_screen.py": "7e98a6bf08dca0e2982f1f95ecadf9bbcc5ff4c365f6cfe6267b1b3b3d2dd324",
+    "scripts/preprocess_cohort.py": "c938f5aaae323afc9d22732c503cdc18715a0a22a3bfc81f321efc8fd7407170"
+  },
+  "contested_credit_events": 84,
+  "feature_provenance": {
+    "excluded_unverified": {
+      "DENSITY_BONUS_TOTAL": "Same; may be set at a later stage",
+      "DR income-band counts": "Same; counts can be revised after entitlement",
+      "LATITUDE/LONGITUDE": "Geocode vintage unknown; also privacy-coarsening duty for under-5-unit projects",
+      "TENURE": "Same as UNIT_CAT",
+      "UNIT_CAT": "Entitlement-year APR row; filing-time update history unavailable, so as-of date unknown"
+    },
+    "prohibited": [
+      "BP_",
+      "CO_",
+      "bp_",
+      "NO_BUILDING_PERMITS",
+      "NO_OTHER_FORMS_OF_READINESS",
+      "NOTES",
+      "PROJECT_NAME"
+    ],
+    "verified_in_matrix": {
+      "approval_date_missing": [
+        "ENT_APPROVE_DT1",
+        "Unavailable approval date indicator"
+      ],
+      "approval_month_*": [
+        "ENT_APPROVE_DT1",
+        "Calendar month of recorded entitlement approval"
+      ],
+      "entitlement_year": [
+        "ENT_APPROVE_DT1",
+        "Calendar year of recorded entitlement approval"
+      ]
+    }
+  },
+  "holdout_county": "SANTA CLARA",
+  "inputs_sha256": {
+    "MANIFEST.json": "80d87e49c4410c8b02cafe80c1498b0e918b740abcd9b7cbc133843661f887fc",
+    "cohort_all.parquet": "9634ede4873b26f2ab431880b4be61745afdd3e254bca61cd3d89446d486b130",
+    "cohort_primary.parquet": "e684ebebe6cfe10b208f86be2c802317198c318b5a0829682adbb878d97b623b",
+    "tablea2.csv": "a9c491fcb13c1b29ab6cceeb3b0b4ab74e978bf1cb0a463f957b2207d54f9038"
+  },
+  "negative_screen": {
+    "APR-confirmed missed": 3,
+    "APR-supported negative": 43,
+    "Ambiguous dated candidate": 138,
+    "Unresolved coverage": 1816,
+    "Unresolved permit timing": 8
+  },
+  "outputs_sha256": {
+    "dev_dataset.parquet": "49f41a2c30ee27c46e4b43e6c875ae9f5b0cdb6c9ec498ea4de906535cf2d288",
+    "dev_runner_input.parquet": "f6e66daebf6dcb44e868175009f81ac99aaf6f9582082d487afe7b13f0a18a36",
+    "feature_state.json": "596ec80a7555c165607ab31b1e63be2d24aefbb05119fd95e246c25d6afddf18",
+    "release_receipt.json": "cb8a6b082224beaadd8b9cab8e7bdb6053a610e29b4396233bd3512c8ad86616",
+    "split_membership.csv": "dbe28a380c3c51a391f7ca3bb09204f79dc7ff2ffbb5a2daca125b771f2b3268"
+  },
+  "policy": "housinggap_dev_dataset_v0_provisional",
+  "preprocess_summary": {
+    "candidates_with_window_open": 8,
+    "conflicting_event_keys": 41,
+    "event_keys_with_entitlement_year_row": 2972,
+    "identified_event_keys": 3301,
+    "input_rows": 928175,
+    "retained_candidates": 2931
+  },
+  "release_decision": "GO",
+  "split_audit": {
+    "dispositions": {
+      "group_reserved_in_higher_partition": 64,
+      "included": 2835,
+      "preprocessing_excluded": 399,
+      "unresolved": 3
+    },
+    "geography_violations": 0,
+    "group_overlap": 0,
+    "input_events": 3301,
+    "partitions": {
+      "geographic_test": {
+        "events": 183,
+        "groups": 173,
+        "linked": 70,
+        "no_link": 113,
+        "years": {
+          "2018": 25,
+          "2019": 27,
+          "2020": 39,
+          "2021": 25,
+          "2022": 35,
+          "2023": 32
+        }
+      },
+      "temporal_test": {
+        "events": 546,
+        "groups": 540,
+        "linked": 120,
+        "no_link": 426,
+        "years": {
+          "2023": 546
+        }
+      },
+      "train": {
+        "events": 1692,
+        "groups": 1633,
+        "linked": 590,
+        "no_link": 1102,
+        "years": {
+          "2018": 390,
+          "2019": 453,
+          "2020": 439,
+          "2021": 410
+        }
+      },
+      "validation": {
+        "events": 414,
+        "groups": 404,
+        "linked": 125,
+        "no_link": 289,
+        "years": {
+          "2022": 414
+        }
+      }
+    }
+  },
+  "target_horizon_days": 730
+}

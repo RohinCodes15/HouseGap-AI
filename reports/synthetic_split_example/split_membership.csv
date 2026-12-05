@@ -1,0 +1,13 @@
+event_id,project_group_id,partition,disposition
+cross_county,shared,,group_reserved_in_higher_partition
+early,revision,,group_reserved_in_higher_partition
+early_positive,early_positive,temporal_test,included
+geographic,geographic,geographic_test,included
+later,revision,validation,included
+open_negative,open_negative,,right_censored
+santa_clara_shared,shared,geographic_test,included
+temporal,temporal,temporal_test,included
+train,train,train,included
+train_before_test,pending,,group_reserved_in_higher_partition
+unresolved_test,pending,,unresolved
+validation,validation,validation,included

@@ -1,0 +1,55 @@
+{
+  "cohort_sha256": "9673860a9b2267a226fc80348052932ff12ce7cbd5c32e5a167c098febd406d4",
+  "dispositions": {
+    "group_reserved_in_higher_partition": 3,
+    "included": 7,
+    "right_censored": 1,
+    "unresolved": 1
+  },
+  "geography_violations": 0,
+  "group_overlap": 0,
+  "input_events": 12,
+  "membership_sha256": "b079d3c36634c282be85c835fc9880ef8c8b9a88b0b4216db5c6c3e0af68b6f1",
+  "partitions": {
+    "geographic_test": {
+      "events": 2,
+      "groups": 2,
+      "linked": 0,
+      "no_link": 2,
+      "years": {
+        "2018": 1,
+        "2023": 1
+      }
+    },
+    "temporal_test": {
+      "events": 2,
+      "groups": 2,
+      "linked": 1,
+      "no_link": 1,
+      "years": {
+        "2023": 2
+      }
+    },
+    "train": {
+      "events": 1,
+      "groups": 1,
+      "linked": 0,
+      "no_link": 1,
+      "years": {
+        "2019": 1
+      }
+    },
+    "validation": {
+      "events": 2,
+      "groups": 2,
+      "linked": 0,
+      "no_link": 2,
+      "years": {
+        "2022": 2
+      }
+    }
+  },
+  "policy": "housinggap_retrospective_v1",
+  "release_decision": "SYNTHETIC_TEST",
+  "release_sha256": "c8cf23389fd69dc593164fa7c17d372ccf56d978ea571f70d6d6ae920b43842c"
+}

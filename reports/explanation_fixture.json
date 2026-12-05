@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "method": "single_source_shapley",
+  "model_id": "synthetic",
+  "release_id": "synthetic",
+  "target": "APR permit linked within 730 days",
+  "association_only": true,
+  "source": {
+    "name": "ENT_APPROVE_DT1",
+    "unit": "calendar_date",
+    "provenance": "APR Table A2 entitlement-year row",
+    "model_features": [
+      "entitlement_year",
+      "approval_date_missing",
+      "approval_month_01",
+      "approval_month_missing",
+      "approval_month_unseen"
+    ],
+    "contribution_unit": "probability_point_0_to_1"
+  },
+  "reference": {
+    "partition": "train",
+    "n": 2,
+    "mean_calibrated_probability": 0.30000000000000004
+  },
+  "global": {
+    "n": 3,
+    "mean_absolute_contribution": 0.19999999999999996,
+    "missing_n": 1
+  },
+  "projects": [
+    {
+      "event_id": "a",
+      "partition": "train",
+      "calibrated_probability": 0.2,
+      "source_value": "2019-01-02",
+      "source_missing": false,
+      "contribution_probability_points": -0.10000000000000003
+    },
+    {
+      "event_id": "b",
+      "partition": "train",
+      "calibrated_probability": 0.4,
+      "source_value": null,
+      "source_missing": true,
+      "contribution_probability_points": 0.09999999999999998
+    },
+    {
+      "event_id": "c",
+      "partition": "validation",
+      "calibrated_probability": 0.7,
+      "source_value": "2022-03-03",
+      "source_missing": false,
+      "contribution_probability_points": 0.3999999999999999
+    }
+  ],
+  "provenance": "synthetic_test_fixture"
+}

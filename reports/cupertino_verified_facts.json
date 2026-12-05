@@ -1,0 +1,289 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-12-04",
+  "jurisdiction": "Cupertino",
+  "sources": {
+    "apr25": {
+      "url": "https://www.cupertino.gov/files/assets/city/v/1/departments/documents/community-development/housing/housing-element/2025-housing-element-annual-progress-report-apr.pdf#page=6",
+      "publisher": "City of Cupertino",
+      "publication_date": "2026-03-17",
+      "date_basis": "Council agenda public record date",
+      "pdf_page": 6,
+      "locator": "Table B",
+      "agenda_url": "https://cupertino.legistar.com/LegislationDetail.aspx?GUID=5D26BB6E-F895-478E-96AB-9DC276239363&ID=7947772&Options=&Search="
+    },
+    "apr24": {
+      "url": "https://www.cupertino.gov/files/assets/city/v/1/departments/documents/community-development/housing/housing-element/2024-cupertino-he-apr-digital.pdf",
+      "publisher": "City of Cupertino",
+      "publication_date": "2025-03-18",
+      "reporting_year": 2024,
+      "locator": "APR summary, Units by Structure Type; Table B, PDF p. 7",
+      "date_basis": "Council agenda public record date; original web posting date unknown",
+      "agenda_url": "https://cupertino.legistar.com/ViewReport.ashx?G=74359C04-A5F0-4CB2-A97A-0032996BB90E&GID=341&GUID=82B0824E-E320-4ED2-A2FF-EC14D4673F18&ID=7261737&M=R&N=Master&Title=Legislation+Details#page=1"
+    },
+    "rise": {
+      "url": "https://www.cupertino.gov/Your-City/Departments/Community-Development/Planning/Major-Projects/The-Rise-Vallco-SB35-Application",
+      "publisher": "City of Cupertino",
+      "publication_date": null,
+      "locator": "Final Actions; 2023 and 2025 Modifications; Location"
+    },
+    "hcd21": {
+      "url": "https://www.hcd.ca.gov/community-development/housing-element/docs/sclcupertino-ta-090121.pdf",
+      "publisher": "California HCD",
+      "publication_date": "2021-09-01",
+      "pdf_pages": [
+        1,
+        2
+      ]
+    },
+    "hcd26": {
+      "url": "https://www.hcd.ca.gov/sites/default/files/docs/planning-and-community/HAU/cupertino-hau-033026.pdf",
+      "publisher": "California HCD",
+      "publication_date": "2026-03-30",
+      "pdf_pages": [
+        1,
+        2
+      ]
+    },
+    "staff": {
+      "url": "https://cupertino.legistar.com/View.ashx?G=74359C04-A5F0-4CB2-A97A-0032996BB90E&GUID=DB468042-0FF2-4FCC-9238-8CE07F4E2ACE&ID=15329284&M=F#page=20",
+      "publisher": "City of Cupertino",
+      "publication_date": "2026-03-24",
+      "date_basis": "Planning Commission meeting date on report",
+      "pdf_page": 20
+    },
+    "hcd_rhna": {
+      "url": "https://publish.data.ca.gov/dataset/rhna-progress-report",
+      "publisher": "California HCD",
+      "publication_date": "2026-11-27",
+      "date_basis": "source snapshot update",
+      "license": "Other (Public Domain)"
+    },
+    "hcd_apr": {
+      "url": "https://publish.data.ca.gov/dataset/housing-element-annual-progress-report-apr-data-by-jurisdiction-and-year",
+      "resource_url": "https://data.ca.gov/@california-department-of-housing-and-community-development/housing-element-annual-progress-report-apr-data-by-jurisdiction-and-year/r/fe505d9b-8c36-42ba-ba30-08bc4f34e022",
+      "publisher": "California HCD",
+      "publication_date": "2026-11-27",
+      "date_basis": "Table A2 resource update",
+      "license": "CC0"
+    },
+    "places": {
+      "url": "https://data.ca.gov/@california-department-of-technology/ca-geographic-boundaries/r/436fc714-831c-4070-b44b-b06dcde6bf18",
+      "terms_url": "https://data.ca.gov/@california-department-of-technology/ca-geographic-boundaries",
+      "publisher": "California Department of Technology",
+      "publication_date": "2026-10-05",
+      "date_basis": "resource update",
+      "rights": "No Restrictions on Public Use",
+      "geometry_vintage": "2023 TIGER/Line"
+    }
+  },
+  "facts": [
+    {
+      "id": "cycle6_apr25",
+      "source": "apr25",
+      "status": "confirmed_as_reported",
+      "period": [
+        "2023-01-31",
+        "2031-01-31"
+      ],
+      "reporting_year": 2025,
+      "unit": "housing units",
+      "definition": "RHNA planning allocation and units credited from building permits by affordability; cumulative includes pre-cycle projection-period credits",
+      "bands": [
+        "very_low",
+        "low",
+        "moderate",
+        "above_moderate"
+      ],
+      "allocation": [
+        1193,
+        687,
+        755,
+        1953
+      ],
+      "permitted_in_2025": [
+        17,
+        18,
+        19,
+        57
+      ],
+      "credited_cumulative": [
+        41,
+        41,
+        61,
+        225
+      ],
+      "remaining": [
+        1152,
+        646,
+        694,
+        1728
+      ],
+      "totals": {
+        "allocation": 4588,
+        "permitted_in_2025": 111,
+        "credited_cumulative": 368,
+        "remaining": 4220
+      },
+      "lower_income": {
+        "allocation": 1880,
+        "credited_cumulative": 82,
+        "remaining": 1798,
+        "credited_deed_restricted": 0
+      }
+    },
+    {
+      "id": "apr24_activity",
+      "source": "apr24",
+      "status": "confirmed_as_reported",
+      "year": 2024,
+      "unit": "housing units",
+      "entitled": 37,
+      "permitted": 80,
+      "completed": 178,
+      "definition": "Annual units by stage; completions are certificate of occupancy or equivalent readiness; stages need not concern the same projects"
+    },
+    {
+      "id": "cycle5_hcd",
+      "source": "hcd_rhna",
+      "status": "confirmed_as_reported",
+      "local_path": "data/raw/rhna_progress_5.csv",
+      "row": "CUPERTINO",
+      "bands": [
+        "very_low",
+        "low",
+        "moderate",
+        "above_moderate"
+      ],
+      "credited": [
+        48,
+        19,
+        167,
+        321
+      ],
+      "allocation": [
+        356,
+        207,
+        231,
+        270
+      ]
+    },
+    {
+      "id": "cycle6_hcd",
+      "source": "hcd_rhna",
+      "status": "confirmed_as_reported",
+      "local_path": "data/raw/rhna_progress_6.csv",
+      "row": "CUPERTINO",
+      "bands": [
+        "very_low",
+        "low",
+        "moderate",
+        "above_moderate"
+      ],
+      "credited": [
+        41,
+        41,
+        42,
+        135
+      ],
+      "allocation": [
+        1193,
+        687,
+        755,
+        1953
+      ],
+      "comparability": "Does not reconcile to City Table B in moderate or above-moderate bands; use City Table B for a coherent City snapshot"
+    },
+    {
+      "id": "rise_original",
+      "source": "hcd21",
+      "status": "historical_approval",
+      "date": "2018-09",
+      "total": 2402,
+      "very_low": 361,
+      "low": 840,
+      "lower_income": 1201
+    },
+    {
+      "id": "rise_second_modification",
+      "source": "rise",
+      "status": "historical_approval",
+      "date": "2024-02-16",
+      "total": 2669,
+      "affordable": 890
+    },
+    {
+      "id": "rise_third_modification",
+      "source": "rise",
+      "status": "dated_city_approval",
+      "date": "2026-02-27",
+      "total": 2669,
+      "affordable": 356,
+      "prior_version_affordable_difference": -534,
+      "later_partial_approval_date": "2026-08-24",
+      "definition": "Affordable units listed for project version, not permits or completions"
+    },
+    {
+      "id": "stevens_creek_capacity",
+      "source": "staff",
+      "status": "dated_staff_scenario",
+      "project": "Stevens Creek Office Center, partial Priority Housing Element Site 9",
+      "project_lower_income_assumed": 21,
+      "project_lower_income_proposed": 0,
+      "project_moderate_assumed": 8,
+      "project_moderate_proposed": 10,
+      "city_lower_income_deficit_before": 327,
+      "city_lower_income_deficit_after_scenario": 348,
+      "city_moderate_deficit_before": 22,
+      "city_moderate_deficit_after_scenario": 20,
+      "projected_original_all_sites": {
+        "lower_income": 2037,
+        "moderate": 847,
+        "above_moderate": 2997,
+        "total": 5881
+      },
+      "definition": "Staff capacity projection, not issued-permit shortfall or a current citywide balance"
+    },
+    {
+      "id": "linda_vista_hcd",
+      "source": "hcd26",
+      "status": "dated_technical_assistance",
+      "proposed_townhomes": 51,
+      "proposed_moderate_deed_restricted": 10,
+      "definition": "HCD identified potential lower- and moderate-income site capacity implications if approved"
+    }
+  ],
+  "geography": {
+    "boundary_source": "places",
+    "project_location": {
+      "address": "10123 N. Wolfe Road",
+      "address_source": "rise",
+      "apr_record": {
+        "source": "hcd_apr",
+        "local_path": "data/raw/tablea2.csv",
+        "reporting_year": 2018,
+        "project_name": "VALLCO TOWN CENTER APPLICATION PURSUANT TO SB 35",
+        "lat": 37.32597,
+        "lon": -122.014429,
+        "arcgis_score": 100,
+        "kind": "address geocode"
+      },
+      "city_page_coordinate": {
+        "source": "rise",
+        "lat": 37.3234721,
+        "lon": -122.047965,
+        "kind": "page-embedded point; conflicts with APR"
+      },
+      "approved_project_geometry": null,
+      "status": "point provenance verified; true project coordinates unresolved",
+      "publish_as_verified_site_location": false
+    }
+  },
+  "unresolved": [
+    "Reason for City's and HCD's differing cycle-6 cumulative counts",
+    "Surveyed or parcel-validated project coordinates and reusable project polygon",
+    "Current citywide No Net Loss balance after later project and rezoning actions",
+    "November 2025 HCD letter and current ACS cost-burden estimates",
+    "2024 APR original posting date"
+  ]
+}
