@@ -1,7 +1,8 @@
 import { useMemo, useState } from "react";
 import { CityMap, type MapItem } from "../components/CityMap";
+import { ModelTrace } from "../components/ModelTrace";
 import { Result } from "../components/Result";
-import { int } from "../lib/format";
+import { int, pct } from "../lib/format";
 import { scoreProject, useModel, type Model } from "../lib/model";
 import { classify, KIND, usePlaces, type Kind, type Place } from "../lib/places";
 
@@ -10,7 +11,9 @@ const TYPE: Record<string, string> = { "5+": "apartment or condo building", "2 t
 const date = (iso: string | null) =>
   iso ? new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-US", { year: "numeric", month: "short", timeZone: "UTC" }) : null;
 
-function Detail({ item, est }: { item: MapItem; est?: ReturnType<typeof classify>["est"] }) {
+interface Stats { n: number; built: number; permitted: number; waiting: number }
+
+function Detail({ item, est, stats }: { item: MapItem; est?: ReturnType<typeof classify>["est"]; stats?: Stats }) {
   const p = item.place;
   const k = KIND[item.kind];
   return (
@@ -27,15 +30,30 @@ function Detail({ item, est }: { item: MapItem; est?: ReturnType<typeof classify
         {p.permit && <li>Permit issued {date(p.permit)}</li>}
         {p.built && <li>Finished {date(p.built)}</li>}
       </ul>
-      {est ? (
+      {est && (
         <>
+          <h3 className="sub-h">{p.status === "approved" ? "Model risk" : "What the model would have predicted at approval"}</h3>
           <Result est={est} compact level={4} />
-          <p className="source">Scored by our model from this project&rsquo;s details on the day it was approved.</p>
+          {p.status !== "approved" && (
+            <p className="note">
+              What really happened: <b>{p.status === "built" ? "built" : "permit issued"}</b>.
+              {p.affordable === 0 && " This project has no affordable homes, so the model's number is only a rough check."}
+            </p>
+          )}
         </>
-      ) : item.kind === "waiting" ? (
-        <p className="note">No affordable homes in this project, so it is outside what our model was trained to judge.</p>
-      ) : (
-        <p className="note">Already {item.kind === "built" ? "built" : "has its permit"}, so there is no permit risk left to predict.</p>
+      )}
+      {stats && stats.n > 1 && (
+        <>
+          <h3 className="sub-h">Other {TYPE[p.unit_category] ?? p.unit_category}s in Cupertino ({int(stats.n)})</h3>
+          <div className="stat-bar" aria-hidden="true">
+            <span style={{ width: pct(stats.built / stats.n), background: KIND.built.color }} />
+            <span style={{ width: pct(stats.permitted / stats.n), background: KIND.permitted.color }} />
+            <span style={{ width: pct(stats.waiting / stats.n), background: KIND.waiting.color }} />
+          </div>
+          <p className="small">
+            {pct(stats.built / stats.n)} built &middot; {pct(stats.permitted / stats.n)} permit issued &middot; {pct(stats.waiting / stats.n)} still waiting for a permit
+          </p>
+        </>
       )}
     </div>
   );
@@ -85,6 +103,17 @@ export default function MapPage() {
     return c;
   }, [scored]);
   const current = scored.find((s) => s.place.id === selected);
+  const traced = current ?? scored.find((s) => s.place.affordable > 0 && s.place.homes > 1000);
+  const stats = useMemo(() => {
+    if (!current) return undefined;
+    const same = scored.filter((s) => s.place.unit_category === current.place.unit_category);
+    return {
+      n: same.length,
+      built: same.filter((s) => s.place.status === "built").length,
+      permitted: same.filter((s) => s.place.status === "permitted").length,
+      waiting: same.filter((s) => s.place.status === "approved").length,
+    };
+  }, [scored, current]);
   const matches = query.trim().length >= 2
     ? scored.filter((s) => s.place.label.toLowerCase().includes(query.trim().toLowerCase())).slice(0, 6)
     : [];
@@ -96,10 +125,12 @@ export default function MapPage() {
       <div className="map-head">
         <h1>Cupertino housing map</h1>
         <p className="lead">
-          Every home Cupertino reported to the state from 2018 to 2025, as coloured blocks. Taller blocks have more homes. Click a block, or search an
-          address, to see where it stands and what our model predicts.
+          The problem: a city can approve affordable homes that then wait years for a building permit. Our AI model, trained on about 3,000
+          past projects, estimates which ones are at risk. Below, it scores every home Cupertino reported to the state (2018 to 2025). Click
+          any block to watch the model work it out.
         </p>
       </div>
+      {traced && model.data && <ModelTrace key={traced.place.id} model={model.data} place={traced.place} />}
       <div className="map-grid">
         <div className="map-col">
           {places.isError ? (
@@ -129,7 +160,7 @@ export default function MapPage() {
           {query.trim().length >= 2 && matches.length === 0 && <p className="muted small">No record with that address.</p>}
 
           {current ? (
-            <Detail item={current} est={current.est} />
+            <Detail item={current} est={current.est} stats={stats} />
           ) : empty && model.data ? (
             <Imagine model={model.data} />
           ) : (

@@ -38,10 +38,10 @@ export function CityMap({ items, selected, onSelect, onEmpty }: {
       properties: {
         id: place.id,
         color: KIND[kind].color,
-        height: Math.min(150, 12 + Math.sqrt(place.homes) * 4),
+        height: Math.min(150, 12 + Math.sqrt(place.homes) * 4) + (place.id === selected ? 45 : 0),
         sel: place.id === selected ? 1 : 0,
       },
-      geometry: { type: "Polygon" as const, coordinates: [square(place.lon, place.lat, place.homes >= 5 ? 22 : 11)] },
+      geometry: { type: "Polygon" as const, coordinates: [square(place.lon, place.lat, place.homes >= 5 ? 24 : 15)] },
     })),
   };
 
@@ -104,13 +104,19 @@ export function CityMap({ items, selected, onSelect, onEmpty }: {
 
   useEffect(() => {
     latest.current = geojson;
-    const m = map.current;
-    const src = m?.getSource("records") as { setData?: (d: unknown) => void } | undefined;
+    const src = map.current?.getSource("records") as { setData?: (d: unknown) => void } | undefined;
     src?.setData?.(geojson);
-    const sel = items.find((i) => i.place.id === selected);
-    if (m && sel) m.easeTo({ center: [sel.place.lon, sel.place.lat], zoom: Math.max(m.getZoom(), 15.5), duration: 600 });
     // geojson is derived from items and selected.
     // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [items, selected]);
+
+  const lastFly = useRef<string | null>(null);
+  useEffect(() => {
+    const m = map.current;
+    const sel = items.find((i) => i.place.id === selected);
+    if (!m || !sel || lastFly.current === selected) return;
+    lastFly.current = selected;
+    m.easeTo({ center: [sel.place.lon, sel.place.lat], zoom: Math.max(m.getZoom(), 15.5), duration: 700 });
   }, [items, selected]);
 
   if (failed) return <div className="map map-failed">The 3D map needs WebGL, which this browser does not support. Use the search box instead.</div>;

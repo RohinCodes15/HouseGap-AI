@@ -61,11 +61,9 @@ export const inputFor = (p: Place): ProjectInput => ({
 });
 
 export function classify(p: Place, model: Model | undefined): { kind: Kind; est?: ModelEstimate } {
-  if (p.status === "built") return { kind: "built" };
-  if (p.status === "permitted") return { kind: "permitted" };
-  if (p.affordable > 0 && model) {
-    const est = scoreProject(model, inputFor(p));
-    return { kind: `risk-${riskBand(est.p_no_linked_permit)}`, est };
-  }
-  return { kind: "waiting" };
+  const est = model ? scoreProject(model, inputFor(p)) : undefined;
+  if (p.status === "built") return { kind: "built", est };
+  if (p.status === "permitted") return { kind: "permitted", est };
+  if (p.affordable > 0 && est) return { kind: `risk-${riskBand(est.p_no_linked_permit)}`, est };
+  return { kind: "waiting", est };
 }
