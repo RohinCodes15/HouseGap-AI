@@ -14,7 +14,7 @@ export default function Scenarios() {
       <PageHead
         eyebrow="Scenarios"
         title="What if more projects got a permit?"
-        lede="Explore your own assumptions about a city pipeline. Everything you set here is hypothetical and kept apart from observed data."
+        lede="Try your own assumptions about a city’s pipeline. Everything you set here is hypothetical and stays separate from the observed data."
       />
       <div className="tools" style={{ marginBottom: "var(--space-5)" }}>
         <div className="seg" role="group" aria-label="Scenario type">

@@ -3,6 +3,7 @@ import { useEffect, useRef } from "react";
 import { isRouteErrorResponse, Link, NavLink, Outlet, useLocation, useRouteError } from "react-router";
 import { SnapshotChip } from "../components/SnapshotChip";
 import { StateBlock } from "../components/StateBlock";
+import { Tour } from "../components/Tour";
 
 const LINKS = [
   { to: "/", label: "Overview", end: true, icon: "M4 11l8-7 8 7v9h-5v-6H9v6H4z" },
@@ -24,8 +25,10 @@ function Icon({ d }: { d: string }) {
 function Mark() {
   return (
     <svg viewBox="0 0 32 32" aria-hidden="true">
-      <rect width="32" height="32" rx="6" fill="var(--color-observed)" />
-      <path d="M7 24V13l9-6 9 6v11h-6v-7h-6v7z" fill="var(--color-paper)" />
+      <rect width="32" height="32" rx="9" fill="var(--color-observed)" />
+      {/* Approved (solid) beside not yet built (dashed): the gap the app measures. */}
+      <path d="M7 24.5V14l9-7.5v18z" fill="var(--color-paper)" />
+      <path d="M16 6.5 25 14v10.5H16" fill="none" stroke="var(--color-paper)" strokeWidth="1.8" strokeLinejoin="round" strokeDasharray="2.4 2.4" />
     </svg>
   );
 }
@@ -57,8 +60,8 @@ export function Layout() {
         <div className="topbar-inner">
           <Link to="/" className="brand" aria-label="HousingGap AI, home">
             <Mark />
-            <span>
-              HousingGap <small>AI</small>
+            <span className="wordmark">
+              Housing<em>Gap</em> <small>AI</small>
             </span>
           </Link>
           <nav className="nav" aria-label="Primary">
@@ -93,6 +96,8 @@ export function Layout() {
           <Outlet />
         </motion.div>
       </main>
+
+      <Tour />
 
       <footer className="footer">
         <SnapshotChip className="top" />

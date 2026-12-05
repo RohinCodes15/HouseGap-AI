@@ -4,8 +4,10 @@ import { Link } from "react-router";
 import { BandBars } from "../components/BandBars";
 import { Notice, Stat, UnitsCaveat } from "../components/Panels";
 import { CountUp } from "../components/CountUp";
+import { Skyline } from "../components/Skyline";
 import { Provenance } from "../components/Provenance";
 import { SnapshotGate } from "../components/SnapshotGate";
+import { TrustStrip } from "../components/TrustStrip";
 import { dateLabel, int, lowerIncome, pct } from "../lib/data";
 import type { Snapshot } from "../lib/schema";
 
@@ -78,33 +80,17 @@ function Hero() {
           </span>
         </h1>
         <p className="lede">
-          Cities approve homes for lower-income households long before anyone pulls a building permit. HousingGap AI follows
-          what happens next, using public records, and keeps what is observed, what is modeled and what is hypothetical
-          visibly apart.
+          Cities approve homes for lower-income households long before anyone pulls a building permit. We follow what happens next in the public record, and always show what was observed, what is modeled and what is only hypothetical.
         </p>
-        <SnapshotGate>
-          {(s) => {
-            const t = lowerIncome(s.rhna.cupertino_cycle6);
-            return (
-              <div className="stat-row" style={{ gridTemplateColumns: "1fr" }}>
-                <Stat
-                  value={`${int(t.reported)} of ${int(t.target)}`}
-                  label="Cupertino lower-income homes reported, 6th cycle"
-                  provenance="observed"
-                  source={SRC_RHNA}
-                />
-              </div>
-            );
-          }}
-        </SnapshotGate>
         <div className="hero-actions">
           <Link className="btn" to="/dashboard">
             Explore the dashboard <Arrow />
           </Link>
-          <Link className="btn ghost" to="/methodology">
-            How it works
+          <Link className="btn ghost" to="/?tour=1">
+            Take the 2-minute tour
           </Link>
         </div>
+        <Skyline />
       </div>
       <SnapshotGate>{(s) => <DotGrid snapshot={s} />}</SnapshotGate>
     </section>
@@ -184,6 +170,9 @@ function Beats({ s }: { s: Snapshot }) {
         <Link className="btn ghost" style={{ justifySelf: "start" }} to="/dashboard#cupertino">
           See the three records <Arrow />
         </Link>
+        <Link className="btn ghost" style={{ justifySelf: "start" }} to="/brief">
+          Open the one-page city brief <Arrow />
+        </Link>
       </Beat>
     </>
   );
@@ -199,6 +188,7 @@ export default function Landing() {
   return (
     <div className="page">
       <Hero />
+      <TrustStrip />
       <SnapshotGate>{(s) => <Beats s={s} />}</SnapshotGate>
         <section className="beat" aria-label="What this app does">
           <span className="beat-no">05</span>
