@@ -103,12 +103,6 @@ function Explorer({ s }: { s: Snapshot }) {
             {projects.error.message}. The case study rows below are unaffected.
           </StateBlock>
         )}
-        {!exported && projects.isSuccess && (
-          <StateBlock variant="unavailable" title="Statewide project records are not available" waitingOn="the project data export">
-            Filters work on the rows below and are saved in the address, so a view can be shared.
-          </StateBlock>
-        )}
-
         {active.length > 0 && (
           <ul className="chips" aria-label="Active filters">
             {active.map((c) => (
@@ -123,7 +117,7 @@ function Explorer({ s }: { s: Snapshot }) {
 
         {rows.length === 0 ? (
           <StateBlock variant="empty" title="No projects match these filters">
-            Remove a filter above, or reset them all.
+            Only the three Cupertino case-study rows are loaded until the statewide export arrives. Remove a filter above, or reset them all.
           </StateBlock>
         ) : (
           <div className={view === "map" ? "workspace with-map" : selected ? "workspace with-panel" : "workspace"}>

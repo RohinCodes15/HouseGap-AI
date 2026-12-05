@@ -9,6 +9,7 @@ import { lowerIncome } from "../lib/data";
 import { snapshotSchema } from "../lib/schema";
 
 const snapshotJson = readFileSync(resolve(__dirname, "../../public/data/phase1-snapshot.json"), "utf8");
+const modelJson = readFileSync(resolve(__dirname, "../../public/data/model.json"), "utf8");
 const snapshot = snapshotSchema.parse(JSON.parse(snapshotJson));
 const { target, reported } = lowerIncome(snapshot.rhna.cupertino_cycle6);
 const fmt = (n: number) => n.toLocaleString("en-US");
@@ -24,7 +25,7 @@ function mount(path: string) {
   return { router, ...utils };
 }
 
-beforeEach(() => vi.stubGlobal("fetch", vi.fn(async () => new Response(snapshotJson, { status: 200 }))));
+beforeEach(() => vi.stubGlobal("fetch", vi.fn(async (url: string) => new Response(String(url).includes("model.json") ? modelJson : snapshotJson, { status: 200 }))));
 afterEach(() => vi.unstubAllGlobals());
 
 async function addProject(homes: string) {
@@ -114,11 +115,11 @@ describe("scenario simulator, honesty and accessibility", () => {
     expect(screen.getAllByText(/hypothetical/i).length).toBeGreaterThan(0);
   });
 
-  it("the One project view stays gated: no numbers, a stated reason", async () => {
+  it("the One project view compares two model estimates side by side", async () => {
     mount("/scenarios");
     fireEvent.click(await screen.findByRole("button", { name: "One project" }));
-    expect(await screen.findByText(/needs the model/i)).toBeInTheDocument();
-    expect(screen.queryByRole("slider")).not.toBeInTheDocument();
+    expect(await screen.findByText(/Project with your change/i)).toBeInTheDocument();
+    expect(screen.getAllByText(/no linked permit within 730 days/i).length).toBeGreaterThan(1);
   });
 
   it("has no axe violations with projects and a changed chance", async () => {

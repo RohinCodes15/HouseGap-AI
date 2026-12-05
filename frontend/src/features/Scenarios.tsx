@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Notice, PageHead } from "../components/Panels";
 import { Provenance } from "../components/Provenance";
 import { SnapshotGate } from "../components/SnapshotGate";
-import { ModelStateGate } from "../components/StateBlock";
+import { OneProjectScenario } from "./scenarios/OneProjectScenario";
 import { PipelineScenario } from "./scenarios/PipelineScenario";
 
 type Mode = "pipeline" | "project";
@@ -29,12 +29,7 @@ export default function Scenarios() {
         <div className="grid">
           <p>Start from one project profile, change a feature such as project type or density bonus, and compare the model&rsquo;s estimates side by side.</p>
           <Notice>Changes would reflect statewide associations in past records, not proven effects of any policy or design choice, and not a forecast.</Notice>
-          <ModelStateGate
-            title="This view needs the model"
-            fallbackText="Nothing is calculated until a trained model exists. This page will never show a made-up result."
-          >
-            {null}
-          </ModelStateGate>
+          <OneProjectScenario />
         </div>
       )}
     </div>

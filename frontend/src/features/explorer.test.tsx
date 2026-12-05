@@ -64,7 +64,7 @@ describe("explorer without an export (real case-study rows)", () => {
     mount("/projects");
     expect(await screen.findByText(/not a validated local\s+test set/i)).toBeInTheDocument();
     expect(within(screen.getByRole("list", { name: "Projects" })).getAllByRole("listitem")).toHaveLength(3);
-    expect(await screen.findByText(/statewide project records are not available/i)).toBeInTheDocument();
+    expect(await screen.findByText(/statewide records are not yet available/i)).toBeInTheDocument();
   });
 
   it("disables Map with a reason and never renders a map", async () => {
