@@ -567,3 +567,39 @@ html { scrollbar-color: var(--color-border-strong) transparent; }
 }
 @keyframes scroll-in { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
 @keyframes read-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* hero number: the single figure the landing page leads with */
+.dots-count .stat-value { font-size: clamp(3rem, 8vw, 5rem); line-height: 1; color: var(--color-ink); }
+
+/* why-trust strip */
+.trust { margin: var(--space-7) 0; padding: var(--space-5); background: var(--color-surface); border: 1px solid var(--color-rule); border-radius: var(--radius-card); display: grid; gap: var(--space-4); }
+.trust-title { font-size: var(--step-1); font-family: var(--font-display); }
+.trust-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-5); }
+.trust-list li { display: grid; gap: var(--space-2); align-content: start; }
+.trust-list b { font-family: var(--font-display); font-size: var(--step-4); font-weight: 600; line-height: 1; letter-spacing: -0.02em; }
+.trust-list li > span:not(.prov) { color: var(--color-ink-muted); max-width: 42ch; }
+.trust-list .prov { justify-self: start; }
+@media (min-width: 900px) { .trust-list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-6); } }
+
+/* guided tour card */
+.tour { position: fixed; z-index: 30; left: var(--space-4); right: var(--space-4); bottom: calc(var(--space-4) + 64px); display: grid; gap: var(--space-2); padding: var(--space-4) var(--space-5); background: var(--color-ink); color: var(--color-paper); border-radius: var(--radius-card); box-shadow: var(--shadow-pop); animation: tour-in 320ms var(--ease-out) backwards; }
+.tour-count { margin: 0; font: 600 0.7rem var(--font-body); letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.7; }
+.tour-title { margin: 0; font-family: var(--font-display); font-size: var(--step-1); color: inherit; }
+.tour-text { margin: 0; font-size: 0.95rem; max-width: 60ch; }
+.tour-actions { display: flex; gap: var(--space-2); flex-wrap: wrap; margin-top: var(--space-2); }
+.tour .btn { background: var(--color-paper); color: var(--color-ink); border-color: var(--color-paper); }
+.tour .btn.ghost { background: transparent; color: var(--color-paper); border-color: color-mix(in srgb, var(--color-paper) 50%, transparent); }
+@media (min-width: 900px) { .tour { left: auto; right: var(--space-5); bottom: var(--space-5); width: 380px; } }
+@keyframes tour-in { from { opacity: 0; transform: translateY(16px); } }
+
+/* city brief */
+.brief { display: grid; gap: var(--space-6); max-width: 760px; }
+.brief-actions { display: flex; gap: var(--space-3); flex-wrap: wrap; }
+.brief-block { display: grid; gap: var(--space-3); }
+.brief-block h2 { font-size: var(--step-1); font-family: var(--font-display); }
+@media print {
+  .no-print, .tour, .footer { display: none !important; }
+  body { background: #fff; }
+  .brief-block { break-inside: avoid; }
+}
+.dots-count { display: grid; gap: var(--space-2); justify-items: start; }

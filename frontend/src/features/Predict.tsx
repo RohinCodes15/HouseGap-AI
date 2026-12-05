@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import { ContributionBars, RiskInterval } from "../components/ModelPanel";
 import { Notice, PageHead } from "../components/Panels";
+import { TrustStrip } from "../components/TrustStrip";
 import { Provenance } from "../components/Provenance";
 import { StateBlock } from "../components/StateBlock";
 import { CATEGORY_LABEL, int, pct, useSnapshot } from "../lib/data";
@@ -134,6 +135,7 @@ export default function Predict() {
           An estimate from statewide, self-reported records. It is not a permit decision and not a judgement of any project&rsquo;s
           merits. &ldquo;No permit&rdquo; means none was linked within 730 days, which includes permits never reported or matched.
         </Notice>
+        <TrustStrip />
         {model.isPending ? (
           <StateBlock variant="loading" title="Loading the model" />
         ) : model.isError ? (
