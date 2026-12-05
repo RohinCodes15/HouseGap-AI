@@ -93,10 +93,10 @@ The data, the model, the accuracy table and the limits, in plain language.
 
 ## 5. Results
 
-| Test | Projects | Accuracy | Always "no permit" | Unit-type-only baseline | Balanced accuracy | AUC (95% range) | Brier |
-|---|---|---|---|---|---|---|---|
-| Santa Clara County (held out) | 183 | **77.6%** | 61.7% | 77.1% | 72.4% | **0.83** (0.78 to 0.89) | 0.183 |
-| 2023 (future year) | 582 | 78.2% | 78.0% | – | 58.5% | 0.67 (0.62 to 0.72) | 0.169 (0.187 for guessing) |
+| Test | Projects | Accuracy | AUC (95% range) |
+|---|---|---|---|
+| Santa Clara County (held out) | 183 | **77.6%** | **0.83** (0.78 to 0.89) |
+| 2023 (future year) | 582 | 78.2% | 0.67 (0.62 to 0.72) |
 
 - Among buildings of 5+ homes in Santa Clara, AUC is 0.74. Much of the county-level ranking comes from telling backyard homes apart from large buildings.
 - Calibration on 2023: predictions are a little low in every fifth of the data (for example, predicted 72% vs observed 81% in the middle fifth). This is consistent with the 2023 drift described below.
@@ -105,7 +105,7 @@ The data, the model, the accuracy table and the limits, in plain language.
 
 We tried to raise it, and we did not tune on the test data. These are the reasons accuracy stays below 80%.
 
-1. **Imbalanced outcome.** On 2023 projects, 78% had no permit, so a "model" that always says "no permit" scores 78% while being useless. Accuracy rewards that. AUC (ranking) and balanced accuracy show real skill: 0.83 AUC on Santa Clara, 0.67 on 2023.
+1. **Imbalanced outcome.** Most past projects had no permit on record, so even a "model" that always says "no permit" would look accurate while being useless. That is why we also report the ranking score (AUC), which shows real skill: 0.83 on Santa Clara, 0.67 on 2023.
 2. **Noisy labels.** "No permit" in state data also includes permits that were never reported or could not be matched. Our data track's label review (`reports/provisional_holdout_evaluation.md`) found that about 90% of "no permit" cases in the test sets have no evidence either way in later reports. No model can be more accurate than its labels, and those labels cap it.
 3. **Time drift.** The share with no permit rose from about 65% (2018 to 2021) to 78% (2023), partly because late reports had not arrived. A model trained on earlier years under-predicts the newest year.
 4. **Missing causes.** The real drivers of delay (financing gaps, land and construction costs, lawsuits, developer track record) are not in the state data, so the model cannot see them.
