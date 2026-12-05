@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { Link } from "react-router";
 import { linkedChance } from "../components/ModelPanel";
 import { PageHead } from "../components/Panels";
 import { Provenance } from "../components/Provenance";
@@ -111,6 +112,7 @@ export default function Map() {
             )}
             {q.length >= 2 && matches.length === 0 && <p className="small muted">No record with that address.</p>}
             {current ? <Detail item={current} est={current.est} /> : <p className="muted">Select a block to see its details.</p>}
+            <Link className="btn ghost" to="/email">Write to the City Council</Link>
             <h3 className="map-key-h">Key</h3>
             <ul className="map-key">
               {ORDER.map((k) => (

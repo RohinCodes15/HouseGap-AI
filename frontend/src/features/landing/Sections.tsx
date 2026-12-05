@@ -91,17 +91,18 @@ export function Evidence({ snapshot }: { snapshot: Snapshot }) {
 }
 
 const CARDS = [
-  { to: "/dashboard", kind: "observed", title: "Dashboard", text: "RHNA progress and the statewide permit picture, all from public records.", status: "Observed" },
-  { to: "/neighbors", kind: "observed", title: "Neighbors", text: "Cupertino against the rest of Santa Clara County, and what sets it apart.", status: "Observed" },
-  { to: "/predict", kind: "modeled", title: "Predict", text: "An estimate for a single project, with the reasons and the uncertainty. Runs in your browser.", status: "Modeled" },
+  { to: "/map", kind: "observed", title: "See the map", text: "Every home Cupertino reported to the state, in 3D, with what happened to each project.", status: "HCD Annual Progress Reports" },
+  { to: "/predict", kind: "modeled", title: "Check one project", text: "Estimate the chance a project gets a building permit, with the reasons and the uncertainty.", status: "statewide model, in your browser" },
+  { to: "/dashboard", kind: "observed", title: "See the numbers", text: "Cupertino's progress against its housing goal, and how it compares with its neighbors.", status: "HCD RHNA and APR files" },
+  { to: "/methodology", kind: "observed", title: "How we know", text: "Where the data comes from, how the model was tested, and what it cannot tell you.", status: "reports and audits in this repo" },
 ] as const;
 
 /** Cursor-following light on each card; the position is written to CSS variables so nothing re-renders. */
 export function Showcase() {
   return (
     <section className="story" aria-labelledby="show-h">
-      <h2 id="show-h">Three ways in</h2>
-      <div className="grid three">
+      <h2 id="show-h">Where to start</h2>
+      <div className="grid two">
         {CARDS.map((c) => (
           <Link
             key={c.to}
