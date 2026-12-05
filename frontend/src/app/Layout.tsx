@@ -10,6 +10,8 @@ const LINKS = [
   { to: "/dashboard", label: "Dashboard", end: false, icon: "M5 20V10m7 10V4m7 16v-7" },
   { to: "/neighbors", label: "Neighbors", end: false, icon: "M4 20V9l4-3 4 3v11M12 20v-7l4-3 4 3v7M4 20h16" },
   { to: "/predict", label: "Predict", end: false, icon: "M4 17l5-6 4 3 7-9" },
+  { to: "/map", label: "Map", end: false, icon: "M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11zM12 12a2 2 0 100-4 2 2 0 000 4z" },
+  { to: "/email", label: "Email", end: false, icon: "M4 6h16v12H4zM4 7l8 6 8-6" },
   { to: "/methodology", label: "Methodology", end: false, icon: "M6 3h9l4 4v14H6zM14 3v5h5M9 13h6M9 17h6" },
 ] as const;
 

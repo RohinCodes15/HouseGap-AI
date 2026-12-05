@@ -4,6 +4,8 @@ import { defineConfig } from "vite";
 
 export default defineConfig({
   plugins: [react()],
+  // maplibre-gl 6 finds its worker next to its own file; pre-bundling moves it and breaks that.
+  optimizeDeps: { exclude: ["maplibre-gl"] },
   build: { target: "es2022", sourcemap: false },
   test: {
     environment: "jsdom",

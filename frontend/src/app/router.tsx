@@ -21,6 +21,8 @@ export const routes: RouteObject[] = [
       { path: "dashboard", ...page(() => import("../features/Dashboard")) },
       { path: "neighbors", ...page(() => import("../features/Neighbors")) },
       { path: "predict", ...page(() => import("../features/Predict")) },
+      { path: "map", ...page(() => import("../features/Map")) },
+      { path: "email", ...page(() => import("../features/Email")) },
       { path: "methodology", ...page(() => import("../features/Methodology")) },
       { path: "brief", ...page(() => import("../features/Brief")) },
       { path: "*", Component: NotFound },

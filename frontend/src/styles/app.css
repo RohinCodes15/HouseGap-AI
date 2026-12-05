@@ -554,3 +554,44 @@ html[data-stage="dark"] button.prov:hover { filter: brightness(1.15); }
 .calp-pt:focus-visible { outline: 3px solid var(--color-link); outline-offset: 2px; }
 .calp-t { font: 400 9px var(--font-body); fill: var(--color-ink-muted); }
 @media (max-width: 640px) { .auc-row, .auc-axis { grid-template-columns: minmax(96px, 1fr) minmax(0, 1.4fr) 40px; } .auc-label { font-size: 0.86rem; } }
+
+/* ---- Cupertino map and council email ---- */
+.map-grid { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(280px, 1fr); gap: var(--space-5); align-items: start; }
+.map-col { display: grid; gap: var(--space-2); }
+.map { height: clamp(360px, 62vh, 640px); border-radius: var(--radius-card); border: 1px solid var(--color-border); overflow: hidden; background: var(--color-wash); }
+.map-failed { display: grid; place-items: center; padding: var(--space-5); text-align: center; color: var(--color-ink-muted); }
+.map-side { display: grid; gap: var(--space-3); align-content: start; }
+.map-search { display: grid; gap: var(--space-1); font-weight: 500; }
+.map-search input { min-height: 44px; }
+.map-matches, .map-key, .map-times, .map-reasons { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-1); }
+.map-matches button { display: flex; gap: var(--space-2); align-items: center; width: 100%; min-height: 44px; padding: 0 var(--space-2); border: 1px solid var(--color-border); border-radius: var(--radius-input); background: transparent; font: inherit; color: inherit; cursor: pointer; text-align: left; }
+.map-matches button:hover { background: var(--color-wash); }
+.map-dot { display: inline-block; flex: none; width: 12px; height: 12px; border-radius: 3px; margin-right: var(--space-2); }
+.map-matches .map-dot { margin-right: 0; }
+.map-tag { display: flex; align-items: center; margin: 0; font-weight: 500; }
+.map-detail { display: grid; gap: var(--space-2); padding-top: var(--space-3); border-top: 1px solid var(--color-border); }
+.map-detail h2 { font-size: var(--step-1); font-family: var(--font-body); margin: 0; }
+.map-times { color: var(--color-ink-muted); font-size: 0.9rem; }
+.map-est { display: grid; gap: var(--space-2); justify-items: start; }
+.map-big { margin: 0; font-size: var(--step-2); line-height: 1.15; }
+.map-big span { display: block; font-size: 0.9rem; color: var(--color-ink-muted); font-family: var(--font-body); }
+.map-reasons { font-size: 0.9rem; }
+.map-key-h { margin: var(--space-2) 0 0; font-size: 1rem; font-family: var(--font-body); }
+.map-key li { display: flex; align-items: center; font-size: 0.9rem; }
+.map-key .num { margin-left: auto; color: var(--color-ink-muted); }
+.mail-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: var(--space-5); align-items: start; }
+.mail-form { display: grid; gap: var(--space-3); }
+.mail-topics { border: 0; padding: 0; margin: 0; display: grid; gap: var(--space-2); }
+.mail-topics legend { font-weight: 500; margin-bottom: var(--space-2); }
+.mail-topic { display: flex; gap: var(--space-3); align-items: flex-start; padding: var(--space-3); border: 1px solid var(--color-border); border-radius: var(--radius-input); cursor: pointer; }
+.mail-topic.on { border-color: var(--color-link); background: var(--color-wash); }
+.mail-field { display: grid; gap: var(--space-1); font-weight: 500; }
+.mail-field input, .mail-field select, .mail-field textarea { font: inherit; min-height: 44px; padding: var(--space-2); }
+.mail-send { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 var(--space-4); border-radius: var(--radius-input); background: var(--color-ink); color: var(--color-surface); font-weight: 500; text-decoration: none; }
+.mail-send:disabled { opacity: 0.45; border: 0; font: inherit; font-weight: 500; cursor: not-allowed; }
+.mail-send:focus-visible, .mail-matches button:focus-visible { outline: 3px solid var(--color-link); outline-offset: 2px; }
+.mail-preview { display: grid; gap: var(--space-2); }
+.mail-preview p { margin: 0; }
+.mail-preview pre { white-space: pre-wrap; word-break: break-word; font: inherit; line-height: 1.55; margin: 0; max-width: 68ch; }
+@media (max-width: 860px) { .map-grid, .mail-grid { grid-template-columns: minmax(0, 1fr); } .map { height: 56vh; } }
+.map-warn { margin: 0; padding: var(--space-2) var(--space-3); border-left: 3px solid var(--color-hypothetical, #a4402a); background: var(--color-wash); }
