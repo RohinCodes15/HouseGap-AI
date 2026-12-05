@@ -320,34 +320,31 @@ html { scrollbar-color: var(--color-border-strong) transparent; }
 }
 .form-group .check:active { transform: scale(0.98); }
 .form-group .check { transition-property: background-color, border-color, color, transform; }
-/* skyline illustration */
-.skyline { width: min(100%, 448px); height: auto; display: block; overflow: visible; }
-.skyline.compact { width: min(100%, 312px); opacity: 0.95; }
+/* skyline illustration: pointer play, see components/Skyline.tsx */
+.skyline { width: min(100%, 640px); height: auto; display: block; overflow: visible; touch-action: manipulation; }
+.skyline.compact { width: min(100%, 560px); }
 .sky-ground { stroke: var(--color-clay); stroke-width: 2; stroke-linecap: round; fill: none; }
+.sky-home { cursor: pointer; }
 .sky-home path { stroke-width: 2; stroke-linejoin: round; }
-.sky-home.built path { fill: var(--color-observed-wash); stroke: var(--color-observed); }
-.sky-home.plan path { fill: transparent; stroke: var(--color-border-strong); stroke-dasharray: 5 5; }
+.sky-body { fill: var(--color-observed-wash); }
+.sky-home.built .sky-body { stroke: var(--color-observed); }
+.sky-home.plan .sky-body { stroke: var(--color-border-strong); stroke-dasharray: 5 5; }
+.sky-chimney { fill: var(--color-observed); opacity: 0.6; }
 .sky-door { fill: var(--color-clay); }
-.sky-win { fill: var(--color-sun); }
+.sky-win { fill: var(--color-sun); opacity: 0.55; }
+.sky-win-lit { fill: var(--color-sun); filter: drop-shadow(0 0 3px var(--color-sun)); }
 .sky-sun { fill: var(--color-sun); }
-.sky-home { transform-box: fill-box; transform-origin: bottom; animation: build 700ms var(--ease-out) backwards; animation-delay: calc(500ms + var(--i) * 110ms); }
-@keyframes build { from { opacity: 0; transform: scaleY(0.2); } }
-.sky-sun { animation: rise-sun 900ms var(--ease-out) 300ms backwards; }
-@keyframes rise-sun { from { opacity: 0; transform: translateY(14px); } }
+.sky-halo { fill: var(--color-sun); opacity: 0.22; }
 @media (min-width: 900px) {
   .page-head { grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: var(--space-7); }
 }
 .hero-copy .skyline { margin-top: var(--space-3); }
+@media (min-width: 900px) { .page-head .skyline.compact { width: clamp(360px, 38vw, 560px); } }
 @media (hover: hover) and (pointer: fine) {
   .btn:hover { transform: translateY(-1px); }
   .btn:hover svg { transform: translateX(3px); }
 }
 .btn:active, .btn:hover:active { transform: scale(0.97); }
-/* the hero moment: every home starts as an approved outline, then some get built */
-.sky-home.built path { animation: built 800ms var(--ease-out) calc(1500ms + var(--i) * 140ms) backwards; }
-@keyframes built { from { fill: transparent; stroke: var(--color-border-strong); stroke-dasharray: 5 5; } to { stroke-dasharray: 400 0; } }
-.sky-home.built .sky-win { animation: win-on 500ms var(--ease-out) calc(2200ms + var(--i) * 140ms) backwards; }
-@keyframes win-on { from { fill: transparent; } }
 @media (max-width: 767px) {
   .subnav a { min-height: 44px; }
 }
