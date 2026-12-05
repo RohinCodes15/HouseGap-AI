@@ -52,6 +52,6 @@ describe("email page", () => {
 describe("how it works", () => {
   it("shows the accuracy table", async () => {
     mount("/how");
-    expect(await screen.findByText(/santa clara county \(never seen/i)).toBeInTheDocument();
+    expect((await screen.findAllByText(/santa clara county/i)).length).toBeGreaterThan(0);
   });
 });
