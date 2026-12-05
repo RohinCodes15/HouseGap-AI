@@ -2,10 +2,8 @@ import { useEffect } from "react";
 import { Link, NavLink, Outlet, useLocation } from "react-router";
 
 const LINKS = [
-  { to: "/", label: "The problem", end: true },
-  { to: "/check", label: "Check a project", end: false },
-  { to: "/cupertino", label: "Cupertino", end: false },
-  { to: "/action", label: "Action plan", end: false },
+  { to: "/", label: "Map", end: true },
+  { to: "/email", label: "Email the City Council", end: false },
   { to: "/how", label: "How it works", end: false },
 ];
 

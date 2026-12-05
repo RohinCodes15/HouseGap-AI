@@ -33,7 +33,7 @@ h3 { font-size: 1.05rem; margin: 16px 0 8px; }
 p { margin: 0 0 12px; }
 code { font-size: 0.9em; background: var(--soft); padding: 1px 4px; }
 
-.wrap { max-width: 980px; margin: 0 auto; padding: 0 16px; }
+.wrap { max-width: 1240px; margin: 0 auto; padding: 0 16px; }
 .skip { position: absolute; left: -9999px; }
 .skip:focus { left: 16px; top: 8px; background: var(--paper); padding: 6px 10px; z-index: 10; }
 
@@ -143,3 +143,57 @@ tr.focus th { box-shadow: inset 4px 0 0 var(--warm); }
 }
 
 .reasons-h { font-size: 1rem; margin: 16px 0 8px; }
+
+/* map page */
+.map-head h1 { margin-top: 24px; }
+.map-head .lead { max-width: 860px; }
+.map-grid { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 20px; align-items: start; }
+.map { height: 620px; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; background: #eef1f4; }
+.map-failed { display: grid; place-items: center; padding: 24px; color: var(--muted); text-align: center; }
+.panel { border: 1px solid var(--line); border-top: 5px solid var(--accent); border-radius: 6px; padding: 16px; background: var(--paper); max-height: 680px; overflow-y: auto; }
+.search { display: block; font-weight: 600; font-size: 0.92rem; }
+.search input, .mini-form input[type="number"], form input[type="text"], form textarea {
+  display: block; width: 100%; margin-top: 4px; padding: 8px 10px; font: inherit; font-weight: 400;
+  border: 1px solid #b9bec3; border-radius: 4px; background: var(--paper); color: var(--ink);
+}
+.matches { list-style: none; padding: 0; margin: 6px 0 0; border: 1px solid var(--line); border-radius: 4px; }
+.matches button { display: flex; gap: 8px; align-items: center; width: 100%; text-align: left; padding: 7px 10px; background: none; border: 0; border-bottom: 1px solid var(--soft); font: inherit; font-size: 0.93rem; cursor: pointer; }
+.matches button:hover { background: var(--accent-tint); }
+.matches small { color: var(--muted); }
+.small { font-size: 0.88rem; }
+.hint { margin: 16px 0; padding: 12px; background: var(--accent-tint); border-radius: 4px; font-size: 0.95rem; }
+.detail { margin: 16px 0; }
+.detail h2 { font-size: 1.2rem; margin: 8px 0 4px; }
+.tag { display: inline-block; color: #fff; font-size: 0.78rem; font-weight: 600; padding: 3px 8px; border-radius: 3px; margin: 0; }
+.timeline-list { margin: 6px 0 12px; padding-left: 18px; font-size: 0.93rem; }
+.note { font-size: 0.93rem; padding: 10px 12px; background: var(--soft); border-radius: 4px; }
+.detail .result .big { font-size: 1.08rem; }
+.detail .reasons li { grid-template-columns: 1fr auto; }
+.detail .r-bar { display: none; }
+.mini-form { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 12px; margin: 10px 0 12px; font-size: 0.9rem; font-weight: 600; }
+.mini-form label.check { display: flex; align-items: center; gap: 6px; font-weight: 400; }
+.key-h { font-size: 0.95rem; margin: 18px 0 6px; color: var(--accent-dark); }
+.key { list-style: none; padding: 0; margin: 0; font-size: 0.9rem; }
+.key li { display: flex; align-items: center; gap: 8px; padding: 3px 0; }
+.key .count { margin-left: auto; color: var(--muted); font-variant-numeric: tabular-nums; }
+.dot { width: 12px; height: 12px; border-radius: 2px; flex: none; display: inline-block; }
+
+/* email page */
+.topics { border: 0; padding: 0; margin: 0 0 16px; }
+.topics legend { font-weight: 600; margin-bottom: 8px; }
+.topic { display: flex !important; gap: 10px; align-items: flex-start; font-weight: 400 !important; padding: 12px; border: 1px solid var(--line); border-radius: 6px; margin-bottom: 8px !important; cursor: pointer; }
+.topic.on { border-color: var(--accent); background: var(--accent-tint); }
+.topic input { margin-top: 5px; }
+.send { display: inline-block; margin: 4px 0 10px; padding: 11px 20px; background: var(--accent); color: #fff; font-weight: 600; text-decoration: none; border-radius: 4px; }
+.send:hover { background: var(--accent-dark); }
+.send.disabled { background: #9aa5b1; pointer-events: none; }
+.preview { border: 1px solid var(--line); border-radius: 6px; background: #fbfbfc; padding: 16px; }
+.pv-row { display: grid; grid-template-columns: 70px 1fr; font-size: 0.92rem; border-bottom: 1px solid var(--line); padding-bottom: 6px; }
+.pv-row span { color: var(--muted); }
+.preview pre { white-space: pre-wrap; font: 0.93rem/1.55 "IBM Plex Sans", system-ui, sans-serif; margin: 12px 0 0; }
+
+@media (max-width: 900px) {
+  .map-grid { grid-template-columns: 1fr; }
+  .map { height: 460px; }
+  .panel { max-height: none; }
+}
