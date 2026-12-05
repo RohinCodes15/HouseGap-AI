@@ -1,15 +1,17 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { render, screen, waitFor } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { createMemoryRouter, RouterProvider } from "react-router";
 import { axe } from "vitest-axe";
-import { Stat } from "../components/Panels";
-import { StateBlock } from "../components/StateBlock";
-import { snapshotSchema } from "../lib/schema";
 import { routes } from "./router";
 
-const snapshotJson = readFileSync(resolve(__dirname, "../../public/data/phase1-snapshot.json"), "utf8");
+const data = (name: string) => readFileSync(resolve(__dirname, "../../public/data", name), "utf8");
+const FILES: Record<string, string> = {
+  "model.json": data("model.json"),
+  "model_evaluation.json": data("model_evaluation.json"),
+  "peers.json": data("peers.json"),
+};
 
 function mount(path: string) {
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
@@ -21,66 +23,40 @@ function mount(path: string) {
   );
 }
 
+beforeEach(() =>
+  vi.stubGlobal("fetch", vi.fn(async (url: string) => {
+    const name = String(url).split("/").pop()!;
+    return FILES[name] ? new Response(FILES[name], { status: 200 }) : new Response("missing", { status: 404 });
+  })),
+);
 afterEach(() => vi.unstubAllGlobals());
 
-describe("snapshot schema", () => {
-  it("accepts the synced Phase 1 snapshot", () => {
-    expect(snapshotSchema.safeParse(JSON.parse(snapshotJson)).success).toBe(true);
-  });
-  it("rejects a snapshot with a missing section", () => {
-    const broken = JSON.parse(snapshotJson);
-    delete broken.cohort;
-    expect(snapshotSchema.safeParse(broken).success).toBe(false);
-  });
-});
-
-describe("provenance is required", () => {
-  it("fails to type-check without provenance (checked by tsc)", () => {
-    // @ts-expect-error provenance and source are required props
-    const el = <Stat value="1" label="x" />;
-    expect(el).toBeTruthy();
-  });
-});
-
-describe("states", () => {
+describe("pages", () => {
   it.each([
-    ["loading", "status"],
-    ["empty", "status"],
-    ["unavailable", "status"],
-    ["error", "alert"],
-  ] as const)("%s uses role %s", (variant, role) => {
-    render(<StateBlock variant={variant} title="Title" />);
-    expect(screen.getByRole(role)).toBeInTheDocument();
-  });
-});
-
-describe("routes", () => {
-  beforeEach(() => {
-    vi.stubGlobal("fetch", vi.fn(async () => new Response(snapshotJson, { status: 200 })));
-  });
-
-  it.each([
-    ["/", /approved is not/i],
-    ["/dashboard", /cupertino, in the context/i],
-    ["/neighbors", /behind its neighbours/i],
-    ["/predict", /how likely is one project/i],
-    ["/methodology", /what this is built on/i],
-  ])("%s renders its heading and passes axe", async (path, heading) => {
+    ["/", /approved is not the same as built/i, /13th of 16/i],
+    ["/check", /check a project/i, /chance of no building permit/i],
+    ["/cupertino", /^cupertino$/i, /wolfe/i],
+    ["/action", /action plan/i, /copy letter/i],
+    ["/how", /how it works/i, /santa clara county \(never seen/i],
+  ])("%s renders real content and passes axe", async (path, heading, text) => {
     const { container } = mount(path);
     expect(await screen.findByRole("heading", { level: 1, name: heading })).toBeInTheDocument();
-    await waitFor(() => expect(screen.queryByRole("status", { busy: true })).not.toBeInTheDocument());
+    expect((await screen.findAllByText(text)).length).toBeGreaterThan(0);
     expect(await axe(container)).toHaveNoViolations();
   });
 
-  it("shows an error state, and no figures, when the snapshot fails to load", async () => {
-    vi.stubGlobal("fetch", vi.fn(async () => new Response("nope", { status: 500 })));
-    mount("/dashboard");
-    expect(await screen.findByText(/data snapshot could not be loaded/i)).toBeInTheDocument();
-    expect(screen.queryByText(/%/)).not.toBeInTheDocument();
+  it("re-scores when a project detail changes", async () => {
+    mount("/check");
+    const big = await screen.findByText(/chance of no building permit/i);
+    const before = big.textContent;
+    fireEvent.click(screen.getByRole("checkbox", { name: /rental/i }));
+    expect(screen.getByText(/chance of no building permit/i).textContent).not.toBe(before);
   });
 
-  it("unknown path renders the not-found state", async () => {
-    mount("/nowhere");
-    expect(await screen.findByText(/that page does not exist/i)).toBeInTheDocument();
+  it("shows an error, not a number, when the model is missing", async () => {
+    vi.stubGlobal("fetch", vi.fn(async () => new Response("missing", { status: 404 })));
+    mount("/check");
+    expect(await screen.findByText(/model file could not be loaded/i)).toBeInTheDocument();
+    expect(screen.queryByText(/chance of no building permit/i)).not.toBeInTheDocument();
   });
 });

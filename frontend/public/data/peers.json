@@ -410,6 +410,9 @@
       "unit_category": "5+",
       "tenure": "Owner",
       "lower_income_homes": 1201,
+      "moderate_homes": 0,
+      "market_rate_homes": 1201,
+      "other_lower_income_homes": 0,
       "density_bonus": false,
       "no_permit_730d": true
     },
@@ -419,6 +422,9 @@
       "unit_category": "5+",
       "tenure": "Renter",
       "lower_income_homes": 1,
+      "moderate_homes": 0,
+      "market_rate_homes": 4,
+      "other_lower_income_homes": 0,
       "density_bonus": false,
       "no_permit_730d": true
     },
@@ -428,6 +434,9 @@
       "unit_category": "5+",
       "tenure": "Renter",
       "lower_income_homes": 3,
+      "moderate_homes": 0,
+      "market_rate_homes": 19,
+      "other_lower_income_homes": 0,
       "density_bonus": true,
       "no_permit_730d": true
     }

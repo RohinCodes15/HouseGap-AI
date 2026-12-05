@@ -37,7 +37,10 @@ export const modelSchema = z.object({
 export type Model = z.infer<typeof modelSchema>;
 export type ProjectInput = Omit<z.infer<typeof exampleSchema>, "p_no_linked_permit">;
 
-const stat = z.object({ n: z.number(), stalled_share: z.number(), auc: z.number().optional(), brier: z.number(), log_loss: z.number() });
+const stat = z.object({
+  n: z.number(), stalled_share: z.number(), auc: z.number().optional(), brier: z.number(), log_loss: z.number(),
+  accuracy: z.number().optional(), balanced_accuracy: z.number().optional(), majority_accuracy: z.number().optional(),
+});
 const withCi = stat.extend({ auc_95ci_bootstrap: z.tuple([z.number(), z.number()]) });
 export const evaluationSchema = z.object({
   split: z.string(),

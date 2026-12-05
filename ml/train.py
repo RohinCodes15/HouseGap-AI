@@ -13,7 +13,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 from sklearn.linear_model import LogisticRegression
-from sklearn.metrics import brier_score_loss, log_loss, roc_auc_score
+from sklearn.metrics import brier_score_loss, log_loss, roc_auc_score, accuracy_score, balanced_accuracy_score
 from sklearn.preprocessing import StandardScaler
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -74,6 +74,9 @@ def metrics(y, p):
     out = {"n": int(len(y)), "stalled_share": round(float(y.mean()), 4)}
     if len(set(y)) == 2:
         out["auc"] = round(float(roc_auc_score(y, p)), 4)
+        out["balanced_accuracy"] = round(float(balanced_accuracy_score(y, np.asarray(p) >= 0.5)), 4)
+    out["accuracy"] = round(float(accuracy_score(y, np.asarray(p) >= 0.5)), 4)
+    out["majority_accuracy"] = round(float(max(y.mean(), 1 - y.mean())), 4)
     out["brier"] = round(float(brier_score_loss(y, p)), 4)
     out["log_loss"] = round(float(log_loss(y, np.clip(p, 1e-6, 1 - 1e-6), labels=[0, 1])), 4)
     return out

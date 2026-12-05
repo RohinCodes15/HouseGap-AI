@@ -327,3 +327,11 @@ Training gate: PROVISIONAL GO (train and validation only, user-authorized). Appr
 - Not touched: `ml/train.py`, `api/exports/model.json`, `reports/model_evaluation.json`, Predict calculator (the stall model is being retrained separately).
 - Findings (observed, not modeled): Cupertino ranks 13 of 16 in Santa Clara County on cycle 6 lower-income homes reported (4.4% vs neighbour median 8.0%) and 15 of 16 on cycle 5 (11.9% vs 36.4%). 1,201 of its 1,205 approved lower-income homes 2018-2023 (99.7%) are one project; next highest share among neighbours is Campbell at 65%. Statewide, 5+ unit buildings with 20-499 lower-income homes have similar no-linked-permit rates (65-68%); only 2 projects have 500+, so "big projects stall more" is not supported. Owner-tenure 5+ projects: 87% vs renter 71% (135 vs 2,364 projects).
 - Checks: tsc, eslint, vitest (47 tests), `npm run build` all pass. Old CSS for removed screens is left in `app.css` (unused, harmless).
+
+## 2026-12-04 late: simple five-page site (branch feat/simple-site-action-plan)
+- Replaced the frontend UI with five plain pages: The problem (`/`), Check a project (`/check`), Cupertino (`/cupertino`), Action plan (`/action`), How it works (`/how`). No animation library, no gradients, one stylesheet (`src/styles/site.css`).
+- Model used: the self-trained logistic regression from `ml/train.py` (`api/exports/model.json`), scored in the browser. Codex's provisional pipeline (`reports/provisional_holdout_evaluation.md`) reports no skill over the base rate and its artifacts are git-ignored, so it is not wired in.
+- `ml/train.py` now also writes accuracy, balanced accuracy and majority-class accuracy at threshold 0.5. Model coefficients are unchanged apart from float rounding. Santa Clara holdout: accuracy 77.6% vs 61.7% majority, AUC 0.83; 2023 test: 78.2% vs 78.0%, AUC 0.67.
+- `ml/baseline/cupertino_peers.py` now exports each Cupertino project's unit mix so the model can score them.
+- Cupertino facts on the site come only from `reports/cupertino_verified_facts.json` (The Rise 1,201 → 890 → 356 affordable; staff capacity scenario deficit about 350 lower-income), with source links.
+- Checks: tsc, eslint, 9 Vitest tests with axe on every page, `npm run build` pass.
