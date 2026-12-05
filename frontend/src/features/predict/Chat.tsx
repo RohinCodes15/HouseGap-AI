@@ -42,7 +42,6 @@ export function Chat({ model, evaluation, snapshot }: ChatContext) {
 
   useEffect(() => {
     if (!busy) return;
-    setSeconds(0);
     const id = setInterval(() => setSeconds((s) => s + 1), 1000);
     return () => clearInterval(id);
   }, [busy]);
@@ -99,6 +98,7 @@ export function Chat({ model, evaluation, snapshot }: ChatContext) {
     // A rule answer is already correct and in plain words, so it is never reworded: in a test the 1.5B model turned
     // "3 labelled events" into "82 labelled events". The AI only answers questions no rule covers.
     if (ai === "on" && !greet && !facts && sources.length) {
+      setSeconds(0);
       setBusy(true);
       try {
         const out = await phrase(bare, history, facts, sources);
