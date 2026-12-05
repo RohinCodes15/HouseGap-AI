@@ -181,7 +181,7 @@ function Beats({ s }: { s: Snapshot }) {
 const CARDS = [
   { to: "/dashboard", kind: "observed", title: "Dashboard", text: "RHNA progress and the statewide permit picture, all from public records.", status: "Live" },
   { to: "/predict", kind: "modeled", title: "Predict", text: "A model estimate for a single project, with the reasons and the uncertainty.", status: "Runs in your browser" },
-  { to: "/scenarios", kind: "hypothetical", title: "Scenarios", text: "Change a project or a pipeline and see an estimate move. Always labelled hypothetical.", status: "Needs the model" },
+  { to: "/neighbors", kind: "observed", title: "Neighbors", text: "Cupertino against the rest of Santa Clara County, and what sets it apart.", status: "Live" },
 ] as const;
 
 export default function Landing() {

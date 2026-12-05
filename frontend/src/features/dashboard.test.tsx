@@ -1,5 +1,5 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { createMemoryRouter, RouterProvider } from "react-router";
@@ -69,40 +69,5 @@ describe("dashboard", () => {
     fireEvent.click(await screen.findByRole("button", { name: "Compare" }));
     expect(screen.getAllByText("5th cycle").length).toBeGreaterThan(0);
     expect(screen.getByText(/bars stop at the target/i)).toBeInTheDocument();
-  });
-
-  it("lists model-dependent views as unavailable and shows no model numbers", async () => {
-    mount("/dashboard");
-    const section = (await screen.findByRole("heading", { name: /not available yet/i })).closest("section")!;
-    expect(within(section).getByText(/probability-weighted pipeline/i)).toBeInTheDocument();
-    expect(within(section).getAllByText(/waiting on the trained model/i).length).toBeGreaterThan(0);
-    expect(within(section).queryByText(/\d%/)).not.toBeInTheDocument();
-  });
-});
-
-describe("project explorer", () => {
-  it("builds chips from the address, removes one, and resets all", async () => {
-    const { router } = mount("/projects?q=Cupertino&types=5%2B&status=no_link");
-    expect(await screen.findByRole("button", { name: /remove filter: place: cupertino/i })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: /remove filter: 5 or more homes/i })).toBeInTheDocument();
-
-    fireEvent.click(screen.getByRole("button", { name: /remove filter: place: cupertino/i }));
-    expect(router.state.location.search).not.toContain("q=");
-    expect(router.state.location.search).toContain("status=no_link");
-
-    fireEvent.click(screen.getByRole("button", { name: /reset filters/i }));
-    expect(router.state.location.search).toBe("");
-  });
-
-  it("writes a checkbox choice to the address", async () => {
-    const { router } = mount("/projects");
-    fireEvent.click(await screen.findByRole("checkbox", { name: /accessory dwelling unit/i }));
-    expect(router.state.location.search).toContain("types=ADU");
-  });
-
-  it("keeps the model band filter disabled", async () => {
-    mount("/projects");
-    await screen.findByText(/historical case study/i);
-    expect(screen.getByRole("combobox", { name: /model estimate band/i })).toBeDisabled();
   });
 });

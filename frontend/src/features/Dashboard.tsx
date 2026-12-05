@@ -8,14 +8,12 @@ import { Cupertino } from "./dashboard/Cupertino";
 import { Delivery } from "./dashboard/Delivery";
 import { Progress } from "./dashboard/Progress";
 import { Statewide } from "./dashboard/Statewide";
-import { Upcoming } from "./dashboard/Upcoming";
 
 const SECTIONS = [
   ["progress", "Progress"],
   ["delivery", "Delivery"],
   ["statewide", "Statewide"],
   ["cupertino", "Cupertino"],
-  ["next", "Not yet available"],
 ] as const;
 
 function Body({ s }: { s: Snapshot }) {
@@ -35,7 +33,6 @@ function Body({ s }: { s: Snapshot }) {
       <Delivery s={s} />
       <Statewide s={s} />
       <Cupertino s={s} />
-      <Upcoming />
     </>
   );
 }

@@ -4,9 +4,8 @@ import { Notice, PageHead } from "../components/Panels";
 import { TrustStrip } from "../components/TrustStrip";
 import { Provenance } from "../components/Provenance";
 import { StateBlock } from "../components/StateBlock";
-import { CATEGORY_LABEL, int, pct, useSnapshot } from "../lib/data";
+import { CATEGORY_LABEL, int, pct } from "../lib/data";
 import { scoreProject, useEvaluation, useModel, type Model, type ProjectInput } from "../lib/model";
-import { Chat } from "./predict/Chat";
 
 const titleCase = (s: string) => s.toLowerCase().replace(/(^|\s)\w/g, (c) => c.toUpperCase());
 const h2 = { fontSize: "var(--step-1)", fontFamily: "var(--font-body)" } as const;
@@ -121,8 +120,6 @@ export function Accuracy() {
 
 export default function Predict() {
   const model = useModel();
-  const evaluation = useEvaluation();
-  const snapshot = useSnapshot();
   return (
     <div className="page">
       <PageHead
@@ -145,7 +142,6 @@ export default function Predict() {
         ) : (
           <>
             <Calculator model={model.data} />
-            <Chat model={model.data} evaluation={evaluation.data ?? null} snapshot={snapshot.data ?? null} />
             <Accuracy />
           </>
         )}
