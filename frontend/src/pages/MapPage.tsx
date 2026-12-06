@@ -1,3 +1,4 @@
+import { useQuery } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router";
 import { CityMap, type MapItem } from "../components/CityMap";
@@ -12,6 +13,24 @@ const ORDER: Kind[] = ["risk-high", "risk-medium", "risk-low", "waiting", "permi
 const TYPE: Record<string, string> = { "5+": "apartment or condo building", "2 to 4": "small building", SFA: "townhouse", SFD: "house", ADU: "backyard home (ADU)", MH: "mobile home" };
 const date = (iso: string | null) =>
   iso ? new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-US", { year: "numeric", month: "short", timeZone: "UTC" }) : null;
+
+interface Spot { name: string; lat: number; lng: number }
+interface Tax { name: string; address: string; homes: number; affordable: number; opened: string; lat: number; lon: number }
+type Scored = { place: Place; kind: Kind; est?: ReturnType<typeof classify>["est"] };
+
+const metres = (aLat: number, aLng: number, bLat: number, bLng: number) =>
+  Math.hypot((aLat - bLat) * 111_320, (aLng - bLng) * 111_320 * Math.cos((aLat * Math.PI) / 180));
+
+function useTaxCredit() {
+  return useQuery({
+    queryKey: ["lihtc"],
+    staleTime: Infinity,
+    queryFn: async () => {
+      const res = await fetch(`${import.meta.env.BASE_URL}data/cupertino_lihtc.json`);
+      return res.ok ? ((await res.json()) as { properties: Tax[] }).properties : [];
+    },
+  });
+}
 
 interface Stats { n: number; built: number; permitted: number; waiting: number }
 
@@ -33,6 +52,7 @@ function Actions({ p, est }: { p: Place; est: NonNullable<ReturnType<typeof clas
 
 function Detail({ item, est, stats }: { item: MapItem; est?: ReturnType<typeof classify>["est"]; stats?: Stats }) {
   const p = item.place;
+  const tax = (useTaxCredit().data ?? []).find((t) => metres(p.lat, p.lon, t.lat, t.lon) < 80);
   const k = KIND[item.kind];
   const [copied, setCopied] = useState(false);
   const share = () => {
@@ -50,6 +70,11 @@ function Detail({ item, est, stats }: { item: MapItem; est?: ReturnType<typeof c
         {p.affordable > 0 && <>, <b>{int(p.affordable)} affordable</b></>}
         {p.tenure ? `, ${p.tenure === "Owner" ? "for sale" : "rental"}` : ""}
       </p>
+      {tax && (
+        <p className="note">
+          Known as <b>{tax.name}</b>: {int(tax.affordable)} affordable homes, opened {tax.opened} (federal tax-credit database).
+        </p>
+      )}
       <ul className="timeline-list">
         {p.approved && <li>Approved {date(p.approved)}</li>}
         {p.permit && <li>Permit issued {date(p.permit)}</li>}
@@ -112,8 +137,7 @@ function Imagine({ model }: { model: Model }) {
   const n = (v: string) => Math.max(0, Math.min(5000, Math.round(Number(v) || 0)));
   return (
     <div className="detail">
-      <p className="tag" style={{ background: "#34495e" }}>Empty spot</p>
-      <h2>What if a new project were approved here?</h2>
+      <h3 className="sub-h">AI rating: what if an affordable project were approved here?</h3>
       <div className="mini-form">
         <label>Affordable homes<input type="number" min={1} value={aff} onChange={(e) => setAff(Math.max(1, n(e.target.value)))} /></label>
         <label>Market-rate homes<input type="number" min={0} value={market} onChange={(e) => setMarket(n(e.target.value))} /></label>
@@ -122,6 +146,65 @@ function Imagine({ model }: { model: Model }) {
       </div>
       <Result est={est} compact level={4} />
       <p className="source">The model looks at the project and the county, not the exact street, so this answer is the same anywhere in Cupertino.</p>
+    </div>
+  );
+}
+
+/** Everything we know about any spot in Cupertino: nearby approvals and permits (observed) and the model's rating (modeled). */
+function LocationReport({ spot, scored, model, onPick }: { spot: Spot; scored: Scored[]; model: Model; onPick: (p: Place) => void }) {
+  const tax = useTaxCredit().data ?? [];
+  const R = 800;
+  const near = scored
+    .map((s) => ({ ...s, d: metres(spot.lat, spot.lng, s.place.lat, s.place.lon) }))
+    .filter((x) => x.d <= R)
+    .sort((a, b) => a.d - b.d);
+  const homes = near.reduce((n, x) => n + x.place.homes, 0);
+  const moving = near.filter((x) => x.place.status !== "approved").reduce((n, x) => n + x.place.homes, 0);
+  const affordable = near.reduce((n, x) => n + x.place.affordable, 0);
+  const share = homes ? moving / homes : 0;
+  const rating = near.length < 3 ? "Not enough local data" : share >= 0.85 ? "Strong" : share >= 0.6 ? "Mixed" : "Weak";
+  const ratingClass = near.length < 3 ? "" : share >= 0.85 ? "good" : share >= 0.6 ? "mixed" : "weak";
+  const taxNear = tax.filter((t) => metres(spot.lat, spot.lng, t.lat, t.lon) <= 1200);
+  const count = (st: Place["status"]) => near.filter((x) => x.place.status === st).length;
+  return (
+    <div className="detail">
+      <p className="tag" style={{ background: "#34495e" }}>Location report</p>
+      <h2>{spot.name}</h2>
+      <h3 className="sub-h">Neighborhood track record (within half a mile, 2018 to 2025)</h3>
+      <p className={`rating ${ratingClass}`}>{rating}</p>
+      {near.length > 0 ? (
+        <>
+          <p className="small">
+            {int(near.length)} housing projects nearby with {int(homes)} homes. <b>{pct(share)}</b> of those homes already have a permit or are built.
+            {affordable > 0 ? ` ${int(affordable)} affordable homes approved nearby.` : " No affordable homes approved nearby."}
+          </p>
+          <div className="stat-bar" aria-hidden="true">
+            <span style={{ width: pct(count("built") / near.length), background: KIND.built.color }} />
+            <span style={{ width: pct(count("permitted") / near.length), background: KIND.permitted.color }} />
+            <span style={{ width: pct(count("approved") / near.length), background: KIND.waiting.color }} />
+          </div>
+          <p className="small muted">{count("built")} built &middot; {count("permitted")} permit issued &middot; {count("approved")} waiting</p>
+          <p className="small">Closest records:</p>
+          <ul className="near-list">
+            {near.slice(0, 3).map((x) => (
+              <li key={x.place.id}>
+                <button type="button" className="link" onClick={() => onPick(x.place)}>
+                  <span className="dot" style={{ background: KIND[x.kind].color }} /> {x.place.label}
+                </button>{" "}
+                <span className="muted small">{Math.round(x.d)} m &middot; {int(x.place.homes)} {x.place.homes === 1 ? "home" : "homes"}</span>
+              </li>
+            ))}
+          </ul>
+        </>
+      ) : (
+        <p className="small">No housing approvals or permits reported within half a mile since 2018.</p>
+      )}
+      {taxNear.map((t) => (
+        <p key={t.name} className="note">
+          Existing affordable housing nearby: <b>{t.name}</b>, {t.address} ({int(t.affordable)} affordable homes, opened {t.opened}; federal tax-credit database).
+        </p>
+      ))}
+      <Imagine model={model} />
     </div>
   );
 }
@@ -138,7 +221,7 @@ export default function MapPage() {
   const [empty, setEmpty] = useState(false);
   const [query, setQuery] = useState("");
   const [focus, setFocus] = useState<{ lng: number; lat: number; n: number } | null>(null);
-  const [spot, setSpot] = useState<string | null>(null);
+  const [spot, setSpot] = useState<Spot | null>(null);
   const [looking, setLooking] = useState(false);
   const [lookupMsg, setLookupMsg] = useState("");
 
@@ -174,7 +257,7 @@ export default function MapPage() {
   async function lookup() {
     if (q.length < 3) return;
     const num = q.match(/^\d+/)?.[0];
-    const exact = num ? scored.find((s) => norm(s.place.label).startsWith(num + " ") && norm(s.place.label).includes(q.split(" ").filter((w) => w.length > 2 && !/^\d/.test(w))[0] ?? "")) : undefined;
+    const exact = num ? scored.find((s) => s.place.homes >= 5 && norm(s.place.label).startsWith(num + " ") && norm(s.place.label).includes(q.split(" ").filter((w) => w.length > 2 && !/^\d/.test(w))[0] ?? "")) : undefined;
     if (exact) { pick(exact.place); setFocus((f) => ({ lat: exact.place.lat, lng: exact.place.lon, n: (f?.n ?? 0) + 1 })); return; }
     setLooking(true);
     setLookupMsg("");
@@ -182,27 +265,36 @@ export default function MapPage() {
       const url = `https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&countrycodes=us&viewbox=-122.10,37.345,-121.99,37.29&bounded=1&q=${encodeURIComponent(query + ", Cupertino, CA")}`;
       const res = await fetch(url, { headers: { Accept: "application/json" } });
       if (!res.ok) { setLookupMsg("The address search is busy. Wait a few seconds and press Go again."); return; }
-      const hits = (await res.json()) as { lat: string; lon: string; display_name: string }[];
+      let hits = (await res.json()) as { lat: string; lon: string; display_name: string }[];
+      if (!hits.length) {
+        // Second try: the words alone, still limited to the Cupertino area (finds place names such as apartment complexes).
+        await new Promise((r) => setTimeout(r, 1100));
+        const res2 = await fetch(url.replace(encodeURIComponent(query + ", Cupertino, CA"), encodeURIComponent(query)), { headers: { Accept: "application/json" } });
+        if (res2.ok) hits = await res2.json();
+      }
       const hit = hits[0];
-      if (!hit) { setLookupMsg("Could not find that address in Cupertino. Check the spelling, or add the street type (Ave, Rd, Blvd)."); return; }
+      if (!hit) {
+        setSelected(null); setEmpty(false); setSpot(null); setFocus(null);
+        setLookupMsg("Could not find that in Cupertino. Try the street address, for example 10123 N Wolfe Rd.");
+        return;
+      }
       const lat = Number(hit.lat), lng = Number(hit.lon);
       setFocus((f) => ({ lat, lng, n: (f?.n ?? 0) + 1 }));
-      if (!num) {
-        // A street or place name, not a house: just show the area.
+      const isRoad = (hit as { addresstype?: string }).addresstype === "road" || (hit as { category?: string }).category === "highway";
+      const name = hit.display_name.split(",").slice(0, num ? 2 : 1).join(",").trim();
+      if (!num && isRoad) {
+        // A street, not a building: just show the area.
         setSelected(null); setEmpty(false); setSpot(null); setQuery("");
         setLookupMsg(`Showing ${hit.display_name.split(",")[0]}. Click a coloured block for details.`);
         return;
       }
       const dist = (p: Place) => Math.hypot((p.lat - lat) * 111_320, (p.lon - lng) * 111_320 * Math.cos((lat * Math.PI) / 180));
-      const street = norm(query).split(" ").filter((w) => !/^\d/.test(w) && w.length > 2)[0] ?? "";
-      // Small records are rounded to about 100 m for privacy, so match them by street name within 120 m.
-      const near = scored
+      const near = !num ? undefined : scored
         .map((s) => ({ s, d: dist(s.place) }))
-        .filter((x) => x.d < (x.s.place.homes >= 100 ? 250 : 60) || (x.s.place.homes < 5 && x.d < 120 && street !== "" && norm(x.s.place.label).includes(street)))
+        .filter((x) => x.s.place.homes >= 5 && x.d < (x.s.place.homes >= 100 ? 250 : 60))
         .sort((a, b) => a.d - b.d)[0];
-      const name = hit.display_name.split(",").slice(0, 2).join(",").trim();
-      if (near) { setSelected(near.s.place.id); setEmpty(false); setSpot(null); }
-      else { setSelected(null); setEmpty(true); setSpot(name); }
+      if (near && num) { setSelected(near.s.place.id); setEmpty(false); setSpot(null); }
+      else { setSelected(null); setEmpty(true); setSpot({ name, lat, lng }); }
       setQuery("");
     } catch {
       setLookupMsg("Address lookup needs an internet connection.");
@@ -225,7 +317,7 @@ export default function MapPage() {
           {places.isError ? (
             <div className="map map-failed">The map data could not be loaded.</div>
           ) : (
-            <CityMap items={items} selected={selected} focus={focus} onSelect={(id) => { setSelected(id); setEmpty(false); setSpot(null); setFocus(null); }} onEmpty={() => { setSelected(null); setEmpty(true); setSpot(null); setFocus(null); }} />
+            <CityMap items={items} selected={selected} focus={focus} onSelect={(id) => { setSelected(id); setEmpty(false); setSpot(null); setFocus(null); }} onEmpty={(ll) => { setSelected(null); setEmpty(true); setSpot({ name: "Selected spot", lat: ll.lat, lng: ll.lng }); setFocus(null); }} />
           )}
           <p className="source">Drag to move. Right-drag (or Ctrl-drag) to tilt and turn. Scroll to zoom. Small projects are shown at street level only, for privacy.</p>
         </div>
@@ -254,13 +346,10 @@ export default function MapPage() {
 
           {current ? (
             <Detail item={current} est={current.est} stats={stats} />
-          ) : empty && model.data ? (
-            <>
-              {spot && <p className="small"><b>{spot}</b>: no housing project on record here (2018 to 2025).</p>}
-              <Imagine model={model.data} />
-            </>
+          ) : empty && model.data && spot ? (
+            <LocationReport spot={spot} scored={scored} model={model.data} onPick={pick} />
           ) : (
-            <p className="hint">Click any coloured block to see its details. Click an empty spot to test a new project there.</p>
+            <p className="hint">Search any address or place in Cupertino, or click anywhere on the map, to get a location report and AI rating. Click a coloured block for that project&rsquo;s details.</p>
           )}
 
           <h3 className="key-h">Key</h3>
