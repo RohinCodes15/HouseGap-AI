@@ -102,6 +102,7 @@ console.log(`sync-snapshot: wrote ${out}`);
 for (const [src, name] of [
   ["ml/baseline/cupertino_peers.json", "peers.json"],
   ["ml/baseline/cupertino_map.json", "cupertino_map.json"],
+  ["ml/baseline/cupertino_lihtc.json", "cupertino_lihtc.json"],
   ["api/exports/model.json", "model.json"],
   ["reports/model_evaluation.json", "model_evaluation.json"],
 ]) {

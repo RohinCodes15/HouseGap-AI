@@ -1,0 +1,43 @@
+{
+ "schema_version": 1,
+ "source": "HUD Low-Income Housing Tax Credit (LIHTC) database, HUD eGIS feature service, queried 2026-12-05 for the Cupertino area",
+ "source_url": "https://hudgis-hud.opendata.arcgis.com/datasets/low-income-housing-tax-credit-properties",
+ "properties": [
+  {
+   "name": "Villa Garcia (San Jose)",
+   "address": "7213 Clarendon St, San Jose",
+   "homes": 80,
+   "affordable": 79,
+   "opened": "2013",
+   "lat": 37.30851,
+   "lon": -122.02994
+  },
+  {
+   "name": "Homestead Park",
+   "address": "1601 Tenaka Pl, Sunnyvale",
+   "homes": 211,
+   "affordable": 209,
+   "opened": "2001",
+   "lat": 37.34105,
+   "lon": -122.03469
+  },
+  {
+   "name": "The Veranda",
+   "address": "19160 Stevens Creek Boulevard, Cupertino",
+   "homes": 19,
+   "affordable": 18,
+   "opened": "2019",
+   "lat": 37.32279,
+   "lon": -122.00739
+  },
+  {
+   "name": "Moulton Plaza",
+   "address": "1601 Tenaka Pl, Sunnyvale",
+   "homes": 66,
+   "affordable": 65,
+   "opened": "2006",
+   "lat": 37.34105,
+   "lon": -122.03469
+  }
+ ]
+}
