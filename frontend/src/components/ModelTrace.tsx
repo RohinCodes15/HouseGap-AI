@@ -37,10 +37,10 @@ export function ModelTrace({ model, place }: { model: Model; place: Place }) {
   return (
     <section className="trace" aria-label={`How the model scores ${place.label}`}>
       <div className="trace-head">
-        <h2>Our AI model at work: {place.label}</h2>
+        <h2>How the AI scored {place.label}</h2>
         <p className="muted small">
           {int(place.homes)} homes{place.affordable ? `, ${int(place.affordable)} affordable` : ""}, {place.tenure === "Owner" ? "for sale" : "rental"}
-          {place.density_bonus ? ", density bonus" : ""}. Click any block on the map to trace a different one.
+          {place.density_bonus ? ", density bonus" : ""}. Click any block on the map to see a different one.
         </p>
       </div>
       <ol className="trace-steps">

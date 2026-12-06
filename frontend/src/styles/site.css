@@ -145,12 +145,13 @@ tr.focus th { box-shadow: inset 4px 0 0 var(--warm); }
 .reasons-h { font-size: 1rem; margin: 16px 0 8px; }
 
 /* map page */
-.map-head h1 { margin-top: 24px; }
+.map-head h1 { margin: 20px 0 4px; font-size: 1.7rem; }
+.map-head .lead { margin-bottom: 14px; }
 .map-head .lead { max-width: 860px; }
 .map-grid { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 20px; align-items: start; }
-.map { height: 620px; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; background: #eef1f4; }
+.map { height: max(480px, calc(100vh - 250px)); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; background: #eef1f4; }
 .map-failed { display: grid; place-items: center; padding: 24px; color: var(--muted); text-align: center; }
-.panel { border: 1px solid var(--line); border-top: 5px solid var(--accent); border-radius: 6px; padding: 16px; background: var(--paper); max-height: 680px; overflow-y: auto; }
+.panel { border: 1px solid var(--line); border-top: 5px solid var(--accent); border-radius: 6px; padding: 16px; background: var(--paper); max-height: max(480px, calc(100vh - 250px)); overflow-y: auto; }
 .search { display: block; font-weight: 600; font-size: 0.92rem; }
 .search input, .mini-form input[type="number"], form input[type="text"], form textarea {
   display: block; width: 100%; margin-top: 4px; padding: 8px 10px; font: inherit; font-weight: 400;
@@ -199,7 +200,7 @@ tr.focus th { box-shadow: inset 4px 0 0 var(--warm); }
 }
 
 /* model trace */
-.trace { border: 1px solid var(--line); border-left: 6px solid var(--warm); border-radius: 6px; background: #fffdf8; padding: 14px 18px; margin: 0 0 18px; }
+.trace { border: 1px solid var(--line); border-left: 6px solid var(--warm); border-radius: 6px; background: #fffdf8; padding: 14px 18px; margin: 18px 0 0; }
 .trace-head h2 { font-size: 1.1rem; margin: 0 0 2px; }
 .trace-steps { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 4px; font-size: 0.94rem; }
 .trace-steps li { display: flex; gap: 10px; align-items: baseline; opacity: 0.18; transition: opacity 0.3s ease; }
@@ -225,3 +226,9 @@ tr.focus th { box-shadow: inset 4px 0 0 var(--warm); }
 .search-row input { margin-top: 0 !important; }
 .search-row button { padding: 0 14px; font: inherit; font-weight: 600; color: #fff; background: var(--accent); border: 0; border-radius: 4px; cursor: pointer; }
 .search-row button:disabled { background: #9aa5b1; cursor: default; }
+
+.send-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 10px; }
+.send-row .send { margin: 0; }
+.send.alt { background: var(--paper); color: var(--accent); border: 1px solid var(--accent); padding: 10px 16px; font: inherit; font-weight: 600; border-radius: 4px; cursor: pointer; }
+.send.alt:hover { background: var(--accent-tint); }
+button.send.alt:disabled { color: #9aa5b1; border-color: #c9d0d6; background: var(--paper); cursor: default; }

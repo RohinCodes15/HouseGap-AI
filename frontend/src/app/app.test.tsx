@@ -43,8 +43,9 @@ describe("email page", () => {
     const select = await screen.findByRole("combobox", { name: /which project/i });
     const wolfe = [...select.querySelectorAll("option")].find((o) => /wolfe/i.test(o.textContent ?? ""))!;
     fireEvent.change(select, { target: { value: wolfe.value } });
-    const link = screen.getByRole("link", { name: /open email/i });
+    const link = screen.getByRole("link", { name: /mail app/i });
     expect(link.getAttribute("href")).toMatch(/^mailto:PublicComment@Cupertino\.Gov\?subject=/);
+    expect(screen.getByRole("link", { name: /gmail/i }).getAttribute("href")).toMatch(/^https:\/\/mail\.google\.com\/mail\/\?view=cm/);
     expect(decodeURIComponent(link.getAttribute("href")!)).toMatch(/chance of no building permit/);
   });
 });

@@ -163,12 +163,9 @@ export default function MapPage() {
       <div className="map-head">
         <h1>Cupertino housing map</h1>
         <p className="lead">
-          The problem: a city can approve affordable homes that then wait years for a building permit. Our AI model, trained on about 3,000
-          past projects, estimates which ones are at risk. Below, it scores every home Cupertino reported to the state (2018 to 2025). Click
-          any block to watch the model work it out.
+          Approved homes can wait years for a building permit. Search an address or click a block to see its status and our AI model&rsquo;s risk estimate.
         </p>
       </div>
-      {traced && model.data && <ModelTrace key={traced.place.id} model={model.data} place={traced.place} />}
       <div className="map-grid">
         <div className="map-col">
           {places.isError ? (
@@ -224,6 +221,7 @@ export default function MapPage() {
           </ul>
         </aside>
       </div>
+      {traced && model.data && <ModelTrace key={traced.place.id} model={model.data} place={traced.place} />}
     </>
   );
 }
