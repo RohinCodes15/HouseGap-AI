@@ -32,7 +32,7 @@ export function Layout() {
         <p>
           Data: California HCD Annual Progress Reports and RHNA progress files (self-reported by cities). &ldquo;No permit&rdquo; means
           no building permit was linked to the project in those reports within two years; it can include permits that were never
-          reported. A student project for Artificiathon 2026, not an official City of Cupertino tool.
+          reported. Not an official City of Cupertino tool.
         </p>
       </footer>
     </>

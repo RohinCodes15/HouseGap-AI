@@ -36,6 +36,8 @@ def main():
     for key, g in c.groupby("key"):
         g = g.sort_values("YEAR")
         homes = int(g.homes.max())
+        # Describe the project by its main record (most homes, affordable rows first), not by whichever year came last.
+        main = g.sort_values(["li", "homes"], ascending=False).iloc[0]
         small = homes < 5
         ent, bp, co = g.ENT_APPROVE_DT1.min(), g.BP_ISSUE_DT1.min(), g.CO_ISSUE_DT1.min()
         status = "built" if pd.notna(co) else "permitted" if pd.notna(bp) else "approved" if pd.notna(ent) else "other"
@@ -43,11 +45,11 @@ def main():
         lat, lon = float(g.LATITUDE.dropna().iloc[0]), float(g.LONGITUDE.dropna().iloc[0])
         out.append({
             "id": f"c{len(out)}",
-            "label": street if small else g.STREET_ADDRESS.iloc[-1].strip().rstrip(".").title(),
+            "label": street if small else str(main.STREET_ADDRESS).strip().rstrip(".").title(),
             "lat": round(lat, 3) if small else round(lat, 5),
             "lon": round(lon, 3) if small else round(lon, 5),
-            "unit_category": g.UNIT_CAT.iloc[-1],
-            "tenure": g.TENURE.iloc[-1],
+            "unit_category": main.UNIT_CAT,
+            "tenure": main.TENURE if isinstance(main.TENURE, str) else None,
             "homes": homes,
             "affordable": int(g.li.max()),
             "other_lower_income": int(g.li_ndr.max()),

@@ -4,7 +4,7 @@ import "maplibre-gl/dist/maplibre-gl.css";
 import { KIND, type Kind, type Place } from "../lib/places";
 
 const STYLE = "https://tiles.openfreemap.org/styles/positron";
-const CENTER: [number, number] = [-122.035, 37.318];
+const CENTER: [number, number] = [-122.03, 37.32];
 
 /** Small square footprint (metres) around a point, so each record stands up as a coloured block. */
 function square(lon: number, lat: number, m: number): [number, number][] {
@@ -53,7 +53,7 @@ export function CityMap({ items, selected, onSelect, onEmpty, focus }: {
         const maplibre = await import("maplibre-gl");
         maplibre.setWorkerUrl(`${location.origin}${import.meta.env.BASE_URL}maplibre/maplibre-gl-worker.mjs`);
         if (cancelled || !box.current) return;
-        const m = new maplibre.Map({ container: box.current, style: STYLE, center: CENTER, zoom: 14.2, pitch: 55, bearing: -20, maxPitch: 75 });
+        const m = new maplibre.Map({ container: box.current, style: STYLE, center: CENTER, zoom: 13.9, pitch: 50, bearing: -15, maxPitch: 75 });
         m.addControl(new maplibre.NavigationControl({ visualizePitch: true }), "top-right");
         m.on("load", () => {
           m.addLayer({

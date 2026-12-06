@@ -17,6 +17,7 @@ export default function Email() {
   const [name, setName] = useState("");
   const [placeId, setPlaceId] = useState("");
   const [extra, setExtra] = useState("");
+  const [copied, setCopied] = useState(false);
 
   const cup = peers?.rhna.cycle6.rows.find((r) => r.jurisdiction === "CUPERTINO");
   const options = useMemo(
@@ -37,7 +38,7 @@ export default function Email() {
 
 I am writing about how reliably approved affordable housing turns into real homes in Cupertino. ${progress} Almost all of the affordable homes the City approved from 2018 to 2023 are in a single project, The Rise, whose affordable count was reduced to 356 in February 2026.
 
-Using California's housing reports, our student team trained a model on about 3,000 approved affordable projects statewide. Most of them had no building permit on record two years after approval. In the state data, only 16.5% could be matched to their permit by the city's own tracking number.
+HousingGap, an AI model trained on about 3,000 approved affordable projects from California's housing reports, shows the scale of the problem. Most of them had no building permit on record two years after approval. In the state data, only 16.5% could be matched to their permit by the city's own tracking number.
 
 I respectfully ask the Council to:
 1. Review each approved affordable project 12 months after approval and report on its progress.
@@ -61,12 +62,22 @@ Could the City share:
 2. What, if anything, is holding it back, and how the City is helping.
 3. In general, how the City follows up on approved projects that have not yet received a permit.${extra.trim() ? `\n\n${extra.trim()}` : ""}${sign}`;
   }
-  const mailto = `mailto:${TO}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  const enc = encodeURIComponent;
+  const mailto = `mailto:${TO}?subject=${enc(subject)}&body=${enc(body)}`;
+  const gmail = `https://mail.google.com/mail/?view=cm&fs=1&to=${enc(TO)}&su=${enc(subject)}&body=${enc(body)}`;
+  const outlook = `https://outlook.live.com/mail/0/deeplink/compose?to=${enc(TO)}&subject=${enc(subject)}&body=${enc(body)}`;
+  const blocked = topic === "project" && !chosen;
+  const copy = () => {
+    void navigator.clipboard?.writeText(`To: ${TO}\nSubject: ${subject}\n\n${body}`).then(() => {
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    });
+  };
 
   return (
     <>
       <h1>Email the City Council</h1>
-      <p className="lead">Pick a topic, add your name, and press the button. Your email app opens with the message ready to send to the City Council.</p>
+      <p className="lead">Pick a topic and add your name. Then send the ready-made message with Gmail, Outlook or your mail app.</p>
 
       <div className="two">
         <form onSubmit={(e) => e.preventDefault()} aria-label="Build your email">
@@ -98,12 +109,22 @@ Could the City share:
             Anything to add? (optional)
             <textarea rows={3} value={extra} onChange={(e) => setExtra(e.target.value)} />
           </label>
-          <a className={`send${topic === "project" && !chosen ? " disabled" : ""}`} href={topic === "project" && !chosen ? undefined : mailto} aria-disabled={topic === "project" && !chosen}>
-            Open email to the City Council
-          </a>
+          {blocked && <p className="muted small">Choose a project first.</p>}
+          {blocked ? (
+            <div className="send-row">
+              <button type="button" className="send alt" disabled>Send with Gmail</button>
+            </div>
+          ) : (
+            <div className="send-row">
+              <a className="send" href={gmail} target="_blank" rel="noreferrer">Send with Gmail</a>
+              <a className="send alt" href={outlook} target="_blank" rel="noreferrer">Outlook</a>
+              <a className="send alt" href={mailto}>Mail app</a>
+              <button type="button" className="send alt" onClick={copy}>{copied ? "Copied" : "Copy message"}</button>
+            </div>
+          )}
           <p className="source">
             Sent to {TO}, which the City says reaches every councilmember, the City Manager and the City Clerk (<a href={SOURCE}>City of Cupertino</a>).
-            Nothing is sent until you press Send in your email app.
+            Each button opens a ready message; nothing is sent until you press Send.
           </p>
         </form>
 
