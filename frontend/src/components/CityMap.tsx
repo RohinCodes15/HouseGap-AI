@@ -114,7 +114,8 @@ export function CityMap({ items, selected, onSelect, onEmpty, focus }: {
   const pin = useRef<{ remove: () => void } | null>(null);
   useEffect(() => {
     const m = map.current;
-    if (!m || !focus) return;
+    if (!focus) { pin.current?.remove(); pin.current = null; return; }
+    if (!m) return;
     m.easeTo({ center: [focus.lng, focus.lat], zoom: 17, duration: 800 });
     void import("maplibre-gl").then((ml) => {
       pin.current?.remove();

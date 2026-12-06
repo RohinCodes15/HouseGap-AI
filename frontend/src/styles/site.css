@@ -232,3 +232,14 @@ tr.focus th { box-shadow: inset 4px 0 0 var(--warm); }
 .send.alt { background: var(--paper); color: var(--accent); border: 1px solid var(--accent); padding: 10px 16px; font: inherit; font-weight: 600; border-radius: 4px; cursor: pointer; }
 .send.alt:hover { background: var(--accent-tint); }
 button.send.alt:disabled { color: #9aa5b1; border-color: #c9d0d6; background: var(--paper); cursor: default; }
+
+.progress { margin: 0 0 14px; max-width: 640px; }
+.progress-text { font-size: 0.95rem; margin-bottom: 4px; }
+.progress-bar { height: 10px; background: #e3e8ee; border-radius: 5px; overflow: hidden; }
+.progress-bar span { display: block; height: 100%; background: var(--high); }
+.actions-box { margin: 14px 0; padding: 12px 14px; background: var(--warm-tint); border-left: 4px solid var(--warm); border-radius: 4px; }
+.actions-box ul { margin: 0 0 10px; padding-left: 18px; font-size: 0.93rem; }
+.actions-box li { margin-bottom: 4px; }
+.btn-small { display: inline-block; padding: 7px 12px; background: var(--accent); color: #fff; text-decoration: none; border-radius: 4px; font-size: 0.9rem; font-weight: 600; }
+.btn-small:hover { background: var(--accent-dark); }
+.link.small { font-size: 0.88rem; margin-top: 8px; }
