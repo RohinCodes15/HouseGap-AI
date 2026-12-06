@@ -12,7 +12,7 @@ A web app with a **self-trained AI model** that estimates, for any approved affo
 
 - **3D map of Cupertino.** Every housing record the city reported to the state (2018 to 2025, 575 places) appears as a coloured block: built, permit issued, waiting, or, for affordable projects still waiting, coloured by the model's risk. Click a block to see its numbers.
 - **"AI model at work" panel.** Replays the model's own maths for the selected project, factor by factor (for example, "uses a density bonus: raises risk 49% → 54%").
-- **What-if.** Click an empty spot and describe a new project, and the risk updates instantly.
+- **Any address.** Search any Cupertino address or place, or click anywhere, for a location report (nearby approvals, permits and completions with a track-record rating, and existing affordable housing) plus the AI's risk rating for a new project there.
 - **Email the City Council.** Builds a ready-to-send message to PublicComment@Cupertino.Gov, either asking the City to track approvals until they are built or asking about one specific project.
 
 ## The model

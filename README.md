@@ -11,14 +11,16 @@ Cupertino must plan for **1,880 lower-income homes by 2031**, and state records 
 
 ## What HousingGap does
 - **3D map of Cupertino:** every housing record the city reported to the state (2018–2025) as a coloured block: built, permit issued, waiting, or, for affordable projects still waiting, coloured by AI risk.
-- **Find any address:** type a Cupertino address to see its status and the model's risk, with the reasons behind it.
+- **Find any address:** type any Cupertino address or place, or click anywhere, for a **location report**: nearby approvals, permits and completions with a Strong / Mixed / Weak track-record rating, existing affordable housing nearby, and the AI's risk rating.
+- **City progress bar and next steps:** 82 of 1,880 lower-income homes reported; at-risk projects show what the City can do, with a one-click email about that project.
+- **Shareable links:** copy a link that opens the map on any project.
 - **See the AI at work:** step-by-step view of how the model reaches each estimate.
 - **What-if:** click an empty spot, describe a new project, and get its risk instantly.
 - **Email the City Council:** a ready-to-send letter (Gmail, Outlook, mail app or copy) to PublicComment@Cupertino.Gov.
 
-| Email the City Council | How it works |
-|---|---|
-| ![Email page](docs/screenshots/email.png) | ![How it works page](docs/screenshots/how.png) |
+| Location report | Email the City Council | How it works |
+|---|---|---|
+| ![Location report](docs/screenshots/location-report.png) | ![Email page](docs/screenshots/email.png) | ![How it works page](docs/screenshots/how.png) |
 
 ## The AI model
 A logistic regression **we trained and tuned ourselves** on 2,944 approved affordable projects from California's Housing Element Annual Progress Reports. It predicts the chance an approved project has **no building permit within two years**, using only details known on approval day. It runs entirely in the browser.
@@ -71,6 +73,7 @@ Checks: `cd frontend && npm test && npm run build`.
 - California HCD Housing Element Annual Progress Reports, Table A2 and RHNA progress reports ([data.ca.gov](https://data.ca.gov), CC0 / public domain)
 - City of Cupertino: [The Rise project page](https://www.cupertino.gov/Your-City/Departments/Community-Development/Planning/Major-Projects/The-Rise-Vallco-SB35-Application), [public comment to Council](https://www.cupertino.gov/Your-City/City-Council/Public-Comments-on-the-City-Council-Agenda)
 - Map: © OpenStreetMap contributors via [OpenFreeMap](https://openfreemap.org); address search by OpenStreetMap Nominatim
+- Existing affordable housing: [HUD Low-Income Housing Tax Credit database](https://hudgis-hud.opendata.arcgis.com/datasets/low-income-housing-tax-credit-properties)
 
 ## Limits
 "No permit" means none was recorded in state reports within two years, not confirmed failure. The model shows patterns, not causes, and does not decide permits. Cupertino has only 3 projects with a known outcome, so no Cupertino-specific accuracy is claimed. Not an official City of Cupertino tool.
