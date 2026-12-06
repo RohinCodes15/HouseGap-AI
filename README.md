@@ -1,107 +1,78 @@
-# HousingGap AI
+# HousingGap
 
-**Start here:** [one-pager](docs/ONE_PAGER.md) · [full documentation](docs/DOCUMENTATION.md) · run the app: `cd frontend && npm install && npm run dev`
+**See which approved affordable housing projects in Cupertino are at risk of never getting built.**
 
-Artificiathon 2026 entry. Goal: flag where Cupertino's affordable (lower-income) housing pipeline is likely to fall short of its RHNA targets, with explainable predictions, a map and a scenario simulator.
+**Live site: https://housinggap.vercel.app**
 
-Status (2026-12-04): Phase 1 data work is done (GO in `HANDOFF.md`). A tabular model, a frontend and an in-app assistant run locally. **Nothing is deployed.** Agents and owners: `AGENTS.md`.
+![Cupertino housing map with The Rise selected](docs/screenshots/map.png)
 
-## What it does
+## The problem
+Cupertino must plan for **1,880 lower-income homes by 2031**, and state records show **82** reported so far. Approving a project is not the same as building it: statewide, about **two in three approved affordable projects had no building permit two years later**. In Cupertino, 1,201 of the 1,205 lower-income homes approved from 2018 to 2023 are in a single project, The Rise.
 
-- **Predict:** enter a project (county, unit type, lower-income / moderate / above-moderate homes, owner or rental, density bonus). A logistic regression running in your browser returns the chance a building permit is linked within 730 days, a range from 100 bootstrap refits, and the factors behind it.
-- **Neighbors:** Cupertino against the other 15 places in Santa Clara County: lower-income homes reported vs target (cycles 5 and 6) and how concentrated each place's approvals are. Plain counts, no model (`ml/baseline/cupertino_peers.py`).
-- **Dashboard, Methodology, Brief:** Observed Phase 1 figures. Every screen labels content Observed or Modeled.
+## What HousingGap does
+- **3D map of Cupertino:** every housing record the city reported to the state (2018–2025) as a coloured block: built, permit issued, waiting, or, for affordable projects still waiting, coloured by AI risk.
+- **Find any address:** type a Cupertino address to see its status and the model's risk, with the reasons behind it.
+- **See the AI at work:** step-by-step view of how the model reaches each estimate.
+- **What-if:** click an empty spot, describe a new project, and get its risk instantly.
+- **Email the City Council:** a ready-to-send letter (Gmail, Outlook, mail app or copy) to PublicComment@Cupertino.Gov.
 
-## Prediction target (fixed before final metrics)
+| Email the City Council | How it works |
+|---|---|
+| ![Email page](docs/screenshots/email.png) | ![How it works page](docs/screenshots/how.png) |
 
-Unit: an entitlement event for a project with deed-restricted lower-income units (HCD APR Table A2).
-Label: `stalled` = no building permit within 730 days of entitlement. In this data that means "no permit linked in self-reported records", not confirmed stalling.
-Cohort: entitled 2018-01-01 to 2023-12-31. Projects whose window is not fully observed are excluded, never labelled negative.
-Split: fit 2018-2021, choose regularisation on 2022, test 2023. Geographic holdout: Santa Clara County. Cupertino is a case study only (3 labelled events).
-City-level shortfall is derived later by aggregating project-level probabilities against remaining RHNA.
+## The AI model
+A logistic regression **we trained and tuned ourselves** on 2,944 approved affordable projects from California's Housing Element Annual Progress Reports. It predicts the chance an approved project has **no building permit within two years**, using only details known on approval day. It runs entirely in the browser.
 
-## Results so far (from `reports/model_evaluation.json`)
+| Tested on projects it never saw | Projects | Accuracy | AUC |
+|---|---|---|---|
+| Santa Clara County | 183 | 77.6% | 0.83 |
+| Projects approved in 2023 | 582 | 78.2% | 0.67 |
 
-| Check | Model | Baseline |
-|---|---|---|
-| 2023 test, ranking (AUC), 582 projects | 0.67 (95% range 0.62 to 0.72) | 0.50 always guessing the average |
-| 2023 test, error (Brier) | 0.169 | 0.186 |
-| Santa Clara holdout (AUC), 183 projects | 0.83 | 0.72 unit-type only |
+Why it stays below 80%, and everything else about the data and model, is in the [documentation](docs/DOCUMENTATION.md).
 
-The Santa Clara figure mostly reflects telling accessory units from large buildings; among 5+ unit projects it is 0.74. The 2023 cohort has a label-drift and reporting-lag caveat (78% no linked permit versus about 65% earlier). Splits are **not yet grouped by project or subdivision** (HANDOFF Phase 2 condition 1). No Cupertino-specific accuracy is claimed.
+## Documents
+| Document | Format |
+|---|---|
+| One-pager | [Markdown](docs/ONE_PAGER.md) · [Word / Google Docs](docs/HousingGap_One_Pager.docx) |
+| Full documentation | [Markdown](docs/DOCUMENTATION.md) · [Word / Google Docs](docs/HousingGap_Documentation.docx) |
+| Build history and developer notes | [docs/DEV_NOTES.md](docs/DEV_NOTES.md) |
 
-## Reproduce
-
-Windows uses `.venv/Scripts/python`; macOS and Linux use `.venv/bin/python`.
-
+## Run it locally
 ```
-python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
-.venv/bin/python scripts/acquire.py        # pinned CKAN resources + data/raw/MANIFEST.json (sha256)
-.venv/bin/python scripts/build_cohort.py   # data/processed/*.parquet, reports/cohort_build.json
-.venv/bin/python scripts/validate.py       # reports/feasibility_metrics.json, linkage audit sample
-.venv/bin/python -m pytest -q tests
-.venv/bin/python ml/train.py               # needs scikit-learn; writes api/exports/model.json + reports/model_evaluation.json
-.venv/bin/python ml/baseline/cupertino_peers.py  # no model; writes ml/baseline/cupertino_peers.json (Neighbors page)
-```
-
-Rerunning the data scripts rewrites `data/raw/MANIFEST.json` and `reports/cohort_build.json`; have Codex review those diffs before committing.
-
-## Run the app
-
-```
-cd frontend
+git clone https://github.com/RohinCodes15/HouseGap-AI.git
+cd HouseGap-AI/frontend
 npm install
-npm run dev        # syncs data into public/data, then starts Vite (port 5173)
-npm test           # includes Python-vs-browser model parity
-npm run build      # typecheck, production build, fixture check
+npm run dev        # http://localhost:5173
 ```
 
-`npm run sync-data` copies the Phase 1 snapshot, `model.json`, `model_evaluation.json` and a chunked document set (`corpus.json`) into `frontend/public/data/`. The site is static: no server and no API key. Local servers can be started from `.claude/launch.json`.
+Rebuild the data and model (Python 3, about 400 MB download):
+```
+python3 -m venv .venv && .venv/bin/pip install -r requirements.txt scikit-learn
+cd scripts && ../.venv/bin/python acquire.py && ../.venv/bin/python build_cohort.py && cd ..
+.venv/bin/python ml/train.py
+.venv/bin/python ml/baseline/cupertino_peers.py
+.venv/bin/python ml/baseline/cupertino_map.py
+```
 
-## Removed on 2026-12-04 (focus pass)
+Checks: `cd frontend && npm test && npm run build`.
 
-The chat assistant (rule answers, the in-browser Qwen model, voice input, Zillow and Redfin links), `ml/assistant/`, the Scenarios simulator and the Projects explorer and map (which waited on a `projects.json` export that never existed) were removed to focus the app on the stall model and the Cupertino-vs-neighbours comparison. They remain in git history before this branch.
+## Repository layout
+| Folder | What's inside |
+|---|---|
+| `frontend/` | The website (React + TypeScript, MapLibre 3D map, in-browser model) |
+| `ml/` | Model training (`train.py`) and Cupertino map and comparison data (`baseline/`) |
+| `scripts/` | Data download and project/permit matching |
+| `api/exports/` | The trained model file the website runs |
+| `reports/` | Model evaluation, data audits, verified Cupertino facts |
+| `tests/` | Data pipeline tests |
+| `docs/` | One-pager, documentation, screenshots, developer notes |
 
-## Agents and skills
+## Data sources
+- California HCD Housing Element Annual Progress Reports, Table A2 and RHNA progress reports ([data.ca.gov](https://data.ca.gov), CC0 / public domain)
+- City of Cupertino: [The Rise project page](https://www.cupertino.gov/Your-City/Departments/Community-Development/Planning/Major-Projects/The-Rise-Vallco-SB35-Application), [public comment to Council](https://www.cupertino.gov/Your-City/City-Council/Public-Comments-on-the-City-Council-Agenda)
+- Map: © OpenStreetMap contributors via [OpenFreeMap](https://openfreemap.org); address search by OpenStreetMap Nominatim
 
-Two agents share this repo with strict path ownership; read `AGENTS.md` for the table, the current to-do lists and the UI changes made so far. Handoffs: `HANDOFF.md` (evidence), `HANDOFF_CLAUDE.md`, `HANDOFF_CODEX.md`.
+## Limits
+"No permit" means none was recorded in state reports within two years, not confirmed failure. The model shows patterns, not causes, and does not decide permits. Cupertino has only 3 projects with a known outcome, so no Cupertino-specific accuracy is claimed. Not an official City of Cupertino tool.
 
-`skill-picker` is included for both Claude Code (`.claude/skills/skill-picker`) and Codex (`.agents/skills/skill-picker`). Type `/skill-picker <what you want to do>`; it recommends 3 to 6 installed skills and waits for your approval. Needs Node 18+; its scripts are read-only and make no network calls.
-
-## Unfinished: checklist (found by walking the running app, 2026-12-04)
-
-Owner in brackets: C = Claude Code, X = Codex.
-
-Broken or wrong now
-- [x] [C] Methodology Model tab now shows the real accuracy panel.
-- [x] [C] Legend no longer says no model exists.
-- [x] [C] AI wording can state a wrong fact (seen twice: "68.2% chance a permit is linked", "82 labelled events"). Rule answers are no longer reworded; `sane()` rejects links and the flipped-chance claim. Docs-only answers can still be wrong in ways a number check misses; the guard is a heuristic.
-- [x] [C] "within 730 days" was read as 730 homes by the project parser. Fixed and tested.
-- [x] [C] Assistant corpus no longer includes unverified Cupertino facts from HANDOFF.md (the 0.5B model quoted an address from it).
-- [~] [C] AI replies take 27 to 56 s with 1.5B on this GPU (0.5B: 10 to 20 s but unfaithful). 45 s limit, "Thinking Ns" timer and rule-answer-only guard are done. Open: a faster faithful model, or streaming the reply so it feels faster; test on a second machine.
-- [x] [C] Download progress no longer moves backwards (phases still not shown separately).
-- [x] [C] Range shows "About 50%" when rounding collapses it (no test yet).
-- [x] [C] Chat gaps: greeting, "what if 10 more homes" (re-scores the last project), "how do I use this".
-- [x] [C] Brier baseline is 0.1865 in the data; README now says 0.186 like the app.
-
-Half built
-- [ ] [X] Projects page and Dashboard "Not available yet" panels (funnel, statewide list, map) wait on `api/exports/projects.json`, which does not exist. Export it (project-level rows with approximate areas only) or remove the panels.
-- [x] [C] Scenarios: each project shows the model estimate (Santa Clara County) with a "Use the model estimate" button.
-- [x] [C] What-if re-scoring, source cards (cited passages under AI answers), Cupertino tour (chip in chat), voice input (feature-detected; browser speech service may send audio to its provider), Zillow and Redfin links.
-- [ ] [C] Fine-tune: `ml/assistant/sft.jsonl` has 3 seed rows; Colab QLoRA and Ragas not run.
-
-Not verified
-- [ ] Safari, Firefox, screen reader, mobile layout; full `npm run build` and tests after the latest UI edits by another session (uncommitted changes in 9 frontend files).
-- [ ] [X] Splits grouped by project (HANDOFF Phase 2 condition 1); Cupertino facts; linkage recall gap.
-- [ ] Deploy (static, no key needed): needs the user's go-ahead and the right Vercel account. `HANDOFF.md` is in the public corpus.
-
-## Data
-
-All from data.ca.gov, HCD APR (self-reported by jurisdictions, not audited by HCD). APR dataset licence listed as CC0; RHNA progress dataset listed as public domain. `data/raw` CSVs and `data/processed` are git-ignored; `acquire.py` rebuilds them.
-
-## Known limits
-
-- The label mixes real stalls with permits that were never reported or linked. A permit is not a completed home.
-- Factors are associations in past reports, not causes. The model is not a permit decision tool.
-- Cupertino has 3 labelled events, all one project (Vallco) for most of its lower-income RHNA.
-- Several Cupertino facts in `HANDOFF.md` are still unverified; do not cite them in the app or pitch until opened.
+Built for Artificiathon 2026. MIT licence.

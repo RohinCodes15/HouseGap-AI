@@ -12,7 +12,7 @@ Rules
 - Cupertino has too few labelled events to be a test set; evaluate on temporal and geographic holdouts.
 - Say "no permit linked within 730 days in self-reported data". Never say "confirmed stalled".
 
-Commands: see README.md. Python 3.15 venv in `.venv` (git-ignored). On Windows use `.venv/Scripts/python`, elsewhere `.venv/bin/python`.
+Commands: see docs/DEV_NOTES.md (build history) and docs/DOCUMENTATION.md section 9. Python 3.15 venv in `.venv` (git-ignored). On Windows use `.venv/Scripts/python`, elsewhere `.venv/bin/python`.
 
 ## File ownership (strict)
 
@@ -77,7 +77,7 @@ Codex (data, pipeline, backend):
 4. Publish `api/openapi.yaml` and `reports/api_contract.md` if a backend is still wanted; the app currently needs only static JSON.
 5. Check the linkage recall gap (about 6% of stalled labels) flagged in the audit.
 
-Checklist from the live-app walkthrough (2026-12-04). Full list with owners is in README.md "Unfinished". Tick items there when done.
+Checklist from the live-app walkthrough (2026-12-04). Full list with owners is in docs/DEV_NOTES.md "Unfinished". Tick items there when done.
 - Claude: done in 2026-12-04 pass: stale no-model text, AI guard (`sane()`), reply limit and timer, what-if, source cards, Cupertino tour, voice, Zillow and Redfin links, Scenarios model estimate, phone-width overflow (`.grid`, `.panel`, `.chat-log`). Still open: 0.5B model trial, SFT data and Colab run, Safari, Firefox and screen-reader checks.
 - Codex: `api/exports/projects.json` is missing, so the Projects map, list and funnel stay "not available".
 
