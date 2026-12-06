@@ -34,7 +34,9 @@ Three tabs.
   | Blue | Permit issued (being built) | 205 |
   | Green | Built | 333 |
 
-- **Click a block or search an address.** The panel shows the project's homes and dates; the model's estimate (from the details known on approval day), with a likely range and the main reasons; what actually happened; and how other Cupertino homes of the same type turned out.
+- **Click a block or search an address.** The panel shows the project's homes and dates; the model's estimate (from the details known on approval day), with a likely range and the main reasons; what actually happened; and how other Cupertino homes of the same type turned out. Affordable projects still waiting show **What the City can do**, with a one-click email about that project.
+- **Location report for any address, place or clicked spot.** Housing approvals, permits and completions within half a mile since 2018, a track-record rating (Strong if 85% or more of nearby homes have a permit or are built, Mixed from 60%, Weak below, Not enough local data with fewer than 3 projects), the closest records, existing affordable housing nearby from HUD's tax-credit database, and the AI's rating for an affordable project there.
+- **Progress bar** (82 of 1,880 lower-income homes, deadline 2031) and **shareable project links**.
 - **"Our AI model at work."** Above the map, the model's own arithmetic is replayed for the selected project. It starts from a typical project, adds each factor in order of size, shows how the risk moves at each step, and ends at the final estimate. It defaults to The Rise.
 - **Click an empty spot** to describe a new project there (affordable homes, market-rate homes, rental, density bonus) and watch the risk update.
 - **Privacy:** records with fewer than 5 homes (mostly backyard homes and single houses) show only the street name, at a location rounded to about 100 m.
@@ -56,6 +58,8 @@ The data, the model, the accuracy table and the limits, in plain language.
 | HCD Annual Progress Report, Table A2 (928,175 rows, 2018 to 2025) | Approvals, permits and completions by project | CC0 (data.ca.gov) |
 | HCD RHNA progress, cycles 5 and 6 | Targets and reported progress by city | Public domain (data.ca.gov) |
 | OpenStreetMap via OpenFreeMap | Basemap and building blocks | ODbL / OpenMapTiles |
+| HUD Low-Income Housing Tax Credit database | Existing affordable housing near a searched address | Public (HUD eGIS) |
+| OpenStreetMap Nominatim | Turning a typed address into a map location | ODbL |
 
 **Pipeline** (`scripts/`, owned by the data track):
 1. `acquire.py` downloads pinned files and records SHA-256 hashes in `data/raw/MANIFEST.json`.
