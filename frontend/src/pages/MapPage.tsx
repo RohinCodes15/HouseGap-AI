@@ -1,10 +1,12 @@
 import { useMemo, useState } from "react";
+import { Link, useSearchParams } from "react-router";
 import { CityMap, type MapItem } from "../components/CityMap";
 import { ModelTrace } from "../components/ModelTrace";
 import { Result } from "../components/Result";
 import { int, pct } from "../lib/format";
 import { scoreProject, useModel, type Model } from "../lib/model";
 import { classify, KIND, usePlaces, type Kind, type Place } from "../lib/places";
+import { usePeers } from "../lib/peers";
 
 const ORDER: Kind[] = ["risk-high", "risk-medium", "risk-low", "waiting", "permitted", "built"];
 const TYPE: Record<string, string> = { "5+": "apartment or condo building", "2 to 4": "small building", SFA: "townhouse", SFD: "house", ADU: "backyard home (ADU)", MH: "mobile home" };
@@ -13,9 +15,32 @@ const date = (iso: string | null) =>
 
 interface Stats { n: number; built: number; permitted: number; waiting: number }
 
+function Actions({ p, est }: { p: Place; est: NonNullable<ReturnType<typeof classify>["est"]> }) {
+  const years = p.approved ? Math.floor((Date.parse("2026-01-01") - Date.parse(p.approved)) / 3.156e10) : 0;
+  const high = est.p_no_linked_permit >= 0.75;
+  return (
+    <div className="actions-box">
+      <h3 className="sub-h">What the City can do</h3>
+      <ul>
+        <li>{high ? "Check in with the builder now" : "Check in with the builder at 12 months"}{years >= 1 ? `: approved ${years} year${years > 1 ? "s" : ""} ago with no permit on record.` : "."}</li>
+        <li>Ask what is holding it back: funding gap, plan review or financing, and whether City help can close it.</li>
+        {high && <li>Line up a backup site for its {int(p.affordable)} affordable homes before the 2031 deadline.</li>}
+      </ul>
+      <Link className="btn-small" to={`/email?project=${p.id}`}>Email the Council about this project</Link>
+    </div>
+  );
+}
+
 function Detail({ item, est, stats }: { item: MapItem; est?: ReturnType<typeof classify>["est"]; stats?: Stats }) {
   const p = item.place;
   const k = KIND[item.kind];
+  const [copied, setCopied] = useState(false);
+  const share = () => {
+    void navigator.clipboard?.writeText(`${location.origin}/?place=${p.id}`).then(() => {
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    });
+  };
   return (
     <div className="detail">
       <p className="tag" style={{ background: k.color }}>{k.label}</p>
@@ -42,6 +67,7 @@ function Detail({ item, est, stats }: { item: MapItem; est?: ReturnType<typeof c
           )}
         </>
       )}
+      {est && p.status === "approved" && p.affordable > 0 && <Actions p={p} est={est} />}
       {stats && stats.n > 1 && (
         <>
           <h3 className="sub-h">Other {TYPE[p.unit_category] ?? p.unit_category}s in Cupertino ({int(stats.n)})</h3>
@@ -55,6 +81,21 @@ function Detail({ item, est, stats }: { item: MapItem; est?: ReturnType<typeof c
           </p>
         </>
       )}
+      <button type="button" className="link small" onClick={share}>{copied ? "Link copied" : "Copy a link to this project"}</button>
+    </div>
+  );
+}
+
+function Progress() {
+  const cup = usePeers().data?.rhna.cycle6.rows.find((r) => r.jurisdiction === "CUPERTINO");
+  if (!cup) return null;
+  const share = cup.permitted / cup.target;
+  return (
+    <div className="progress" aria-label={`Cupertino has reported ${cup.permitted} of ${cup.target} lower-income homes`}>
+      <div className="progress-text">
+        <b>Cupertino: {int(cup.permitted)} of {int(cup.target)}</b> lower-income homes reported &middot; deadline 2031
+      </div>
+      <div className="progress-bar" aria-hidden="true"><span style={{ width: `${Math.max(share * 100, 1)}%` }} /></div>
     </div>
   );
 }
@@ -88,7 +129,12 @@ function Imagine({ model }: { model: Model }) {
 export default function MapPage() {
   const places = usePlaces();
   const model = useModel();
-  const [selected, setSelected] = useState<string | null>(null);
+  const [params, setParams] = useSearchParams();
+  const [selected, setSelectedState] = useState<string | null>(params.get("place"));
+  const setSelected = (id: string | null) => {
+    setSelectedState(id);
+    setParams(id ? { place: id } : {}, { replace: true });
+  };
   const [empty, setEmpty] = useState(false);
   const [query, setQuery] = useState("");
   const [focus, setFocus] = useState<{ lng: number; lat: number; n: number } | null>(null);
@@ -135,11 +181,18 @@ export default function MapPage() {
     try {
       const url = `https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&countrycodes=us&viewbox=-122.10,37.345,-121.99,37.29&bounded=1&q=${encodeURIComponent(query + ", Cupertino, CA")}`;
       const res = await fetch(url, { headers: { Accept: "application/json" } });
+      if (!res.ok) { setLookupMsg("The address search is busy. Wait a few seconds and press Go again."); return; }
       const hits = (await res.json()) as { lat: string; lon: string; display_name: string }[];
       const hit = hits[0];
       if (!hit) { setLookupMsg("Could not find that address in Cupertino. Check the spelling, or add the street type (Ave, Rd, Blvd)."); return; }
       const lat = Number(hit.lat), lng = Number(hit.lon);
       setFocus((f) => ({ lat, lng, n: (f?.n ?? 0) + 1 }));
+      if (!num) {
+        // A street or place name, not a house: just show the area.
+        setSelected(null); setEmpty(false); setSpot(null); setQuery("");
+        setLookupMsg(`Showing ${hit.display_name.split(",")[0]}. Click a coloured block for details.`);
+        return;
+      }
       const dist = (p: Place) => Math.hypot((p.lat - lat) * 111_320, (p.lon - lng) * 111_320 * Math.cos((lat * Math.PI) / 180));
       const street = norm(query).split(" ").filter((w) => !/^\d/.test(w) && w.length > 2)[0] ?? "";
       // Small records are rounded to about 100 m for privacy, so match them by street name within 120 m.
@@ -165,13 +218,14 @@ export default function MapPage() {
         <p className="lead">
           Approved homes can wait years for a building permit. Search an address or click a block to see its status and our AI model&rsquo;s risk estimate.
         </p>
+        <Progress />
       </div>
       <div className="map-grid">
         <div className="map-col">
           {places.isError ? (
             <div className="map map-failed">The map data could not be loaded.</div>
           ) : (
-            <CityMap items={items} selected={selected} focus={focus} onSelect={(id) => { setSelected(id); setEmpty(false); setSpot(null); }} onEmpty={() => { setSelected(null); setEmpty(true); setSpot(null); }} />
+            <CityMap items={items} selected={selected} focus={focus} onSelect={(id) => { setSelected(id); setEmpty(false); setSpot(null); setFocus(null); }} onEmpty={() => { setSelected(null); setEmpty(true); setSpot(null); setFocus(null); }} />
           )}
           <p className="source">Drag to move. Right-drag (or Ctrl-drag) to tilt and turn. Scroll to zoom. Small projects are shown at street level only, for privacy.</p>
         </div>

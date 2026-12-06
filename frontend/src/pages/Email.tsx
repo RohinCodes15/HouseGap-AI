@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { useSearchParams } from "react-router";
 import { int, pct } from "../lib/format";
 import { useModel } from "../lib/model";
 import { classify, KIND, usePlaces } from "../lib/places";
@@ -13,9 +14,10 @@ export default function Email() {
   const places = usePlaces().data;
   const model = useModel().data;
   const peers = usePeers().data;
-  const [topic, setTopic] = useState<Topic>("reliability");
+  const [params] = useSearchParams();
+  const [topic, setTopic] = useState<Topic>(params.get("project") ? "project" : "reliability");
   const [name, setName] = useState("");
-  const [placeId, setPlaceId] = useState("");
+  const [placeId, setPlaceId] = useState(params.get("project") ?? "");
   const [extra, setExtra] = useState("");
   const [copied, setCopied] = useState(false);
 

@@ -35,17 +35,20 @@ def main():
     out = []
     for key, g in c.groupby("key"):
         g = g.sort_values("YEAR")
-        homes = int(g.homes.max())
         # Describe the project by its main record (most homes, affordable rows first), not by whichever year came last.
         main = g.sort_values(["li", "homes"], ascending=False).iloc[0]
+        homes = int(g.homes.max())
         small = homes < 5
         ent, bp, co = g.ENT_APPROVE_DT1.min(), g.BP_ISSUE_DT1.min(), g.CO_ISSUE_DT1.min()
         status = "built" if pd.notna(co) else "permitted" if pd.notna(bp) else "approved" if pd.notna(ent) else "other"
-        street = " ".join(w for w in key.split() if not w[0].isdigit()).title()
+        # Prefer the state's standardised address ("10183 Bret Ave, Cupertino, California, 95014") for clean labels.
+        std = next((str(x) for x in g.STD_ADDRESS if isinstance(x, str) and x.strip()), "")
+        first = std.split(",")[0].strip() if std else str(main.STREET_ADDRESS).strip().rstrip(".")
+        street = " ".join(w for w in first.split() if not w[0].isdigit()) or first
         lat, lon = float(g.LATITUDE.dropna().iloc[0]), float(g.LONGITUDE.dropna().iloc[0])
         out.append({
             "id": f"c{len(out)}",
-            "label": street if small else str(main.STREET_ADDRESS).strip().rstrip(".").title(),
+            "label": (street if small else first).title(),
             "lat": round(lat, 3) if small else round(lat, 5),
             "lon": round(lon, 3) if small else round(lon, 5),
             "unit_category": main.UNIT_CAT,
